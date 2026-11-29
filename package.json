@@ -2,11 +2,21 @@
   "name": "go-go-harmoniyo",
   "version": "0.1.0-alpha",
   "private": true,
-  "description": "Go Go HarmoniYo: `npm start` checks the setup, installs, builds and starts the game (spikes/i2-web-phones). No dependencies of its own.",
+  "description": "Go Go HarmoniYo product workspace. `npm start` starts the local Node host.",
   "license": "MIT",
+  "workspaces": [
+    "spikes/s1-phone-bell",
+    "spikes/s4-web-host",
+    "spikes/s5-chart-pipeline",
+    "spikes/i2-web-phones",
+    "spikes/s9-page-host"
+  ],
   "scripts": {
     "start": "node spikes/i2-web-phones/scripts/start.mjs",
-    "preflight": "node spikes/i2-web-phones/scripts/start.mjs --check"
+    "preflight": "node spikes/i2-web-phones/scripts/start.mjs --check",
+    "pretest": "npm run charts -w i2-web-phones",
+    "test": "npm test --workspaces",
+    "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "engines": {
     "node": ">=22"

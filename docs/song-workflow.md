@@ -134,7 +134,7 @@ endings can change the I2 `sourceHash` embedded in a regenerated manifest.
   neutral and the key/private provenance separate. The
   [I2 offline audio check](../spikes/i2-web-phones/README.md#score-audit-and-audition) has a
   matched-render example (`npm run audio-check -- --audition-dir=<outside-worktree-directory>`
-  from I2 after `npm ci`, with Chrome installed); it uses fixed audit excerpts, not an
+  from I2 after a root `npm ci`, with Chrome installed); it uses fixed audit excerpts, not an
   arbitrary candidate/harp renderer. The playable Node switch compares complete mixes,
   so by itself it cannot tell you whether a preference came from the notes or the timbre.
 - **Record separate decisions.** Have the owner listen to the actual playable Short/Full
@@ -173,12 +173,10 @@ locked dependencies and generate I2 charts and brand files. Use the same-origin 
 (no `--signal` or `S9_SIGNAL_ORIGIN` override). From the root in PowerShell:
 
 ```powershell
-npm --prefix spikes\i2-web-phones ci
-npm --prefix spikes\i2-web-phones run charts -- --force
-npm --prefix spikes\i2-web-phones run brand
-npm --prefix spikes\s1-phone-bell ci
-Set-Location spikes\s9-page-host
 npm ci
+npm run charts -w i2-web-phones -- --force
+npm run brand -w i2-web-phones
+Set-Location spikes\s9-page-host
 npm run build -- --test-reviewed-backing
 npm run wrangler -- dev --local --ip 127.0.0.1 --port 18961 --assets dist\web-backing-local
 ```

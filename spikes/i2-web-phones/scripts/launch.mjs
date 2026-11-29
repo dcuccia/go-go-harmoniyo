@@ -2,7 +2,7 @@
 // packages, build the game, then run the S1 phone host serving it at /game/. See start.mjs.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { argProblems, formatFindings, needsInstall, parseStartArgs, runPreflight } from './preflight.mjs';
 
@@ -11,8 +11,6 @@ const root = join(here, '..');
 const spikes = join(root, '..');
 const repo = join(spikes, '..');
 const s1 = join(spikes, 's1-phone-bell');
-// The host runs from S1; the game builds against S4's node_modules (three.js) and its own.
-const PROJECTS = [s1, join(spikes, 's4-web-host'), root];
 
 const USAGE = `Go Go HarmoniYo — start the game on this PC (the TV) and let phones join.
 
@@ -50,7 +48,6 @@ function npm(args, cwd) {
   return r.status === 0;
 }
 
-const rel = (p) => relative(repo, p).replace(/\\/g, '/') || '.';
 
 /**
  * `packaged` (the portable Windows package, tools/package/windows): nothing to install or build;
@@ -79,10 +76,10 @@ export async function main(argv, packaged = null) {
     return 1;
   }
   const pre = await runPreflight(opts);
-  const toInstall = packaged ? [] : PROJECTS.filter(needsInstall);
+  const install = !packaged && needsInstall(repo);
   const willBuild = !packaged && (!opts.noBuild || !existsSync(join(root, 'dist', 'index.html')));
   const steps = [];
-  if (toInstall.length) steps.push(`install packages in ${toInstall.map(rel).join(', ')} (first run: about a minute)`);
+  if (install) steps.push('install workspace packages (first run: about a minute)');
   if (willBuild) steps.push('build the game');
   if (!packaged) pre.findings.unshift({ level: 'ok', title: `Node.js ${process.versions.node} (22 or newer)` });
   console.log(fmt(pre.findings));
@@ -101,10 +98,10 @@ export async function main(argv, packaged = null) {
     return 1;
   }
 
-  for (const dir of toInstall) {
-    console.log(`\nInstalling packages in ${rel(dir)}…`);
-    if (!npm(['ci', '--no-audit', '--no-fund'], dir)) {
-      console.error(`\n  ✗ npm ci failed in ${rel(dir)}. Close other Go Go HarmoniYo windows and dev servers (they lock files in node_modules), check the internet connection, and retry.\n`);
+  if (install) {
+    console.log('\nInstalling workspace packages…');
+    if (!npm(['ci', '--no-audit', '--no-fund'], repo)) {
+      console.error('\n  ✗ npm ci failed at the repo root. Close other Go Go HarmoniYo windows and dev servers (they lock files in node_modules), check the internet connection, and retry.\n');
       return 1;
     }
   }
@@ -139,7 +136,6 @@ function startHost(opts, pre, warnings, packaged, say) {
   if (pre.cloudflared && opts.mode !== 'lan' && !hostArgs.some((a) => a === '--cloudflared' || a.startsWith('--cloudflared='))) hostArgs.push('--cloudflared', pre.cloudflared);
   // The S1 host's own default is 8080; always pass the port preflight chose (#53).
   if (!opts.httpPortGiven) hostArgs.push('--http-port', String(pre.httpPort));
-  const tsx = join(s1, 'node_modules', 'tsx', 'dist', 'cli.mjs');
   console.log('\nStarting the phone host…');
   const child = packaged
     ? spawn(packaged.command, [...packaged.args, '--game', packaged.gameDir, ...hostArgs], {
@@ -147,7 +143,7 @@ function startHost(opts, pre, warnings, packaged, say) {
       env: { ...pre.env, ...packaged.env },
       stdio: ['inherit', 'pipe', 'inherit'],
     })
-    : spawn(process.execPath, [tsx, 'src/host/server.ts', '--game', join(root, opts.backingPreview ? 'dist-backing-preview' : 'dist'), ...hostArgs], {
+    : spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--game', join(root, opts.backingPreview ? 'dist-backing-preview' : 'dist'), ...hostArgs], {
       cwd: s1,
       env: pre.env,
       stdio: ['inherit', 'pipe', 'inherit'],

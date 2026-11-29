@@ -6,9 +6,8 @@ TypeScript + Vite + Three.js note highway for Go Go HarmoniYo. Report:
 ## Run
 
 ```powershell
-cd spikes/s4-web-host
-npm install
-npm run dev        # generates public/songs/jingle-bells.mid, serves http://localhost:5173 (also on LAN)
+npm ci
+npm run dev -w s4-web-host  # generates public/songs/jingle-bells.mid, serves http://localhost:5173 (also on LAN)
 ```
 
 Open the page, click **Play (keyboard)**. Bells are `A S D F J` (or `1`–`5`). `Esc` menu,

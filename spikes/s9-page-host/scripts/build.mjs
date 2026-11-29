@@ -1,8 +1,7 @@
 // S9 web build → dist/web/ (the Worker's static assets and the app shells' webDir):
 //   /       the I2 TV game with the host in the page (src/tv.ts), built by Vite from spikes/i2-web-phones
 //   /c/     the S1 phone controller over WebRTC (src/phone.ts), bundled by esbuild
-// Needs spikes/i2-web-phones' node_modules (three) and its generated public/ (charts, brand):
-// `npm ci && npm run charts && npm run brand` there (CI does it).
+// Needs the root npm install and I2's generated public/ (charts, brand).
 //   node scripts/build.mjs [--signal https://….workers.dev]   (or env S9_SIGNAL_ORIGIN)
 // The signal origin is baked in for the app shells, whose pages load from https://localhost or
 // capacitor://localhost; the hosted web build uses its own origin when none is baked in.
@@ -32,8 +31,8 @@ if (signal && !/^https?:\/\/[^/]+$/.test(signal)) throw new Error(`--signal must
 const backing = testBacking || args['reviewed-backing'];
 if (backing && signal) throw new Error('S9 recorded backing is only for the same-origin browser build.');
 
-for (const need of [join(i2, 'node_modules', 'three'), join(i2, 'public', 'charts'), join(i2, 'public', 'brand')]) {
-  if (!existsSync(need)) throw new Error(`missing ${need}: run "npm ci && npm run charts && npm run brand" in spikes/i2-web-phones`);
+for (const need of [join(i2, 'public', 'charts'), join(i2, 'public', 'brand')]) {
+  if (!existsSync(need)) throw new Error(`missing ${need}: run "npm run charts -w i2-web-phones && npm run brand -w i2-web-phones" from the repository root`);
 }
 
 const backingBuild = backing ? await import('./reviewed-backing.mjs') : undefined;

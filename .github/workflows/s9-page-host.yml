@@ -7,9 +7,12 @@ name: s9-page-host
 on:
   pull_request:
     paths:
+      - 'package*.json'
+      - 'tsconfig.base.json'
       - 'spikes/s9-page-host/**'
       - 'spikes/i2-web-phones/**'
       - 'spikes/s1-phone-bell/**'
+      - 'spikes/s4-web-host/**'
       - 'spikes/s5-chart-pipeline/**'
       - 'spikes/shared/**'
       - 'docs/design/pitch-class-palette.json'
@@ -18,9 +21,12 @@ on:
   push:
     branches: [main]
     paths:
+      - 'package*.json'
+      - 'tsconfig.base.json'
       - 'spikes/s9-page-host/**'
       - 'spikes/i2-web-phones/**'
       - 'spikes/s1-phone-bell/**'
+      - 'spikes/s4-web-host/**'
       - 'spikes/s5-chart-pipeline/**'
       - 'spikes/shared/**'
       - 'docs/design/pitch-class-palette.json'
@@ -57,15 +63,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            spikes/s9-page-host/package-lock.json
-            spikes/i2-web-phones/package-lock.json
-            spikes/s1-phone-bell/package-lock.json
-      - name: npm ci (S9, plus I2 for the TV game and S1 for the controller)
-        run: |
-          npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix ../i2-web-phones
-          npm ci --no-audit --no-fund --prefix ../s1-phone-bell
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: .
       - name: I2 charts and brand (gitignored inputs of the web build)
         working-directory: spikes/i2-web-phones
         run: npm run charts && npm run brand
@@ -111,19 +111,17 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            spikes/s9-page-host/package-lock.json
+            package-lock.json
             spikes/s9-page-host/app/package-lock.json
-            spikes/i2-web-phones/package-lock.json
-            spikes/s1-phone-bell/package-lock.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - run: |
+      - name: npm ci (product and standalone Capacitor shell)
+        working-directory: .
+        run: |
           npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix ../i2-web-phones
-          npm ci --no-audit --no-fund --prefix ../s1-phone-bell
-          npm ci --no-audit --no-fund --prefix app
+          npm ci --no-audit --no-fund --prefix spikes/s9-page-host/app
       - working-directory: spikes/i2-web-phones
         run: npm run charts && npm run brand
       - name: Web build (signal origin baked in when set)
@@ -174,15 +172,13 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            spikes/s9-page-host/package-lock.json
+            package-lock.json
             spikes/s9-page-host/app/package-lock.json
-            spikes/i2-web-phones/package-lock.json
-            spikes/s1-phone-bell/package-lock.json
-      - run: |
+      - name: npm ci (product and standalone Capacitor shell)
+        working-directory: .
+        run: |
           npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix ../i2-web-phones
-          npm ci --no-audit --no-fund --prefix ../s1-phone-bell
-          npm ci --no-audit --no-fund --prefix app
+          npm ci --no-audit --no-fund --prefix spikes/s9-page-host/app
       - working-directory: spikes/i2-web-phones
         run: npm run charts && npm run brand
       - run: npm run build

@@ -116,7 +116,12 @@ each step: unit tests, `e2e`, `e2e:seating`, `audio-check` and `controller-check
 follows the files.
 
 1. **Workspace root.** Make the root `package.json` (from #25) an npm workspace with
-   `tsconfig.base.json` and one lockfile. Add a `product` CI workflow. No code moves.
+   `tsconfig.base.json` and one product lockfile. The temporary workspace includes S9
+   (browser host and Worker), I2 (local Node host and shared game), S1, S4 and S5.
+   Capacitor and the Windows packager keep separate locks because their installs are
+   standalone. Historical experiments remain outside the workspace. The `product` CI
+   workflow checks the Worker build in dry-run mode, types and units. Reviewed backing is
+   an explicit dry-run option; it does not change the deployment or catalog policy. No code moves.
 2. **`packages/hgp` + `contracts/hgp`.** Move S1's HGP types and `ClockSync`. S1 and I2 import
    the package. Seed the HGP vectors from S1 `test/` (#42).
 3. **`packages/core` (+ `sensing`) + `contracts/judge`.** Move the S4 core, the I2 team chart,

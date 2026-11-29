@@ -155,9 +155,9 @@ async function main() {
 
   if (!deploy) {
     rmSync(stamp, { force: true });
-    for (const prefix of ['.', '../i2-web-phones', '../s1-phone-bell']) npm(['ci', '--no-audit', '--no-fund', '--prefix', prefix]);
-    npm(['run', 'charts', '--prefix', '../i2-web-phones']);
-    npm(['run', 'brand', '--prefix', '../i2-web-phones']);
+    npm(['ci', '--no-audit', '--no-fund', '--prefix', '../..']);
+    npm(['run', 'charts', '--workspace', 'i2-web-phones']);
+    npm(['run', 'brand', '--workspace', 'i2-web-phones']);
     npm(['run', 'build', ...(reviewedBacking ? ['--', '--reviewed-backing'] : [])]);
     runWrangler(['--dry-run']);
     const { builtAt, backing } = readJson(buildInfo);

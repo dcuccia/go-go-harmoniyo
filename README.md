@@ -36,9 +36,10 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 > Christmas carols in a living room, using their **phones as handbells** and a PC driving the
 > TV. Set up a machine with [tools/setup](tools/setup/README.md).
 >
-> **Play the prototype:** with Node.js 22+, run `npm start` at the repo root. It checks the setup
-> (ports, network, firewall), installs, builds and opens the game; scan the QR code with the
-> phones. See the [runbook](spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes).
+> **Play in the browser:** [S9](spikes/s9-page-host/README.md) runs the host in the TV/tablet
+> page. For the **local Node host**, run `npm start` at the repo root with Node.js 22+. It
+> checks the setup (ports, network, firewall), installs, builds and opens the game; scan the QR
+> code with the phones. See the [local runbook](spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes).
 > Without Node.js on Windows, use the portable zip
 > ([tools/package/windows](tools/package/windows/README.md)): unzip and double-click
 > `Play Go Go HarmoniYo.cmd`.
@@ -80,13 +81,28 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 | [docs/research/landscape.md](docs/research/landscape.md) | Prior art: open-source rhythm games, handbell software, DIY bells |
 | [docs/research/naming-go-go-harmonio.md](docs/research/naming-go-go-harmonio.md) | Product-name check (trademarks, stores, domains, handles) for Go Go Harmonio / Go Go HarmoniYo |
 | [docs/protocol/](docs/protocol/README.md) | Handbell Gesture Protocol (HGP) — the hardware-agnostic input contract |
-| `spikes/` | Spike code (one folder per spike); `s1-phone-bell`, `s4-web-host`, `s5-chart-pipeline`, `i2-web-phones` carry forward until they graduate per [ADR-0010](docs/decisions/0010-product-layout.md) (Proposed) |
+| `spikes/` | Spike code, including the S9 browser and I2 local hosts, until the product moves to `apps/` and `packages/` per [ADR-0010](docs/decisions/0010-product-layout.md) (Accepted) |
 | [tools/setup/](tools/setup/README.md) | Idempotent machine setup: web stack (`setup-web.ps1`), YARG fork (`setup-yarg.ps1`) |
 | [docs/design/](docs/design/visual-identity.md) | Visual identity, the pitch-class colour palette, and the [brand guide](docs/design/brand.md) (name rules, logo direction, mascot brief) |
 | [attribution/](attribution/register.json), [ATTRIBUTION.md](ATTRIBUTION.md) | Asset register (provenance + license per asset) and the generated credits |
 | [tools/licensing/](tools/licensing/README.md) | License gate, asset-register checks, attribution generator (CI: `licensing`) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Licenses, asset checklist, gen-AI rules, DCO sign-off |
 | [AGENTS.md](AGENTS.md) | How agents (and humans) work in this repo |
+
+## Product development
+
+Run `npm ci` from the repository root on Node.js 22+, then `npm run typecheck` and
+`npm test`. The product workspace temporarily includes S1, S4, S5, I2 and S9, all
+using the root `package-lock.json`; use `npm run <script> -w <workspace-name>` to run
+a script in one of them. Root `npm test` generates the I2 charts first. The
+[`product` workflow](.github/workflows/product.yml) generates them during the
+S9 Worker dry run; it never deploys. To validate the fixed reviewed backing,
+run `npm run deploy:worker -w s9-page-host -- --reviewed-backing` or opt in when
+dispatching `product` manually.
+
+The [Capacitor shell](spikes/s9-page-host/README.md#app-shells-app) and
+[Windows packager](tools/package/windows/README.md) keep their own installs and
+lockfiles. Historical experiments such as S6 are not installed as workspaces.
 
 ## Code signing policy
 

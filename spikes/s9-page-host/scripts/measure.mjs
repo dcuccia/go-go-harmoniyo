@@ -141,13 +141,11 @@ window.peerJoin = (room, params, timeoutMs = 20000) => new Promise((resolve) => 
 `;
 
 // ── run ────────────────────────────────────────────────────────────────────
-const s1Tsx = join(s1, 'node_modules', 'tsx', 'dist', 'cli.mjs');
-const s9Tsx = join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
-const s1Host = await start('s1 host', s1, [s1Tsx, 'src/host/server.ts', '--no-open', '--no-https', '--http-port', String(S1_PORT), '--rtc', 'on'], /RTC:/);
+const s1Host = await start('s1 host', s1, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--no-https', '--http-port', String(S1_PORT), '--rtc', 'on'], /RTC:/);
 console.log('s1 host started');
 await waitHttp(`http://127.0.0.1:${S1_PORT}/`);
 console.log('s1 host up');
-const s9Dev = await start('s9 dev server', root, [s9Tsx, 'server/dev-server.ts', '--port', String(S9_PORT), '--host', '127.0.0.1', '--no-stun', '--turn-port', String(TURN_PORT)], /S9 dev server/);
+const s9Dev = await start('s9 dev server', root, ['--import', 'tsx', 'server/dev-server.ts', '--port', String(S9_PORT), '--host', '127.0.0.1', '--no-stun', '--turn-port', String(TURN_PORT)], /S9 dev server/);
 
 const browser = await chromium.launch({
   channel: opt('channel', 'chrome'),
