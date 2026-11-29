@@ -3,9 +3,9 @@
 // parallels against the melody, chord agreement on the beat grid, and handbell playability
 // (S5 assign/repair via buildPart).
 // @ts-ignore -- S5 JS modules
-import { beatGrid, makeTimeMap, parseChordSymbol, pitchName } from '../../s5-chart-pipeline/src/score.mjs';
+import { beatGrid, makeTimeMap, parseChordSymbol, pitchName } from '../../../packages/charts/src/score.mjs';
 // @ts-ignore
-import { buildPart, fitHandbellSet, formSong } from '../../s5-chart-pipeline/src/chart.mjs';
+import { buildPart, fitHandbellSet, formSong } from '../../../packages/charts/src/chart.mjs';
 import { tonicPc, type Chord, type Note, type Score } from './abc-io.ts';
 
 export { beatGrid, makeTimeMap, parseChordSymbol, pitchName };

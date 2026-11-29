@@ -7,9 +7,13 @@ model/terms. `prompts.md` preserves the musical instructions and review packet; 
 path is omitted. See the S5 entries in `attribution/register.json` for the editions and their
 separate license and source checks. The unrelated two-song pilot files are not included.
 
-`build.mjs`, `engine.mjs` and `specs.mjs` are the deterministic authoring sources; they are not
-called by any product build. `node build.mjs` here writes scratch files to `out/` when the default
-I2 charts have been generated. Their `sourceHash` can differ between CRLF and LF checkouts.
+`build.mjs`, `engine.mjs` and `specs.mjs` are the pinned authoring sources, not called by
+any product build. To reproduce them, use a separate checkout of the pre-migration revision
+`2004cbc33eb10284e77a5e37a050e9d55232e19a`, generate the default I2 charts with
+`npm run charts -w i2-web-phones`, then run `node build.mjs` from this provenance directory
+in that checkout. It writes scratch files to `out/`. The current chart pipeline and sources
+live in `packages/charts/` and `content/`. The index `sourceHash` can differ with the input
+paths and checkout line endings.
 The build of the website uses the exact pinned catalog, validates the actual chart JSON bytes,
 and updates only the per-form envelope's `sourceHash` to the index supplied with that website;
 the note arrays remain identical.

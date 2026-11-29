@@ -6,11 +6,11 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 // @ts-ignore -- S5 JS modules
-import { realizeLeadSheet, dedupe } from '../../s5-chart-pipeline/src/arrange.mjs';
+import { realizeLeadSheet, dedupe } from '../../../packages/charts/src/arrange.mjs';
 // @ts-ignore
-import { buildChart, stringifyChart } from '../../s5-chart-pipeline/src/chart.mjs';
+import { buildChart, stringifyChart } from '../../../packages/charts/src/chart.mjs';
 // @ts-ignore
-import { validate } from '../../s5-chart-pipeline/src/validate.mjs';
+import { validate } from '../../../packages/charts/src/validate.mjs';
 import { abcHeader, parseAbc, parseFragment, type Note, type Score } from '../src/abc-io.ts';
 import { assemble } from '../src/assemble.ts';
 import { S6_DIR, template, runTag } from '../src/llm.ts';
@@ -84,7 +84,7 @@ if (argv.includes('--from-results')) {
 }
 
 // ---- charts from the ABC candidates ----
-const schema = JSON.parse(readFileSync(join(S6_DIR, '..', 's5-chart-pipeline', 'schema', 'chart.schema.json'), 'utf8'));
+const schema = JSON.parse(readFileSync(new URL('../../../packages/charts/schema/chart.schema.json', import.meta.url), 'utf8'));
 const rows: string[] = [];
 for (const f of readdirSync(candDir).filter((x) => x.endsWith('.abc')).sort()) {
   const text = readFileSync(join(candDir, f), 'utf8');

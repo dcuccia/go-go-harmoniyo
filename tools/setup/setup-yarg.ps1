@@ -358,7 +358,7 @@ if ($SkipBuild) {
 
 # --- 10. Songs ----------------------------------------------------------------------------------
 $songStep = 'YARG songs (S5 + bell stems)'
-$exports = Join-Path $repo 'spikes\s5-chart-pipeline\exports'
+$exports = Join-Path $repo 'content\charts\yarg'
 if ($SkipSongs) {
     Add-SetupResult $songStep skipped '-SkipSongs'
 } else {

@@ -16,7 +16,9 @@ on:
       - 'packages/sensing/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
-      - 'spikes/s5-chart-pipeline/**'
+      - 'packages/charts/**'
+      - 'content/**'
+      - 'tools/charts/**'
       - 'docs/design/brand/**'
       - '.github/workflows/s9-page-host.yml'
   push:
@@ -31,7 +33,9 @@ on:
       - 'packages/sensing/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
-      - 'spikes/s5-chart-pipeline/**'
+      - 'packages/charts/**'
+      - 'content/**'
+      - 'tools/charts/**'
       - 'docs/design/brand/**'
       - '.github/workflows/s9-page-host.yml'
   workflow_dispatch:

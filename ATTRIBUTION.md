@@ -201,7 +201,7 @@ repository "MIT" in a way that hides them.
 
 **Jingle Bells (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/jingle-bells.abc` (1 file(s))
+- Files: `content/songs/jingle-bells.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: James Lord Pierpont (melody, 1857, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -215,7 +215,7 @@ repository "MIT" in a way that hides them.
 
 **Joy to the World (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/joy-to-the-world.abc` (1 file(s))
+- Files: `content/songs/joy-to-the-world.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Lowell Mason (tune ANTIOCH, 1839, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -229,7 +229,7 @@ repository "MIT" in a way that hides them.
 
 **Silent Night (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/silent-night.abc` (1 file(s))
+- Files: `content/songs/silent-night.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Franz Xaver Gruber (melody, 1818, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -243,7 +243,7 @@ repository "MIT" in a way that hides them.
 
 **Deck the Halls (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/deck-the-halls.abc` (1 file(s))
+- Files: `content/songs/deck-the-halls.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional Welsh (melody 'Nos Galan', public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -257,7 +257,7 @@ repository "MIT" in a way that hides them.
 
 **We Wish You a Merry Christmas (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/we-wish-you-a-merry-christmas.abc` (1 file(s))
+- Files: `content/songs/we-wish-you-a-merry-christmas.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional English, West Country (melody, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -271,7 +271,7 @@ repository "MIT" in a way that hides them.
 
 **God Rest Ye Merry, Gentlemen (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/god-rest-ye-merry-gentlemen.abc` (1 file(s))
+- Files: `content/songs/god-rest-ye-merry-gentlemen.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional English (London tune, 18th c., public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -285,7 +285,7 @@ repository "MIT" in a way that hides them.
 
 **We Three Kings (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/we-three-kings.abc` (1 file(s))
+- Files: `content/songs/we-three-kings.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: John Henry Hopkins Jr. (melody, 1857, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -299,7 +299,7 @@ repository "MIT" in a way that hides them.
 
 **Angels We Have Heard on High (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/angels-we-have-heard-on-high.abc` (1 file(s))
+- Files: `content/songs/angels-we-have-heard-on-high.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional French (tune GLORIA, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -313,7 +313,7 @@ repository "MIT" in a way that hides them.
 
 **O Christmas Tree (O Tannenbaum) (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/o-christmas-tree.abc` (1 file(s))
+- Files: `content/songs/o-christmas-tree.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional German (melody, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -327,7 +327,7 @@ repository "MIT" in a way that hides them.
 
 **Jolly Old St. Nicholas (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/jolly-old-st-nicholas.abc` (1 file(s))
+- Files: `content/songs/jolly-old-st-nicholas.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional American (melody as printed 1881, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -341,7 +341,7 @@ repository "MIT" in a way that hides them.
 
 **Ding Dong Merrily on High (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/ding-dong-merrily-on-high.abc` (1 file(s))
+- Files: `content/songs/ding-dong-merrily-on-high.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Thoinot Arbeau, 'Branle de l'Official', Orchesographie (1588, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -355,7 +355,7 @@ repository "MIT" in a way that hides them.
 
 **Auld Lang Syne (lead sheet, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/auld-lang-syne.abc` (1 file(s))
+- Files: `content/songs/auld-lang-syne.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional Scottish (air, public domain); Go Go HarmoniYo S5 agent session (encoding and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -369,7 +369,7 @@ repository "MIT" in a way that hides them.
 
 **The Holly and the Ivy (SATB, ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/the-holly-and-the-ivy.abc` (1 file(s))
+- Files: `content/songs/the-holly-and-the-ivy.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Traditional English (melody, public domain); Go Go HarmoniYo S5 agent session (encoding, harmony and chord symbols)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -383,7 +383,7 @@ repository "MIT" in a way that hides them.
 
 **Carol of the Bells (Shchedryk), three-voice arrangement (ABC)**
 
-- Files: `spikes/s5-chart-pipeline/songs/carol-of-the-bells.abc` (1 file(s))
+- Files: `content/songs/carol-of-the-bells.abc` (1 file(s))
 - Origin: ai-generated
 - Authors: Mykola Leontovych (1877–1921), based on a traditional Ukrainian New Year's song; Go Go HarmoniYo S5 agent session (original handbell arrangement and ABC encoding)
 - Copyright: Melody public domain; encoding 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -399,7 +399,7 @@ repository "MIT" in a way that hides them.
 
 **S5 MusicXML importer test fixture**
 
-- Files: `spikes/s5-chart-pipeline/test/fixtures/*` (1 file(s))
+- Files: `packages/charts/test/fixtures/*` (1 file(s))
 - Origin: ai-generated
 - Authors: Go Go HarmoniYo S5 agent session
 - Copyright: 2026 Go Go HarmoniYo contributors, dedicated to the public domain
@@ -413,15 +413,15 @@ repository "MIT" in a way that hides them.
 
 **Carol (hymn tune for 'It Came Upon the Midnight Clear'), Mutopia edition**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/carol.*` (2 file(s))
+- Files: `content/sources/mutopia/carol.*` (2 file(s))
 - Origin: third-party
 - Authors: Richard Storrs Willis (composer, 1850); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1231), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1231> (Mutopia-2008/01/13-1231), retrieved 2026-10-23
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-23) and the LilyPond source's copyright field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/carol.ly` ← <https://www.mutopiaproject.org/ftp/WillisRS/carol/carol.ly> sha256 `721e2c5bf7efe5cd0038c5ad6e62bcf591be2af910c74d5aa2b2e672c7f256ed`
-  - `spikes/s5-chart-pipeline/sources/mutopia/carol.mid` ← <https://www.mutopiaproject.org/ftp/WillisRS/carol/carol.mid> sha256 `0e1f08dd5e6840949cfa700c026643d6d748402d1b83336a9a723e94db1e8104`
+  - `content/sources/mutopia/carol.ly` ← <https://www.mutopiaproject.org/ftp/WillisRS/carol/carol.ly> sha256 `721e2c5bf7efe5cd0038c5ad6e62bcf591be2af910c74d5aa2b2e672c7f256ed`
+  - `content/sources/mutopia/carol.mid` ← <https://www.mutopiaproject.org/ftp/WillisRS/carol/carol.mid> sha256 `0e1f08dd5e6840949cfa700c026643d6d748402d1b83336a9a723e94db1e8104`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by IP audit (agent), pending owner confirmation on 2026-10-23
@@ -430,15 +430,15 @@ repository "MIT" in a way that hides them.
 
 **Good King Wenceslas, Mutopia edition**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/GoodKingWenceslas.*` (2 file(s))
+- Files: `content/sources/mutopia/GoodKingWenceslas.*` (2 file(s))
 - Origin: third-party
 - Authors: Piae Cantiones (melody, 1582); J. M. Neale (words, 1853); James Kilfiger (typesetter)
 - Copyright: Typeset by James Kilfiger for the Mutopia Project (Mutopia-2007/01/10-905), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=905> (Mutopia-2007/01/10-905), retrieved 2026-10-23
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-23) and the LilyPond source's copyright field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/GoodKingWenceslas.ly` ← <https://www.mutopiaproject.org/ftp/Anonymous/GoodKingWenceslas/GoodKingWenceslas.ly> sha256 `d5967412ef47cc91add5eb361c25392273aaa7557028bfd76b1becb3af0e35e7`
-  - `spikes/s5-chart-pipeline/sources/mutopia/GoodKingWenceslas.mid` ← <https://www.mutopiaproject.org/ftp/Anonymous/GoodKingWenceslas/GoodKingWenceslas.mid> sha256 `f854da74a0790af27192f9b0002348649852dbcfcaa26e490e789517b2dde97a`
+  - `content/sources/mutopia/GoodKingWenceslas.ly` ← <https://www.mutopiaproject.org/ftp/Anonymous/GoodKingWenceslas/GoodKingWenceslas.ly> sha256 `d5967412ef47cc91add5eb361c25392273aaa7557028bfd76b1becb3af0e35e7`
+  - `content/sources/mutopia/GoodKingWenceslas.mid` ← <https://www.mutopiaproject.org/ftp/Anonymous/GoodKingWenceslas/GoodKingWenceslas.mid> sha256 `f854da74a0790af27192f9b0002348649852dbcfcaa26e490e789517b2dde97a`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy.
 - Review: approved by IP audit (agent), pending owner confirmation on 2026-10-23
@@ -447,15 +447,15 @@ repository "MIT" in a way that hides them.
 
 **The Holly and the Ivy, Mutopia edition**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/thehollyandtheivy.*` (2 file(s))
+- Files: `content/sources/mutopia/thehollyandtheivy.*` (2 file(s))
 - Origin: third-party
 - Authors: Traditional English (melody); Geoffrey Lehr (typesetter)
 - Copyright: Typeset by Geoffrey Lehr for the Mutopia Project (Mutopia-2005/12/23-644), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=644> (Mutopia-2005/12/23-644), retrieved 2026-10-23
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-23) and the LilyPond source's copyright field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/thehollyandtheivy.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/thehollyandtheivy/thehollyandtheivy.ly> sha256 `b5de0ee05f7d516cd7515b32acd24ed3e9e2a0e0cac7b87f540cb60abd8e8c08`
-  - `spikes/s5-chart-pipeline/sources/mutopia/thehollyandtheivy.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/thehollyandtheivy/thehollyandtheivy.mid> sha256 `103692f749b39bf85c0bef8fba057f74c06d1de130aec01fd38f2eede2b22c4b`
+  - `content/sources/mutopia/thehollyandtheivy.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/thehollyandtheivy/thehollyandtheivy.ly> sha256 `b5de0ee05f7d516cd7515b32acd24ed3e9e2a0e0cac7b87f540cb60abd8e8c08`
+  - `content/sources/mutopia/thehollyandtheivy.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/thehollyandtheivy/thehollyandtheivy.mid> sha256 `103692f749b39bf85c0bef8fba057f74c06d1de130aec01fd38f2eede2b22c4b`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy.
 - Review: approved by IP audit (agent), pending owner confirmation on 2026-10-23
@@ -464,15 +464,15 @@ repository "MIT" in a way that hides them.
 
 **O Come, All Ye Faithful (tune ADESTE FIDELES), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/adeste_fideles.*` (2 file(s))
+- Files: `content/sources/mutopia/adeste_fideles.*` (2 file(s))
 - Origin: third-party
 - Authors: John Francis Wade (tune ADESTE FIDELES, c. 1743); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1220), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1220> (Mutopia-2008/01/13-1220), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/adeste_fideles.ly` ← <https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.ly> sha256 `75e2152e43828a22e02632d57c5bf9a8325734a5b6132264c4021a51cc20a644`
-  - `spikes/s5-chart-pipeline/sources/mutopia/adeste_fideles.mid` ← <https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.mid> sha256 `d6fe90acc41b3da16a932e636c75219d4accae3bf89105741581825b7a889976`
+  - `content/sources/mutopia/adeste_fideles.ly` ← <https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.ly> sha256 `75e2152e43828a22e02632d57c5bf9a8325734a5b6132264c4021a51cc20a644`
+  - `content/sources/mutopia/adeste_fideles.mid` ← <https://www.mutopiaproject.org/ftp/WadeJF/adeste_fideles/adeste_fideles.mid> sha256 `d6fe90acc41b3da16a932e636c75219d4accae3bf89105741581825b7a889976`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -481,15 +481,15 @@ repository "MIT" in a way that hides them.
 
 **Hark! The Herald Angels Sing (tune MENDELSSOHN), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/mendelssohn.*` (2 file(s))
+- Files: `content/sources/mutopia/mendelssohn.*` (2 file(s))
 - Origin: third-party
 - Authors: Felix Mendelssohn (tune MENDELSSOHN, 1840); Charles Wesley (words, 1739); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1261), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1261> (Mutopia-2008/01/13-1261), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/mendelssohn.ly` ← <https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/mendelssohn/mendelssohn.ly> sha256 `98e4566aac8733138b97a6f96a35a2f873c47c933835bc48ff65898bd037dc7a`
-  - `spikes/s5-chart-pipeline/sources/mutopia/mendelssohn.mid` ← <https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/mendelssohn/mendelssohn.mid> sha256 `0e8cbffa0a338e1df93110256d8968b2fd807355151c5130733aa15b1365cc61`
+  - `content/sources/mutopia/mendelssohn.ly` ← <https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/mendelssohn/mendelssohn.ly> sha256 `98e4566aac8733138b97a6f96a35a2f873c47c933835bc48ff65898bd037dc7a`
+  - `content/sources/mutopia/mendelssohn.mid` ← <https://www.mutopiaproject.org/ftp/Mendelssohn-BartholdyF/mendelssohn/mendelssohn.mid> sha256 `0e8cbffa0a338e1df93110256d8968b2fd807355151c5130733aa15b1365cc61`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -498,15 +498,15 @@ repository "MIT" in a way that hides them.
 
 **The First Noel, Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/first_noel.*` (2 file(s))
+- Files: `content/sources/mutopia/first_noel.*` (2 file(s))
 - Origin: third-party
 - Authors: Traditional English (melody, first published 1833); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1243), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1243> (Mutopia-2008/01/13-1243), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/first_noel.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.ly> sha256 `9c3826496117f17e3bd1768020371a93194796ef9f12041afb54ad7e37daa923`
-  - `spikes/s5-chart-pipeline/sources/mutopia/first_noel.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.mid> sha256 `5529d7e725981d92b5649b820c431e77a08fb71f0db94249d994e67a28546dea`
+  - `content/sources/mutopia/first_noel.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.ly> sha256 `9c3826496117f17e3bd1768020371a93194796ef9f12041afb54ad7e37daa923`
+  - `content/sources/mutopia/first_noel.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/first_noel/first_noel.mid> sha256 `5529d7e725981d92b5649b820c431e77a08fb71f0db94249d994e67a28546dea`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -515,15 +515,15 @@ repository "MIT" in a way that hides them.
 
 **O Little Town of Bethlehem (tune ST. LOUIS), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/st_louis.*` (2 file(s))
+- Files: `content/sources/mutopia/st_louis.*` (2 file(s))
 - Origin: third-party
 - Authors: Lewis H. Redner (tune ST. LOUIS, 1868); Phillips Brooks (words, 1868); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/02/19-1292), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1292> (Mutopia-2008/02/19-1292), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/st_louis.ly` ← <https://www.mutopiaproject.org/ftp/RednerLH/st_louis/st_louis.ly> sha256 `302611825c0733e76a878e8b1b4960b850ba3c21542c1fe4ba2a002160ee0d68`
-  - `spikes/s5-chart-pipeline/sources/mutopia/st_louis.mid` ← <https://www.mutopiaproject.org/ftp/RednerLH/st_louis/st_louis.mid> sha256 `fdd5a9362ae05bf3b8e667de5ca3c1e73b6832e0da9600b86315ff637589183b`
+  - `content/sources/mutopia/st_louis.ly` ← <https://www.mutopiaproject.org/ftp/RednerLH/st_louis/st_louis.ly> sha256 `302611825c0733e76a878e8b1b4960b850ba3c21542c1fe4ba2a002160ee0d68`
+  - `content/sources/mutopia/st_louis.mid` ← <https://www.mutopiaproject.org/ftp/RednerLH/st_louis/st_louis.mid> sha256 `fdd5a9362ae05bf3b8e667de5ca3c1e73b6832e0da9600b86315ff637589183b`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -532,15 +532,15 @@ repository "MIT" in a way that hides them.
 
 **What Child Is This (tune GREENSLEEVES), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/greensleeves.*` (2 file(s))
+- Files: `content/sources/mutopia/greensleeves.*` (2 file(s))
 - Origin: third-party
 - Authors: Traditional English (tune GREENSLEEVES, 16th c.); William Chatterton Dix (words, 1865); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2014/03/30-1247), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1247> (Mutopia-2014/03/30-1247), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/greensleeves.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.ly> sha256 `e580b31e882580d7f96d52e8aafd79b8e2f4e89ad9b32c360af9f5814a2d7a37`
-  - `spikes/s5-chart-pipeline/sources/mutopia/greensleeves.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.mid> sha256 `04a6e03dd6128aa291aa75e4df757bbba40567ef885eca18d14d51d9365cb8e8`
+  - `content/sources/mutopia/greensleeves.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.ly> sha256 `e580b31e882580d7f96d52e8aafd79b8e2f4e89ad9b32c360af9f5814a2d7a37`
+  - `content/sources/mutopia/greensleeves.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/greensleeves/greensleeves.mid> sha256 `04a6e03dd6128aa291aa75e4df757bbba40567ef885eca18d14d51d9365cb8e8`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -549,15 +549,15 @@ repository "MIT" in a way that hides them.
 
 **Away in a Manger (tune MUELLER), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/mueller.*` (2 file(s))
+- Files: `content/sources/mutopia/mueller.*` (2 file(s))
 - Origin: third-party
 - Authors: James Ramsey Murray (tune MUELLER, 1887); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1264), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1264> (Mutopia-2008/01/13-1264), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/mueller.ly` ← <https://www.mutopiaproject.org/ftp/MurrayJR/mueller/mueller.ly> sha256 `452892017f5b9487375d28787e1caafba190928191563c7a9d42ab1d4ba83f65`
-  - `spikes/s5-chart-pipeline/sources/mutopia/mueller.mid` ← <https://www.mutopiaproject.org/ftp/MurrayJR/mueller/mueller.mid> sha256 `d3a6632c836fa9190191ae300a249fb61916fb47679af565d72fb551f77ee228`
+  - `content/sources/mutopia/mueller.ly` ← <https://www.mutopiaproject.org/ftp/MurrayJR/mueller/mueller.ly> sha256 `452892017f5b9487375d28787e1caafba190928191563c7a9d42ab1d4ba83f65`
+  - `content/sources/mutopia/mueller.mid` ← <https://www.mutopiaproject.org/ftp/MurrayJR/mueller/mueller.mid> sha256 `d3a6632c836fa9190191ae300a249fb61916fb47679af565d72fb551f77ee228`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -566,15 +566,15 @@ repository "MIT" in a way that hides them.
 
 **O Come, O Come, Emmanuel (tune VENI EMMANUEL), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/veniemma.*` (2 file(s))
+- Files: `content/sources/mutopia/veniemma.*` (2 file(s))
 - Origin: third-party
 - Authors: Traditional (15th-c. French melody, tune VENI EMMANUEL); Thomas Helmore (arranger, 1856); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/02/19-1300), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1300> (Mutopia-2008/02/19-1300), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/veniemma.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/veniemma/veniemma.ly> sha256 `985895a084729980da17758720e4aa0db3a86bb7fca9dde9a1db33874572be07`
-  - `spikes/s5-chart-pipeline/sources/mutopia/veniemma.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/veniemma/veniemma.mid> sha256 `935dfdd5d7fa90b8d78a52990dc6bbe16c818d0be20e710e58ab471a08093224`
+  - `content/sources/mutopia/veniemma.ly` ← <https://www.mutopiaproject.org/ftp/Traditional/veniemma/veniemma.ly> sha256 `985895a084729980da17758720e4aa0db3a86bb7fca9dde9a1db33874572be07`
+  - `content/sources/mutopia/veniemma.mid` ← <https://www.mutopiaproject.org/ftp/Traditional/veniemma/veniemma.mid> sha256 `935dfdd5d7fa90b8d78a52990dc6bbe16c818d0be20e710e58ab471a08093224`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -583,15 +583,15 @@ repository "MIT" in a way that hides them.
 
 **In the Bleak Midwinter (tune CRANHAM), Mutopia edition (SATB)**
 
-- Files: `spikes/s5-chart-pipeline/sources/mutopia/cranham.*` (2 file(s))
+- Files: `content/sources/mutopia/cranham.*` (2 file(s))
 - Origin: third-party
 - Authors: Gustav Holst (tune CRANHAM, 1906); Christina Rossetti (words, 1872); Steve Dunlop (typesetter)
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1233), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
 - Source: <https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1233> (Mutopia-2008/01/13-1233), retrieved 2026-10-25
 - License evidence: Piece page 'Copyright: Public Domain' (checked 2026-10-25) and the LilyPond source's copyright/license field and tagline.
-  - `spikes/s5-chart-pipeline/sources/mutopia/cranham.ly` ← <https://www.mutopiaproject.org/ftp/HolstGT/cranham/cranham.ly> sha256 `e5ffd19b9aab0b5789b120e633151a8d5d8b97786646ead8cfb85b321fb073a0`
-  - `spikes/s5-chart-pipeline/sources/mutopia/cranham.mid` ← <https://www.mutopiaproject.org/ftp/HolstGT/cranham/cranham.mid> sha256 `8bdd6cb58b8bef36cfa18ae2046128ae3faddf9ed2be1341d3fa09ee9aa745e1`
+  - `content/sources/mutopia/cranham.ly` ← <https://www.mutopiaproject.org/ftp/HolstGT/cranham/cranham.ly> sha256 `e5ffd19b9aab0b5789b120e633151a8d5d8b97786646ead8cfb85b321fb073a0`
+  - `content/sources/mutopia/cranham.mid` ← <https://www.mutopiaproject.org/ftp/HolstGT/cranham/cranham.mid> sha256 `8bdd6cb58b8bef36cfa18ae2046128ae3faddf9ed2be1341d3fa09ee9aa745e1`
 - Modifications: none (byte-identical to the Mutopia files; the .ly keeps its tagline notice)
 - Reuse limits: None required. We keep the Mutopia notice and credit the typesetter as a courtesy. Source of the edition: www.cyberhymnal.org.
 - Review: approved by License check (agent session), pending owner confirmation on 2026-10-25
@@ -600,8 +600,8 @@ repository "MIT" in a way that hides them.
 
 **S5 handbell charts and Clone Hero/YARG exports generated from the CC0 lead sheets**
 
-- Files: `spikes/s5-chart-pipeline/charts/{deck-the-halls,jingle-bells,joy-to-the-world,silent-night,we-wish-you-a-merry-christmas}.json`, `spikes/s5-chart-pipeline/exports/{deck-the-halls,jingle-bells,joy-to-the-world,silent-night,we-wish-you-a-merry-christmas}/*` (35 file(s))
-- Origin: derived — from [s5-jingle-bells-abc](#s5-jingle-bells-abc), [s5-joy-to-the-world-abc](#s5-joy-to-the-world-abc), [s5-silent-night-abc](#s5-silent-night-abc), [s5-deck-the-halls-abc](#s5-deck-the-halls-abc), [s5-we-wish-you-a-merry-christmas-abc](#s5-we-wish-you-a-merry-christmas-abc) via `node spikes/s5-chart-pipeline/build.mjs`
+- Files: `content/charts/{deck-the-halls,jingle-bells,joy-to-the-world,silent-night,we-wish-you-a-merry-christmas}.json`, `content/charts/yarg/{deck-the-halls,jingle-bells,joy-to-the-world,silent-night,we-wish-you-a-merry-christmas}/*` (35 file(s))
+- Origin: derived — from [s5-jingle-bells-abc](#s5-jingle-bells-abc), [s5-joy-to-the-world-abc](#s5-joy-to-the-world-abc), [s5-silent-night-abc](#s5-silent-night-abc), [s5-deck-the-halls-abc](#s5-deck-the-halls-abc), [s5-we-wish-you-a-merry-christmas-abc](#s5-we-wish-you-a-merry-christmas-abc) via `node tools/charts/build.mjs`
 - Authors: Go Go HarmoniYo S5 chart pipeline
 - Copyright: 2026 Go Go HarmoniYo contributors (generated), dedicated to the public domain
 - License: [CC0 1.0 Universal (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) (`CC0-1.0`)
@@ -613,8 +613,8 @@ repository "MIT" in a way that hides them.
 
 **S5 charts and exports for 'It Came Upon the Midnight Clear'**
 
-- Files: `spikes/s5-chart-pipeline/charts/it-came-upon-the-midnight-clear.json`, `spikes/s5-chart-pipeline/exports/it-came-upon-the-midnight-clear/*` (7 file(s))
-- Origin: derived — from [mutopia-carol](#mutopia-carol) via `node spikes/s5-chart-pipeline/build.mjs`
+- Files: `content/charts/it-came-upon-the-midnight-clear.json`, `content/charts/yarg/it-came-upon-the-midnight-clear/*` (7 file(s))
+- Origin: derived — from [mutopia-carol](#mutopia-carol) via `node tools/charts/build.mjs`
 - Authors: Go Go HarmoniYo S5 chart pipeline
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project (Mutopia-2008/01/13-1231), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
@@ -626,8 +626,8 @@ repository "MIT" in a way that hides them.
 
 **S5 charts and exports for 'Good King Wenceslas'**
 
-- Files: `spikes/s5-chart-pipeline/charts/good-king-wenceslas.json`, `spikes/s5-chart-pipeline/exports/good-king-wenceslas/*` (7 file(s))
-- Origin: derived — from [mutopia-good-king-wenceslas](#mutopia-good-king-wenceslas) via `node spikes/s5-chart-pipeline/build.mjs`
+- Files: `content/charts/good-king-wenceslas.json`, `content/charts/yarg/good-king-wenceslas/*` (7 file(s))
+- Origin: derived — from [mutopia-good-king-wenceslas](#mutopia-good-king-wenceslas) via `node tools/charts/build.mjs`
 - Authors: Go Go HarmoniYo S5 chart pipeline
 - Copyright: Typeset by James Kilfiger for the Mutopia Project (Mutopia-2007/01/10-905), placed in the public domain
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
@@ -714,8 +714,8 @@ repository "MIT" in a way that hides them.
 
 **S5 charts and exports for the Mutopia SATB carols added 2026-10-25**
 
-- Files: `spikes/s5-chart-pipeline/charts/{o-come-all-ye-faithful,hark-the-herald-angels-sing,the-first-noel,o-little-town-of-bethlehem,what-child-is-this,away-in-a-manger,o-come-o-come-emmanuel,in-the-bleak-midwinter}.json`, `spikes/s5-chart-pipeline/exports/{o-come-all-ye-faithful,hark-the-herald-angels-sing,the-first-noel,o-little-town-of-bethlehem,what-child-is-this,away-in-a-manger,o-come-o-come-emmanuel,in-the-bleak-midwinter}/*` (56 file(s))
-- Origin: derived — from [mutopia-o-come-all-ye-faithful](#mutopia-o-come-all-ye-faithful), [mutopia-hark-the-herald-angels-sing](#mutopia-hark-the-herald-angels-sing), [mutopia-the-first-noel](#mutopia-the-first-noel), [mutopia-o-little-town-of-bethlehem](#mutopia-o-little-town-of-bethlehem), [mutopia-what-child-is-this](#mutopia-what-child-is-this), [mutopia-away-in-a-manger](#mutopia-away-in-a-manger), [mutopia-o-come-o-come-emmanuel](#mutopia-o-come-o-come-emmanuel), [mutopia-in-the-bleak-midwinter](#mutopia-in-the-bleak-midwinter) via `node spikes/s5-chart-pipeline/build.mjs`
+- Files: `content/charts/{o-come-all-ye-faithful,hark-the-herald-angels-sing,the-first-noel,o-little-town-of-bethlehem,what-child-is-this,away-in-a-manger,o-come-o-come-emmanuel,in-the-bleak-midwinter}.json`, `content/charts/yarg/{o-come-all-ye-faithful,hark-the-herald-angels-sing,the-first-noel,o-little-town-of-bethlehem,what-child-is-this,away-in-a-manger,o-come-o-come-emmanuel,in-the-bleak-midwinter}/*` (56 file(s))
+- Origin: derived — from [mutopia-o-come-all-ye-faithful](#mutopia-o-come-all-ye-faithful), [mutopia-hark-the-herald-angels-sing](#mutopia-hark-the-herald-angels-sing), [mutopia-the-first-noel](#mutopia-the-first-noel), [mutopia-o-little-town-of-bethlehem](#mutopia-o-little-town-of-bethlehem), [mutopia-what-child-is-this](#mutopia-what-child-is-this), [mutopia-away-in-a-manger](#mutopia-away-in-a-manger), [mutopia-o-come-o-come-emmanuel](#mutopia-o-come-o-come-emmanuel), [mutopia-in-the-bleak-midwinter](#mutopia-in-the-bleak-midwinter) via `node tools/charts/build.mjs`
 - Authors: Go Go HarmoniYo S5 chart pipeline
 - Copyright: Typeset by Steve Dunlop for the Mutopia Project, placed in the public domain (per-song ids in the source entries)
 - License: [Public domain (Mutopia Project dedication)](LICENSES/LicenseRef-Mutopia-PublicDomain.txt) (`LicenseRef-Mutopia-PublicDomain`)
@@ -726,8 +726,8 @@ repository "MIT" in a way that hides them.
 
 **S5 charts and exports for the CC0 self-encoded carols added 2026-10-25 (8 lead sheets/arrangements + Holly and the Ivy SATB)**
 
-- Files: `spikes/s5-chart-pipeline/charts/{god-rest-ye-merry-gentlemen,we-three-kings,angels-we-have-heard-on-high,o-christmas-tree,jolly-old-st-nicholas,ding-dong-merrily-on-high,auld-lang-syne,the-holly-and-the-ivy,carol-of-the-bells}.json`, `spikes/s5-chart-pipeline/exports/{god-rest-ye-merry-gentlemen,we-three-kings,angels-we-have-heard-on-high,o-christmas-tree,jolly-old-st-nicholas,ding-dong-merrily-on-high,auld-lang-syne,the-holly-and-the-ivy,carol-of-the-bells}/*` (63 file(s))
-- Origin: derived — from [s5-god-rest-ye-merry-gentlemen-abc](#s5-god-rest-ye-merry-gentlemen-abc), [s5-we-three-kings-abc](#s5-we-three-kings-abc), [s5-angels-we-have-heard-on-high-abc](#s5-angels-we-have-heard-on-high-abc), [s5-o-christmas-tree-abc](#s5-o-christmas-tree-abc), [s5-jolly-old-st-nicholas-abc](#s5-jolly-old-st-nicholas-abc), [s5-ding-dong-merrily-on-high-abc](#s5-ding-dong-merrily-on-high-abc), [s5-auld-lang-syne-abc](#s5-auld-lang-syne-abc), [s5-the-holly-and-the-ivy-abc](#s5-the-holly-and-the-ivy-abc), [s5-carol-of-the-bells-abc](#s5-carol-of-the-bells-abc) via `node spikes/s5-chart-pipeline/build.mjs`
+- Files: `content/charts/{god-rest-ye-merry-gentlemen,we-three-kings,angels-we-have-heard-on-high,o-christmas-tree,jolly-old-st-nicholas,ding-dong-merrily-on-high,auld-lang-syne,the-holly-and-the-ivy,carol-of-the-bells}.json`, `content/charts/yarg/{god-rest-ye-merry-gentlemen,we-three-kings,angels-we-have-heard-on-high,o-christmas-tree,jolly-old-st-nicholas,ding-dong-merrily-on-high,auld-lang-syne,the-holly-and-the-ivy,carol-of-the-bells}/*` (63 file(s))
+- Origin: derived — from [s5-god-rest-ye-merry-gentlemen-abc](#s5-god-rest-ye-merry-gentlemen-abc), [s5-we-three-kings-abc](#s5-we-three-kings-abc), [s5-angels-we-have-heard-on-high-abc](#s5-angels-we-have-heard-on-high-abc), [s5-o-christmas-tree-abc](#s5-o-christmas-tree-abc), [s5-jolly-old-st-nicholas-abc](#s5-jolly-old-st-nicholas-abc), [s5-ding-dong-merrily-on-high-abc](#s5-ding-dong-merrily-on-high-abc), [s5-auld-lang-syne-abc](#s5-auld-lang-syne-abc), [s5-the-holly-and-the-ivy-abc](#s5-the-holly-and-the-ivy-abc), [s5-carol-of-the-bells-abc](#s5-carol-of-the-bells-abc) via `node tools/charts/build.mjs`
 - Authors: Go Go HarmoniYo S5 chart pipeline
 - Copyright: 2026 Go Go HarmoniYo contributors (generated), dedicated to the public domain
 - License: [CC0 1.0 Universal (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) (`CC0-1.0`)

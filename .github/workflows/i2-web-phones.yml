@@ -13,7 +13,10 @@ on:
       - 'packages/sensing/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
-      - 'spikes/s5-chart-pipeline/**'
+      - 'packages/charts/**'
+      - 'contracts/chart/**'
+      - 'content/**'
+      - 'tools/charts/**'
       - 'docs/design/brand/**'
       - '.github/workflows/i2-web-phones.yml'
   push:
@@ -27,7 +30,10 @@ on:
       - 'packages/sensing/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
-      - 'spikes/s5-chart-pipeline/**'
+      - 'packages/charts/**'
+      - 'contracts/chart/**'
+      - 'content/**'
+      - 'tools/charts/**'
       - 'docs/design/brand/**'
       - '.github/workflows/i2-web-phones.yml'
   workflow_dispatch:
@@ -64,8 +70,8 @@ jobs:
       - name: S4 unit tests
         working-directory: spikes/s4-web-host
         run: npm test
-      - name: S5 unit tests
-        working-directory: spikes/s5-chart-pipeline
+      - name: Chart pipeline and contract tests
+        working-directory: packages/charts
         run: npm test
       # Headless Chrome (preinstalled on ubuntu-latest). --ignore-scripts skips the pre-script's second build.
       - name: Shared controller pitch targets (emulated touchscreen)

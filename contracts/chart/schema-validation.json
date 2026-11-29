@@ -1,0 +1,59 @@
+{
+  "chart": {
+    "format": "go-go-harmoniyo.chart",
+    "formatVersion": "0.3.0",
+    "song": {
+      "id": "contract-example",
+      "title": "Chart contract example",
+      "license": { "id": "MIT" },
+      "source": { "kind": "other" }
+    },
+    "timing": {
+      "resolution": 480,
+      "tempos": [{ "tick": 0, "time": 0, "bpm": 120 }],
+      "timeSignatures": [{ "tick": 0, "numerator": 2, "denominator": 4 }],
+      "measures": [{ "number": 1, "tick": 0, "time": 0 }],
+      "endTick": 960,
+      "durationSec": 1
+    },
+    "bells": [{ "id": "G4", "midi": 67 }, { "id": "A4", "midi": 69 }],
+    "form": {
+      "id": "short",
+      "sections": [{ "index": 0, "kind": "verse", "label": "Verse", "tick": 0, "endTick": 960, "time": 0, "durSec": 1 }]
+    },
+    "parts": [{
+      "difficulty": "super-easy",
+      "arrangement": "balanced",
+      "ringerCount": 1,
+      "ringers": [{ "index": 0, "bells": ["G4"] }],
+      "notes": [{ "tick": 0, "time": 0, "bell": "G4", "ringer": 0 }],
+      "guide": [{ "tick": 480, "time": 0.5, "bell": "A4", "role": "melody" }]
+    }]
+  },
+  "cases": [
+    { "id": "short-with-guide", "patch": [], "valid": true },
+    {
+      "id": "legacy-format-without-optional-fields",
+      "patch": [
+        { "op": "replace", "path": "/format", "value": "handbell-hero.chart" },
+        { "op": "replace", "path": "/formatVersion", "value": "0.1.0" },
+        { "op": "remove", "path": "/form" },
+        { "op": "remove", "path": "/parts/0/arrangement" },
+        { "op": "remove", "path": "/parts/0/guide" },
+        { "op": "replace", "path": "/parts/0/difficulty", "value": "easy" },
+        { "op": "replace", "path": "/bells", "value": [{ "id": "G4", "midi": 67 }] }
+      ],
+      "valid": true
+    },
+    {
+      "id": "missing-song-license",
+      "patch": [{ "op": "remove", "path": "/song/license" }],
+      "valid": false
+    },
+    {
+      "id": "invalid-note-bell",
+      "patch": [{ "op": "replace", "path": "/parts/0/notes/0/bell", "value": "H9" }],
+      "valid": false
+    }
+  ]
+}

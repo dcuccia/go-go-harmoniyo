@@ -289,6 +289,11 @@ nearby clashes against the selected part's player and guide notes, without chang
 If the bells occupy the entire part, the TV labels it as such and plays no candidate notes
 instead of substituting the baseline.
 
+A checkout or build-path change can change the index fingerprint without changing a chart.
+For an existing local sidecar, compare every Short/Full chart SHA-256 to its audition pins
+before updating only the sidecar manifest's `sourceHash` to the new index value. Do not
+rebind a sidecar to changed charts or edit the reviewed S9 catalog.
+
 Recorded harp input: VSCO-2 CE, Sam Gossner and Simon Dalzell (Elan Hickler/Soundemote sample
 cutting), [CC0 at the pinned revision](https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE).
 The exact `KSHarp_*_mf.wav` inputs under `Strings/Harp` and SHA-256 pins are listed in
@@ -310,8 +315,8 @@ is not measure 1. This was a targeted audit, not a catalog-wide reharmonization.
 
 Wenceslas uses the [registered public-domain Mutopia #905 edition](../../ATTRIBUTION.md#mutopia-good-king-wenceslas),
 James Kilfiger's typesetting of C. L. Hutchins, *Carols Old and Carols New* (1916), #415:
-see the upper and lower voice lines in its [LilyPond source](../s5-chart-pipeline/sources/mutopia/GoodKingWenceslas.ly).
-Holly uses the repository's [reviewed CC0 SATB ABC](../s5-chart-pipeline/songs/the-holly-and-the-ivy.abc),
+see the upper and lower voice lines in its [LilyPond source](../../content/sources/mutopia/GoodKingWenceslas.ly).
+Holly uses the repository's [reviewed CC0 SATB ABC](../../content/songs/the-holly-and-the-ivy.abc),
 not the melody-only Mutopia edition or an experimental S6 arrangement. The fixes follow repeated
 verses and the optional transposition; the generated modulation bars are not changed.
 

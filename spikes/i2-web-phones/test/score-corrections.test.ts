@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import canonicalWenceslas from '../../s5-chart-pipeline/charts/good-king-wenceslas.json';
+import canonicalWenceslas from '../../../content/charts/good-king-wenceslas.json';
 import { generateBacking } from '../src/backing/patterns';
 import { backingTimeline, type Chord, type Timeline } from '../src/backing/timeline';
 import { buildTeamChart, GUIDE_VELOCITY, partBellNotes, type S5Chart } from '@gogoharmoniyo/core/team-chart';

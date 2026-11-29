@@ -88,7 +88,7 @@ export class ChartLibrary {
   }
 }
 
-/** S5 export lane mapping (spikes/s5-chart-pipeline/src/export.mjs `laneOf`). */
+/** Chart export lane mapping (packages/charts/src/export.mjs `laneOf`). */
 export function laneOf(bellIndex: number, bellCount: number): number {
   if (bellCount <= MAX_LANES) return bellIndex;
   return Math.round((bellIndex * (MAX_LANES - 1)) / (bellCount - 1));

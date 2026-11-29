@@ -78,6 +78,7 @@ export function songMeta(score, entry) {
     year: entry.year ?? null,
     key: score.meta.key || null,
     license: entry.license,
+    // Historical provenance in chart JSON, not the path read by loadScore.
     source: { ...entry.source, file: `spikes/s5-chart-pipeline/${posix.normalize(`songs/${entry.file}`)}` },
   };
 }

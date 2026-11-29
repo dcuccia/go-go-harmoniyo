@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { ChartLibrary, laneBells, LANE_COLORS, tierForDifficulty, YargLink, YargRoom, type Chart } from '../src/host/yarg.ts';
 
-const CHARTS = fileURLToPath(new URL('../../s5-chart-pipeline/charts', import.meta.url));
+const CHARTS = fileURLToPath(new URL('../../../content/charts', import.meta.url));
 
 function chart(): Chart {
   const ringers = (bells: string[][]) => bells.map((b, index) => ({ index, label: b.join(' '), bells: b }));

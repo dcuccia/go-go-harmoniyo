@@ -15,7 +15,7 @@ const rows: string[] = [];
 for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'accompaniment.mid'))).sort()) {
   const acc = midiNotesSeconds(readFileSync(join(dir, id, 'accompaniment.mid')));
   const mel = midiNotesSeconds(readFileSync(join(dir, id, 'melody.mid')));
-  const chart = JSON.parse(readFileSync(join(S6_DIR, '..', 's5-chart-pipeline', 'charts', `${id}.json`), 'utf8'));
+  const chart = JSON.parse(readFileSync(join(S6_DIR, '..', '..', 'content', 'charts', `${id}.json`), 'utf8'));
   const chords: { time: number; durSec: number; tones: number[]; symbol: string }[] = chart.harmony?.chords ?? [];
   const chordAt = (t: number) => chords.find((c) => c.time <= t + 1e-6 && t < c.time + c.durSec) ?? null;
   let tot = 0, fit = 0, onsets = 0, clash = 0;

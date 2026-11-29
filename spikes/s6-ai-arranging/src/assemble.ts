@@ -2,7 +2,7 @@
 // descant in voice 2, then realize bass/inner bells from the chords with S5's lead-sheet
 // realizer. Returns a Score (for S5's chart builder), role-labelled notes and the ABC text.
 // @ts-ignore -- S5 JS modules
-import { realizeLeadSheet, dedupe } from '../../s5-chart-pipeline/src/arrange.mjs';
+import { realizeLeadSheet, dedupe } from '../../../packages/charts/src/arrange.mjs';
 import { barLengths, fullBar, scoreToAbc, type Chord, type Note, type Score } from './abc-io.ts';
 import { bars, type Song } from './songs.ts';
 

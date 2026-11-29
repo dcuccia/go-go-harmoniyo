@@ -5,7 +5,7 @@
 //   public/charts/short/<song>.json  the song once
 //   public/charts/first-ring/<song>.json  opt-in Short / one-pitch parts for supported songs
 //   public/charts/index.json         song list for the lobby
-//   node scripts/build-charts.mjs [--ringers 1,2,3,4] [--profile phone-4zone] [--key-change] [--force]
+//   npm run charts -- [--ringers 1,2,3,4] [--profile phone-4zone] [--key-change] [--force]
 // --key-change adds a step up in the last verse. More notes may move to the TV guide because
 // phone pitches are fixed for the whole song.
 // Skips the work when nothing it depends on changed (hash in index.json); --force rebuilds.
@@ -13,13 +13,15 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadSong } from '../../s5-chart-pipeline/src/pipeline.mjs';
-import { buildChart, buildFirstRingChart, formSong } from '../../s5-chart-pipeline/src/chart.mjs';
-import { supportsFirstRing } from '../../s5-chart-pipeline/src/first-ring.mjs';
+import { loadSong } from '../../packages/charts/src/pipeline.mjs';
+import { buildChart, buildFirstRingChart, formSong } from '../../packages/charts/src/chart.mjs';
+import { supportsFirstRing } from '../../packages/charts/src/first-ring.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const s5 = join(here, '..', '..', 's5-chart-pipeline');
-const out = join(here, '..', 'public', 'charts');
+const repo = join(here, '..', '..');
+const songs = join(repo, 'content', 'songs');
+const inputs = [join(repo, 'packages', 'charts', 'src'), songs, join(repo, 'content', 'sources')];
+const out = join(repo, 'spikes', 'i2-web-phones', 'public', 'charts');
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : def;
@@ -31,8 +33,8 @@ const keyChange = process.argv.includes('--key-change') ? 'auto' : false;
 
 const files = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? files(join(dir, f)) : [join(dir, f)]));
 const hash = createHash('sha1');
-for (const f of [fileURLToPath(import.meta.url), ...['src', 'songs', 'sources'].flatMap((d) => files(join(s5, d)))].sort()) {
-  hash.update(relative(s5, f).replaceAll('\\', '/'));
+for (const f of [fileURLToPath(import.meta.url), ...inputs.flatMap(files)].sort()) {
+  hash.update(relative(repo, f).replaceAll('\\', '/'));
   hash.update(readFileSync(f));
 }
 hash.update(JSON.stringify({ ringerCounts, profile, keyChange }));
@@ -52,10 +54,10 @@ if (!process.argv.includes('--force') && existsSync(indexPath)) {
 
 const t0 = performance.now();
 mkdirSync(join(out, 'short'), { recursive: true });
-const manifest = JSON.parse(readFileSync(join(s5, 'songs', 'manifest.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(join(songs, 'manifest.json'), 'utf8'));
 const index = [];
 for (const entry of manifest.songs) {
-  const { score, roleNotes, song } = loadSong(entry, join(s5, 'songs'));
+  const { score, roleNotes, song } = loadSong(entry, songs);
   const forms = {};
   let firstRing;
   for (const form of ['full', 'short']) {

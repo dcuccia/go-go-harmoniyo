@@ -34,7 +34,7 @@ interface Variant { variant: string; describe: string; job: Record<string, unkno
 const jobs: Record<string, unknown>[] = [];
 const key: Record<string, Record<string, string>> = {};
 for (const id of songs) {
-  const s5 = readJson(join(SPIKES, 's5-chart-pipeline', 'charts', `${id}.json`));
+  const s5 = readJson(join(SPIKES, '..', 'content', 'charts', `${id}.json`));
   const variants: Variant[] = [
     { variant: 'procedural', describe: 'S5 chart (hard, 4 ringers) + I2 procedural backing from the S5 chords', job: { chart: s5, difficulty: 'hard', ringers: 4, backing: true } },
   ];
