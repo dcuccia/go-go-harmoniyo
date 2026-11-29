@@ -6,7 +6,8 @@
  */
 import { pathToFileURL } from 'node:url';
 import { matchNearest } from '../src/core/match.ts';
-import { DEFAULT_RING_PARAMS, expectedIoi, RingDetector, type MotionSample, type RingContext, type RingDetectorParams, type Sensitivity, type StrikeEvent } from '../src/core/ring-detector.ts';
+import type { Sensitivity } from '@gogoharmoniyo/hgp';
+import { DEFAULT_RING_PARAMS, expectedIoi, RingDetector, type MotionSample, type RingContext, type RingDetectorParams, type StrikeEvent } from '../src/core/ring-detector.ts';
 import { fmt } from '../src/core/stats.ts';
 import { distractorSession, noteSession, passageBeats, RINGERS, ringSession, SENSOR_100HZ, SENSOR_200HZ, SENSOR_60HZ, type FastTechnique, type SensorModel } from './synth.ts';
 

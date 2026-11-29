@@ -15,7 +15,7 @@
 import dgram from 'node:dgram';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Bell } from '../core/hgp.ts';
+import type { Bell } from '@gogoharmoniyo/hgp';
 
 export const YARG_DEFAULT_PORT = 47800;
 /** YARG five-lane colours, lane order green, red, yellow, blue, orange. */

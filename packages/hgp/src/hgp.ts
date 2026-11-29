@@ -7,9 +7,6 @@
  *  - "host time" (th, t1, t2, start, at): host monotonic ms. The host maps host time to its
  *    audio clock internally; devices never see the audio clock.
  */
-import { pitchColor } from '../../../shared/pitch-palette.ts';
-import type { Sensitivity } from './ring-detector.ts';
-
 export const HGP_VERSION = 0;
 
 export type DeviceKind = 'phone' | 'bell' | 'keyboard' | 'midi' | 'listener' | 'dashboard' | 'meter' | 'sim';
@@ -34,6 +31,10 @@ export type GestureType =
 export type SoundMode = 'device' | 'host' | 'both' | 'none';
 export type TestKind = 'metronome' | 'idle' | 'clink' | 'latency';
 export type DetectMode = 'ring' | 'impact';
+
+/** Per-phone ring sensitivity set by the game lobby (`assign.ring.sens`). */
+export type Sensitivity = 'normal' | 'quick';
+export const isSensitivity = (s: unknown): s is Sensitivity => s === 'normal' || s === 'quick';
 
 export interface Bell {
   /** Stable id, e.g. scientific pitch "C5" or "C5+D5" for a pair. */
@@ -185,7 +186,7 @@ export interface Assign {
    * `ioi`: the part's shortest inter-onset interval, ms — a song-wide fallback for hosts that send
    * no `cues` (devices derive the local IOI from `cues` when they have them, and ignore `ioi` while
    * `parts.phase` is `lobby`). Fast passages shorten the refractory period, accept smaller strokes
-   * and ring on both directions of a shake (ring-detector.ts `adaptParams`).
+   * and ring on both directions of a shake.
    */
   ring?: { sens?: Sensitivity; ioi?: number };
 }
@@ -282,28 +283,4 @@ export function parseMessage(data: string): Record<string, unknown> & { type: st
     // ignore malformed frames
   }
   return null;
-}
-
-const NAMES = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
-const STEPS = [0, 2, 4, 5, 7, 9, 11];
-
-/**
- * Default bell palette: the diatonic naturals G4–A6 (16 bells), the range most carol charts
- * need (S5). Colours follow the pitch class (docs/design/visual-identity.md), never the slot.
- */
-export const DEFAULT_BELLS: Bell[] = Array.from({ length: 16 }, (_, i) => {
-  const k = i + 4; // start at G4
-  const octave = 4 + Math.floor(k / 7);
-  const step = k % 7;
-  const midi = 12 * (octave + 1) + STEPS[step];
-  return { id: `${NAMES[step]}${octave}`, label: NAMES[step], midi, color: pitchColor(midi) };
-});
-
-/** `n` consecutive bells starting at palette index `start` (wraps). */
-export function bellBlock(start: number, n: number): Bell[] {
-  return Array.from({ length: n }, (_, i) => DEFAULT_BELLS[(start + i) % DEFAULT_BELLS.length]);
-}
-
-export function midiToHz(midi: number): number {
-  return 440 * Math.pow(2, (midi - 69) / 12);
 }

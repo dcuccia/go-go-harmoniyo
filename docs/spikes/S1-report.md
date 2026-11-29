@@ -280,7 +280,7 @@ fields ignored; device-initiated NTP-style `sync` (the host only echoes, which k
 engine simple); `gesture` with back-dated device `t`, mapped host `th`, `bell`, `sel`, `vel`
 and `det`; `assign` with 1–4 bells and a selection mode; WebSocket required, WebRTC data
 channel optional; a reserved vocabulary for the full handbell technique set. The reference
-types are in `spikes/s1-phone-bell/src/core/hgp.ts`.
+types were originally in S1 and now live in [`packages/hgp/src/hgp.ts`](../../packages/hgp/src/hgp.ts).
 
 ## Owner actions (physical tests, ~20 min, Pixel first)
 

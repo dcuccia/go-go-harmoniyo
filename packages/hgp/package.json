@@ -1,0 +1,23 @@
+{
+  "name": "@gogoharmoniyo/hgp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Handbell Gesture Protocol types, text frame parsing, and clock synchronization.",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.ts",
+    "./quantile": "./src/quantile.ts"
+  },
+  "scripts": {
+    "test": "tsx --test test/contract.test.mjs",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

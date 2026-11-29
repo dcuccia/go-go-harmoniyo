@@ -8,7 +8,7 @@
 //   'hgp-fast'  unordered, maxRetransmits 0: gestures + clock sync, exactly like S1's direct link
 // The game in this page talks to the session through an in-page loopback (loopback.ts).
 import { HostSession, type GestureInfo, type HostConn, type HostDevice } from '../../s1-phone-bell/src/core/host-session.ts';
-import { parseMessage } from '../../s1-phone-bell/src/core/hgp.ts';
+import { parseMessage } from '@gogoharmoniyo/hgp';
 import { wsUrl } from './config.ts';
 import { iceConfig, routeOf, type IceConfig } from './ice.ts';
 import { loopback, type LoopbackSocket } from './loopback.ts';

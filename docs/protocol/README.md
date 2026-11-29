@@ -5,6 +5,8 @@ keyboards, microphone listener) and game hosts. See
 [ADR-0002](../decisions/0002-decouple-app-from-hardware.md).
 
 Status: **v0 draft** — [hgp-v0.md](hgp-v0.md) (from spike S1).
+The [TypeScript workspace](../../packages/hgp/) implements the shared types, parser and clock
+estimator. Its [contract vectors](../../contracts/hgp/) can also be used from other languages.
 
 ## Requirements (initial)
 

@@ -10,9 +10,9 @@
  * (e.g. an unreliable data channel) via {@link HostSession.deviceMessage}. Node-only features
  * (YARG sidecar, latency tests, file logs, werift answers) plug in through {@link HostHooks}.
  */
+import { HGP_CLOSE_REPLACED, HGP_VERSION, isSensitivity, parseMessage, type Assign, type Bell, type PartCard, type SoundMode } from '@gogoharmoniyo/hgp';
+import { bellBlock, DEFAULT_BELLS } from './bells.ts';
 import { GestureDedupe } from './gesture-dedupe.ts';
-import { bellBlock, DEFAULT_BELLS, HGP_CLOSE_REPLACED, HGP_VERSION, parseMessage, type Bell, type PartCard, type SoundMode } from './hgp.ts';
-import { isSensitivity, type Sensitivity } from './ring-detector.ts';
 
 export type Msg = Record<string, unknown> & { type: string };
 
@@ -41,7 +41,7 @@ export interface HostDevice {
   /** Ringer seat shown on the phone (HGP `assign.ringer`, shared with I1's YARG mode). */
   ringer?: { slot: number; title: string; song?: string };
   /** Ring detection hints from the game (HGP `assign.ring`). */
-  ring?: { sens?: Sensitivity; ioi?: number };
+  ring?: Assign['ring'];
   /** Lobby ✓ Ready toggle (HGP `ready`, I2 seating chart). */
   ready: boolean;
   /** Coarse status (api, synced, calibrated, …): a change triggers a device broadcast. */

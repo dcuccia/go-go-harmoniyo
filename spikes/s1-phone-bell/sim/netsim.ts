@@ -1,4 +1,4 @@
-import { ClockSync } from '../src/core/clock-sync.ts';
+import { ClockSync } from '@gogoharmoniyo/hgp';
 import { gauss, rng, uniform } from './synth.ts';
 
 /** One-way delay model for a Wi-Fi/LAN/relay path. All ms. */

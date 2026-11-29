@@ -1,4 +1,4 @@
-import { quantile } from './stats.ts';
+import { quantile } from './quantile.ts';
 
 /**
  * NTP-style clock synchronisation between a device ("local" clock) and the host.

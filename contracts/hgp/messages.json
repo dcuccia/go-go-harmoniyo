@@ -1,0 +1,45 @@
+[
+  {
+    "name": "phone hello with an extension field",
+    "frame": "{\"type\":\"hello\",\"v\":0,\"deviceId\":\"phone-1\",\"kind\":\"phone\",\"future\":true}",
+    "expected": { "type": "hello", "v": 0, "deviceId": "phone-1", "kind": "phone", "future": true }
+  },
+  {
+    "name": "host welcome",
+    "frame": "{\"type\":\"welcome\",\"v\":0,\"deviceId\":\"phone-1\",\"session\":\"s1\",\"hostTime\":5010}",
+    "expected": { "type": "welcome", "v": 0, "deviceId": "phone-1", "session": "s1", "hostTime": 5010 }
+  },
+  {
+    "name": "device sync request",
+    "frame": "{\"type\":\"sync\",\"id\":1,\"t0\":0}",
+    "expected": { "type": "sync", "id": 1, "t0": 0 }
+  },
+  {
+    "name": "host sync reply",
+    "frame": "{\"type\":\"sync\",\"id\":1,\"t0\":0,\"t1\":5002,\"t2\":5002}",
+    "expected": { "type": "sync", "id": 1, "t0": 0, "t1": 5002, "t2": 5002 }
+  },
+  {
+    "name": "host bell assignment with seat and sensitivity",
+    "frame": "{\"type\":\"assign\",\"bells\":[{\"id\":\"C5\",\"label\":\"C\",\"midi\":72,\"color\":\"#123456\"}],\"sound\":\"device\",\"ringer\":{\"slot\":0,\"title\":\"Ringer 1\"},\"ring\":{\"sens\":\"quick\",\"ioi\":250}}",
+    "expected": {
+      "type": "assign", "bells": [{ "id": "C5", "label": "C", "midi": 72, "color": "#123456" }],
+      "sound": "device", "ringer": { "slot": 0, "title": "Ringer 1" }, "ring": { "sens": "quick", "ioi": 250 }
+    }
+  },
+  {
+    "name": "source-timestamped ring",
+    "frame": "{\"type\":\"gesture\",\"g\":\"ring\",\"seq\":1,\"t\":200,\"th\":5200,\"err\":2,\"bell\":\"C5\"}",
+    "expected": { "type": "gesture", "g": "ring", "seq": 1, "t": 200, "th": 5200, "err": 2, "bell": "C5" }
+  },
+  {
+    "name": "unknown message type is accepted at the envelope level",
+    "frame": "{\"type\":\"future\",\"value\":17}",
+    "expected": { "type": "future", "value": 17 }
+  },
+  { "name": "malformed JSON", "frame": "{\"type\":", "expected": null },
+  { "name": "null", "frame": "null", "expected": null },
+  { "name": "array", "frame": "[{\"type\":\"hello\"}]", "expected": null },
+  { "name": "missing type", "frame": "{}", "expected": null },
+  { "name": "non-string type", "frame": "{\"type\":0}", "expected": null }
+]

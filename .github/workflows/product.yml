@@ -5,6 +5,8 @@ on:
     paths: &product-paths
       - 'package*.json'
       - 'tsconfig.base.json'
+      - 'packages/hgp/**'
+      - 'contracts/hgp/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
       - 'spikes/s5-chart-pipeline/**'

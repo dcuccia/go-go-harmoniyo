@@ -5,6 +5,7 @@
   "description": "Go Go HarmoniYo product workspace. `npm start` starts the local Node host.",
   "license": "MIT",
   "workspaces": [
+    "packages/hgp",
     "spikes/s1-phone-bell",
     "spikes/s4-web-host",
     "spikes/s5-chart-pipeline",

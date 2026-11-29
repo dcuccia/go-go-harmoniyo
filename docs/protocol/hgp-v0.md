@@ -1,8 +1,9 @@
 # Handbell Gesture Protocol — HGP v0 (draft)
 
 - Status: **Draft** from spike S1 (2026-10-23). Implemented by
-  [`spikes/s1-phone-bell`](../../spikes/s1-phone-bell/) (`src/core/hgp.ts` is the reference
-  type definition). Not frozen: v0 may change until a host engine adopts it.
+  [`spikes/s1-phone-bell`](../../spikes/s1-phone-bell/); reference types and parser now live in
+  [`packages/hgp/src/hgp.ts`](../../packages/hgp/src/hgp.ts). Not frozen: v0 may change until
+  a host engine adopts it.
 - Requirements: [README.md](README.md). Rationale and measurements:
   [S1 report](../spikes/S1-report.md).
 
@@ -118,7 +119,8 @@ device: t3 = receive time
   rtt    = (t3 − t0) − (t2 − t1)
 ```
 
-Recommended estimator (reference: `src/core/clock-sync.ts`): burst of 10 pings at 50 ms,
+Recommended estimator (reference: [`clock-sync.ts`](../../packages/hgp/src/clock-sync.ts)):
+burst of 10 pings at 50 ms,
 then one every 250 ms (this also keeps phone Wi-Fi out of power-save); keep 60 s of samples;
 take the minimum-RTT sample in each 5 s bucket; keep buckets within `rttMin + max(3 ms, rttMin)`;
 once they span ≥ 20 s fit `offset + drift·(t − ref)` by RTT-weighted least squares (drift

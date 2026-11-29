@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ClockSync, samplePoint } from '../src/core/clock-sync.ts';
+import { ClockSync, samplePoint } from '@gogoharmoniyo/hgp';
+import { quantile } from '@gogoharmoniyo/hgp/quantile';
+import { DEFAULT_BELLS } from '../src/core/bells.ts';
 import { matchNearest } from '../src/core/match.ts';
-import { quantile, summarize } from '../src/core/stats.ts';
-import { DEFAULT_BELLS } from '../src/core/hgp.ts';
+import { summarize } from '../src/core/stats.ts';
 import { isAccidental, pitchColor } from '../../shared/pitch-palette.ts';
 
 test('default bells are coloured by pitch class (same letter, same colour, any octave)', () => {
