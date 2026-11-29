@@ -161,9 +161,9 @@ foreach ($name in $selected) {
     if ($name -eq 'i2-web-phones') {
         $checks += ,@('spikes/i2-web-phones', 'test')
     }
-    $scripts = ($checks | ForEach-Object { "$($_[0]): $($_[1])" }) -join '; '
+    $scripts = ($checks | ForEach-Object { "$($_[0]): npm run $($_[1])" }) -join '; '
     if ($SkipSmoke) { Add-SetupResult $step skipped '-SkipSmoke'; continue }
-    if (Test-SetupDryRun) { Add-SetupResult $step would "npm run $scripts"; continue }
+    if (Test-SetupDryRun) { Add-SetupResult $step would $scripts; continue }
     if (-not $depsOk) { Add-SetupResult $step skipped 'dependencies not installed'; continue }
     try {
         $summary = foreach ($check in $checks) {

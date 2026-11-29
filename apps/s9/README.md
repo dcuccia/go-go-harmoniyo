@@ -95,8 +95,9 @@ From this directory, `npm run deploy:worker` builds both web entry points and ru
 credential-free dry run. To deploy from a clean checkout that passed the dry run, use the
 main-only **Deploy S9 signalling Worker** workflow or explicitly run `npm run deploy:worker -- --deploy`
 after configuring the account, origin and token. See the [owner runbook](../../docs/spikes/S9-report.md#deploy-the-signalling-worker-your-existing-cloudflare-account)
-for environment protection, setup, live checks and rollback. The rollout is STUN-only; do not
-set TURN bindings.
+for environment protection, setup, live checks and rollback. The default is STUN-only.
+The [browser relay demo runbook](../../docs/spikes/S9-report.md#browser-relay-demo-explicit-opt-in)
+documents the explicit TURN opt-in, including ongoing mode.
 The optional [protected TURN trial](../../docs/spikes/S9-report.md#protected-turn-trial-owner-opt-in-after-review)
 is reviewed and enabled separately, on a different Worker. The existing CLI/workflow never
 targets that Worker.
@@ -142,9 +143,11 @@ not evidence of public edge caching.
 npm run build -- --signal https://go-go-harmoniyo.<account>.workers.dev   # bake in the signal origin
 cd app; npm ci
 npx cap add android; node patch-android.mjs    # leanback launcher, banner, D-pad, keep-screen-on, brand art
-cd android; ./gradlew assembleDebug            # needs the Android SDK + JDK 21 → app/build/outputs/apk/debug/
-npx cap add ios; node patch-ios.mjs            # macOS + Xcode to build; see the report for TestFlight
+cd android; .\gradlew.bat assembleDebug        # Android SDK + JDK 21 → app/build/outputs/apk/debug/
 ```
+
+On macOS/Linux, use `./gradlew assembleDebug`. For iOS, run `npx cap add ios` and
+`node patch-ios.mjs` from `apps/s9/app` on macOS with Xcode; see the report for TestFlight.
 
 CI ([`.github/workflows/s9-page-host.yml`](../../.github/workflows/s9-page-host.yml)) does all of this
 and uploads `go-go-harmoniyo-s9-debug-apk`; run it by hand (*Run workflow*) with `signal_origin` set
