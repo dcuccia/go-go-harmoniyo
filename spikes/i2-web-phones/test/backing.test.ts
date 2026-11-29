@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { backingTimeline, countIn, type HarmonyChart } from '../src/backing/timeline';
-import { exclusionsFrom, FERMATA, generateBacking, resolveStyle, scaleEvents, STYLES, voice, type BackingEvent } from '../src/backing/patterns';
-import { RIT_RATIO } from '../src/backing/flourishes';
-import { phraseAt, phrases } from '../src/backing/phrases';
+import { backingTimeline, countIn, type HarmonyChart } from '../../../apps/host/src/backing/timeline';
+import { exclusionsFrom, FERMATA, generateBacking, resolveStyle, scaleEvents, STYLES, voice, type BackingEvent } from '../../../apps/host/src/backing/patterns';
+import { RIT_RATIO } from '../../../apps/host/src/backing/flourishes';
+import { phraseAt, phrases } from '../../../apps/host/src/backing/phrases';
 import { partBellNotes, type S5Beat, type S5Chart, type S5Chord } from '@gogoharmoniyo/core/team-chart';
-import { scaleChart } from '../src/speed';
+import { scaleChart } from '../../../apps/host/src/speed';
 
 const C = (time: number, durSec: number, symbol: string, root: number, tones: number[]): S5Chord => ({ tick: 0, time, dur: 1, durSec, symbol, root, bass: root, tones });
 
@@ -217,7 +217,7 @@ describe('phrases, fills, variations and the ending', () => {
     expect(scaleEvents(ev, 1)).toBe(ev);
   });
 });
-const charts = import.meta.glob('../public/charts/*.json', { eager: true, import: 'default' }) as Record<string, S5Chart | { songs: unknown[] }>;
+const charts = import.meta.glob('../../../apps/host/public/charts/*.json', { eager: true, import: 'default' }) as Record<string, S5Chart | { songs: unknown[] }>;
 const songs = Object.entries(charts).filter(([k]) => !k.endsWith('index.json')) as [string, S5Chart][];
 describe.skipIf(songs.length === 0)('generated carol charts (run "npm run charts" first)', () => {
   it('every carol carries chords, a beat grid and a style; every part gets a groove and a count-in', () => {

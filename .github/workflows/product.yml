@@ -14,6 +14,7 @@ on:
       - 'contracts/chart/**'
       - 'content/**'
       - 'tools/charts/**'
+      - 'apps/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
       - 'spikes/i2-web-phones/**'
@@ -53,6 +54,6 @@ jobs:
         run: |
           backing=()
           if [[ "$S9_REVIEWED_BACKING" == "true" ]]; then backing+=(--reviewed-backing); fi
-          npm run deploy:worker -w s9-page-host -- "${backing[@]}"
+          npm run deploy:worker -w @gogoharmoniyo/s9 -- "${backing[@]}"
       - run: npm run typecheck
       - run: npm test

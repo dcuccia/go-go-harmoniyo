@@ -36,7 +36,7 @@ node tools/package/windows/smoke.mjs            # [path\to\GoGoHarmoniYo] [--tun
 Output goes to `tools/package/windows/out/` (gitignored):
 `go-go-harmoniyo-<version>-windows-x64.zip`, `SHA256SUMS.txt` and `stage/GoGoHarmoniYo/`
 (the unzipped package). The version is `--version`, otherwise the tag (`v0.1.0-alpha` →
-`0.1.0-alpha`), otherwise the game's version from `spikes/i2-web-phones/package.json` plus the
+`0.1.0-alpha`), otherwise the game's version from `apps/host/package.json` plus the
 commit (`0.1.0-alpha+<commit>`). A tag build fails if the tag doesn't match that package
 version, so bump `package.json` (and the [CHANGELOG](../../../CHANGELOG.md)) before tagging.
 
@@ -66,8 +66,8 @@ upload the workflow artifact, as before.
 2. Builds the game with Vite (charts and brand assets first, as `npm run build` does) and the
    phone controller with esbuild.
 3. Bundles [`sea-main.mjs`](sea-main.mjs), the launcher
-   ([`launch.mjs`](../../../spikes/i2-web-phones/scripts/launch.mjs) and `preflight.mjs`) and the
-   host ([`server.ts`](../../../spikes/s1-phone-bell/src/host/server.ts), with werift for WebRTC)
+   ([`launch.mjs`](../../../apps/server/scripts/launch.mjs) and `preflight.mjs`) and the
+   host ([`server.ts`](../../../apps/server/src/host/server.ts), with werift for WebRTC)
    into one CommonJS script with esbuild. A Node SEA can only `require` built-in modules, so
    everything else must be in the bundle. esbuild itself stays out because the host skips its
    controller build when packaged.

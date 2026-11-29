@@ -1,0 +1,22 @@
+{
+  "name": "@gogoharmoniyo/controller",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Go Go HarmoniYo's shared phone controller and local host browser tools.",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gogoharmoniyo/core": "0.0.0",
+    "@gogoharmoniyo/hgp": "0.0.0",
+    "@gogoharmoniyo/sensing": "0.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

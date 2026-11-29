@@ -77,7 +77,7 @@ part from that URL only; normal Full and Short charts are unchanged.
 ## Harmony block (chart format 0.2)
 
 Each chart carries an optional `harmony` object for game-side backing tracks (used by the I2
-web game, `spikes/i2-web-phones/src/backing/`):
+web game, `apps/host/src/backing/`):
 
 - `chords[]`: `{ tick, time, dur, durSec, symbol, root, bass, tones }` (pitch classes, 0 = C).
   `source` is `lead-sheet` when the file has chord symbols (the 14 ABC songs, including the multi-voice

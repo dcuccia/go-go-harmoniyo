@@ -12,7 +12,8 @@ import { chromium, devices } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const s1 = join(root, '..', 's1-phone-bell');
+const apps = join(root, '..', '..', 'apps');
+const server = join(apps, 'server');
 const outDir = join(root, 'results');
 const media = join(root, '..', '..', 'docs', 'spikes', 'media');
 mkdirSync(outDir, { recursive: true });
@@ -25,7 +26,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SONG = 'we-wish-you-a-merry-christmas';
 
 const host = await new Promise((resolve, reject) => {
-  const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(root, 'dist'), '--http-port', String(port), '--port', String(port + 363)], { cwd: s1, stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(apps, 'host', 'dist'), '--http-port', String(port), '--port', String(port + 363)], { cwd: server, stdio: ['ignore', 'pipe', 'pipe'] });
   let buf = '';
   const t = setTimeout(() => reject(new Error(`host did not start:\n${buf}`)), 30000);
   const on = (d) => {

@@ -19,8 +19,8 @@ import { bundleNotices, packageDirOf, packagesFromMetafile } from '../../licensi
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..', '..');
-const i2 = join(repo, 'spikes', 'i2-web-phones');
-const s1 = join(repo, 'spikes', 's1-phone-bell');
+const i2 = join(repo, 'apps', 'host');
+const s1 = join(repo, 'apps', 'server');
 const out = join(here, 'out');
 const cache = join(out, 'cache');
 const work = join(out, 'work');
@@ -36,12 +36,12 @@ const arg = (name) => {
 };
 const git = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' }).trim();
 const commit = git('rev-parse', '--short=12', 'HEAD');
-// The game's version (spikes/i2-web-phones/package.json, shown in the lobby footer) is the
+// The game's version (apps/host/package.json, shown in the lobby footer) is the
 // product version. A release tag must match it; other builds add the commit as build metadata.
 const gameVersion = JSON.parse(readFileSync(join(i2, 'package.json'), 'utf8')).version;
 const tag = process.env.GITHUB_REF_TYPE === 'tag' ? process.env.GITHUB_REF_NAME : undefined;
 if (tag && !arg('version') && tag.replace(/^v/, '') !== gameVersion) {
-  console.error(`✗ Tag ${tag} doesn't match the game's version ${gameVersion} (spikes/i2-web-phones/package.json).`);
+  console.error(`✗ Tag ${tag} doesn't match the game's version ${gameVersion} (apps/host/package.json).`);
   process.exit(1);
 }
 const version = (arg('version') ?? tag ?? `${gameVersion}+${commit}`).replace(/^v/, '');
@@ -101,7 +101,7 @@ mkdirSync(app, { recursive: true });
 mkdirSync(work, { recursive: true });
 
 // ── 2. the game (I2, Vite) → app/game ──────────────────────────────────────────────────────────
-step('Game (spikes/i2-web-phones: charts, brand, vite build)');
+step('Game (apps/host: charts, brand, vite build)');
 run(process.execPath, ['tools/charts/build-charts.mjs'], repo);
 run(process.execPath, ['scripts/brand-assets.mjs'], i2);
 // Vite's ESM entry (its CJS API is deprecated); esbuild and postject are CommonJS.
@@ -125,10 +125,10 @@ await vite.build({
 });
 
 // ── 3. the phone controller pages (S1, esbuild) → app/controller ───────────────────────────────
-// Same options as buildWeb() in spikes/s1-phone-bell/src/host/server.ts (which skips this when packaged).
-step('Phone controller (spikes/s1-phone-bell/src/web)');
+// Same options as buildWeb() in apps/server/src/host/server.ts (which skips this when packaged).
+step('Phone controller (apps/controller/src)');
 const esbuild = createRequire(join(s1, 'package.json'))('esbuild');
-const web = join(s1, 'src', 'web');
+const web = join(repo, 'apps', 'controller', 'src');
 const controller = await esbuild.build({
   entryPoints: { controller: join(web, 'controller.ts'), dashboard: join(web, 'dashboard.ts'), meter: join(web, 'meter.ts') },
   bundle: true,

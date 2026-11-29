@@ -1,7 +1,7 @@
 // Local-only Wrangler entry point for the demo E2E. It keeps the production Worker routes and
 // Durable Objects, replacing only the Cloudflare TURN provider call with a deterministic response.
-import worker, { SignalRoom, TurnTrial, TurnDemo as ProductionTurnDemo } from '../worker/index.js';
-import { mintTurn } from '../worker/turn-trial.mjs';
+import worker, { SignalRoom, TurnTrial, TurnDemo as ProductionTurnDemo } from '../../../apps/s9/worker/index.js';
+import { mintTurn } from '../../../apps/s9/worker/turn-trial.mjs';
 
 export class TurnDemo extends ProductionTurnDemo {
   async mint(ttl) {

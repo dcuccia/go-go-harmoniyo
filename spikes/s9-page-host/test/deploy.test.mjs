@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { brotliDecompressSync } from 'node:zlib';
-import { deriveHarp } from '../scripts/harp-derivation.mjs';
-import { serveHarpAsset } from '../worker/harp-assets.mjs';
-import { assertBackingRelease, catalogDigest } from '../scripts/reviewed-backing.mjs';
+import { deriveHarp } from '../../../apps/s9/scripts/harp-derivation.mjs';
+import { serveHarpAsset } from '../../../apps/s9/worker/harp-assets.mjs';
+import { assertBackingRelease, catalogDigest } from '../../../apps/s9/scripts/reviewed-backing.mjs';
 import { test } from 'node:test';
-import { demoDeployExpiry, deploymentTarget, smoke, verifyCloudflareTarget } from '../scripts/deploy.mjs';
-import { ONGOING_DEMO } from '../worker/turn-demo.mjs';
+import { demoDeployExpiry, deploymentTarget, smoke, verifyCloudflareTarget } from '../../../apps/s9/scripts/deploy.mjs';
+import { ONGOING_DEMO } from '../../../apps/s9/worker/turn-demo.mjs';
 
 const account = '0'.repeat(32);
 const origin = 'https://go-go-harmoniyo.owner-test.workers.dev';
@@ -72,7 +72,7 @@ test('recorded backing requires an accepted decision and review for the exact as
 });
 
 test('mono derivation preserves all required frames and Brotli expands to the identity WAV', () => {
-  const original = readFileSync(new URL('../backing/samples/KSHarp_C3_mf.wav', import.meta.url));
+  const original = readFileSync(new URL('../../../content/backing/s9/samples/KSHarp_C3_mf.wav', import.meta.url));
   const { wave, br, requiredSec, emittedSec, fadeAtSec, originalSec } = deriveHarp(original, 1.5);
   const sourceData = original.indexOf('data');
   assert.ok(sourceData >= 12);

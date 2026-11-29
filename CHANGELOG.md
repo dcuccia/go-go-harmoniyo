@@ -5,7 +5,7 @@ All notable changes to Go Go HarmoniYo are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with a pre-release label
 for alphas (`0.1.0-alpha`, then `0.1.0-alpha.2`). The version lives in
-`spikes/i2-web-phones/package.json` and is shown in the lobby footer.
+`apps/host/package.json` and is shown in the lobby footer.
 
 ## [Unreleased]
 

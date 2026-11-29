@@ -19,7 +19,7 @@ const channel = opt('channel', 'chrome');
 const songs = opt('songs', '');
 const auditionDir = opt('audition-dir', '');
 
-const server = await createServer({ root, logLevel: 'error', server: { port: 5199, strictPort: false } });
+const server = await createServer({ root, publicDir: join(root, '..', '..', 'apps', 'host', 'public'), logLevel: 'error', server: { port: 5199, strictPort: false } });
 await server.listen();
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ channel: channel === 'chromium' ? undefined : channel, headless: true });

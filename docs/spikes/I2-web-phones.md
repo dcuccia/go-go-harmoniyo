@@ -4,7 +4,7 @@
   (web host, PR #5) and [S5](S5-report.md) (charts, PR #3). **Depends on #3, #4, #5** (merged
   into this branch). Feeds E02, E03, E06.
 - Date: 2026-10-23 · one focused agent session.
-- Code: [`spikes/i2-web-phones/`](../../spikes/i2-web-phones/README.md) — **owner runbook there**.
+- Code: [`apps/host/`](../../apps/host/README.md) — **owner runbook there**.
 - Raw data: [`spikes/i2-web-phones/results/`](../../spikes/i2-web-phones/results/).
 
 ![4 ringers, Jingle Bells medium (simulated phones)](media/i2-4-ringers-play.png)
@@ -15,7 +15,7 @@ so C5 has the same colour on every highway and phone; F♯4 shows the sharp/flat
 
 *Re-captured again 2026-10-25 with the Go Go HarmoniYo brand applied in-game (lobby lockup, Yo
 states, corner join card, candlelight accent; see the
-[spike README](../../spikes/i2-web-phones/README.md#branding)). Results now cheer with Yo: Y5
+[spike README](../../apps/host/README.md#branding)). Results now cheer with Yo: Y5
 (hands up) from 80 % team accuracy, Y2 (joy) below:*
 
 ![Results, Jingle Bells medium, 4 ringers: Yo cheers](media/i2-4-ringers-results.png)
@@ -38,7 +38,7 @@ states, corner join card, candlelight accent; see the
   driven through Silent Night: **32/32 Perfect**, next-zone glow correct 11/11.
 - **Not verified:** real phones' motion ringing in a game (S1 physical tests still pending),
   iPhone, TV audio latency, Edge/Firefox/Safari as the TV browser.
-- **Owner action:** play it on the TV with real phones — [runbook](../../spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes).
+- **Owner action:** play it on the TV with real phones — [runbook](../../apps/host/README.md#owner-runbook-tv-playthrough-10-minutes).
 
 ## What was built
 
@@ -73,7 +73,7 @@ a stable picker that works with a TV remote, 🎲 Shuffle / 🔁 Rotate / ⚖️
 persist across songs, ringer-count changes and reconnects. Phones get a Jackbox-style **Pick
 your part** list with *Swap with …?* and ✓ Ready (HGP `parts` / `claim` / `ready`). Verified by
 unit tests and `npm run e2e:seating` (30 checks, including a regression check that the picker
-survives device broadcasts). Runbook: [spike README](../../spikes/i2-web-phones/README.md).
+survives device broadcasts). Runbook: [spike README](../../apps/host/README.md).
 
 ![Seating chart lobby](media/i2-seating-lobby.png) ![Pick your part on a phone](media/i2-phone-part-picker.png)
 

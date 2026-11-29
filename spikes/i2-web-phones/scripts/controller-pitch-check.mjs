@@ -5,7 +5,7 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium, devices, webkit } from 'playwright-core';
 
-const s1 = fileURLToPath(new URL('../../s1-phone-bell/', import.meta.url));
+const s1 = fileURLToPath(new URL('../../../apps/server/', import.meta.url));
 const port = 18301;
 const url = `http://127.0.0.1:${port}/`;
 const useWebKit = process.argv.includes('--webkit');

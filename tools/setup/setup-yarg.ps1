@@ -390,7 +390,7 @@ $code = Write-SetupSummary
 if ($code -eq 0 -and -not (Test-SetupDryRun)) {
     Write-Host ''
     Write-Host 'Play with phones (docs/spikes/I1-yarg-phones.md#owner-runbook-phones--yarg):' -ForegroundColor Cyan
-    Write-Host "  1. cd spikes\s1-phone-bell; npm run yarg      (run tools/setup/setup-web.ps1 first)"
+    Write-Host "  1. npm run yarg -w @gogoharmoniyo/server     (from the repo root, after setup-web.ps1)"
     Write-Host "  2. & '$BuildOutput' -hgp -hgp-budget-ms 60"
     Write-Host "  3. First launch: YARG Settings > Songs > add '$SongsPath', then scan."
 }

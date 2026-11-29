@@ -4,7 +4,7 @@
 //
 // One exe, two roles:
 // - launcher (default): preflight checks, then start the exe again as the host and print the URLs
-//   (the same flow as `npm start`, spikes/i2-web-phones/scripts/launch.mjs);
+//   (the same flow as `npm start`, apps/server/scripts/launch.mjs);
 // - host (GOGOHARMONIYO_ROLE=host): the S1 phone host serving the prebuilt game at /game/.
 //
 // Files: the app is read from app\ next to the exe; certificates and session logs go to
@@ -37,7 +37,7 @@ const stateDir = process.env.GOGOHARMONIYO_STATE_DIR ||
 async function host() {
   // Bundled by esbuild; the host picks it up from globalThis (server.ts, WebRTC section).
   globalThis.__gogoharmoniyoWerift = await import('werift').catch(() => null);
-  await import('../../../spikes/s1-phone-bell/src/host/server.ts');
+  await import('../../../apps/server/src/host/server.ts');
 }
 
 async function launcher(argv) {
@@ -55,7 +55,7 @@ async function launcher(argv) {
     const pathKey = Object.keys(process.env).find((k) => k.toUpperCase() === 'PATH') ?? 'PATH';
     process.env[pathKey] = `${exeDir};${process.env[pathKey] ?? ''}`;
   }
-  const { main } = await import('../../../spikes/i2-web-phones/scripts/launch.mjs');
+  const { main } = await import('../../../apps/server/scripts/launch.mjs');
   if (!argv.some((a) => a === '--help' || a === '-h')) {
     console.log(`\n  Files: game ${appDir}\n         logs and certificates ${stateDir}\n${privacyNotice(argv)}`);
   }

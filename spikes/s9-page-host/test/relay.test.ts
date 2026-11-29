@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CLOSE_REPLACED, MAX_MESSAGE, MAX_PEERS, onJoin, onLeave, onMessage, parseJoin } from '../signal/relay.mjs';
+import { CLOSE_REPLACED, MAX_MESSAGE, MAX_PEERS, onJoin, onLeave, onMessage, parseJoin } from '../../../apps/s9/signal/relay.mjs';
 
 interface Fake {
   role: 'host' | 'phone';

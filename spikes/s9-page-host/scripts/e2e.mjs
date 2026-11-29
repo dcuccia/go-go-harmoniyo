@@ -1,7 +1,7 @@
 // S9 end-to-end: no Node game host. The TV page hosts the session; the real S1 phone controller
 // (mobile emulation, "Touch: on") joins it from the QR link through the local signalling relay and
 // WebRTC data channels, gets a chart part, and taps every note of a short song; the game judges.
-//   npm run build && node scripts/e2e.mjs [--song silent-night] [--diff easy] [--relay] [--shots]
+//   npm run build -w @gogoharmoniyo/s9 && node scripts/e2e.mjs [--song silent-night] [--diff easy] [--relay] [--shots]
 // --origin=http://127.0.0.1:18961 runs against `npm run worker` (wrangler dev: the real Worker + Durable Object).
 // --relay forces the phone↔TV path through a local TURN server (node-turn), like AP-isolated Wi-Fi.
 // --demo runs the production demo routes in a local Wrangler Worker with a test TurnDemo Durable
@@ -15,6 +15,7 @@ import { chromium, devices } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
+const app = join(root, '..', '..', 'apps', 's9');
 const outDir = join(root, 'results');
 mkdirSync(outDir, { recursive: true });
 const argv = process.argv.slice(2);
@@ -45,7 +46,7 @@ assert.ok(!demo || !external, 'the demo fixture requires the local Worker');
 const base = external || `http://127.0.0.1:${port}`;
 let serverLog = '';
 let turnServer;
-const workerState = demo ? mkdtempSync(join(root, 'dist', 'demo-e2e-')) : '';
+const workerState = demo ? mkdtempSync(join(app, 'dist', 'demo-e2e-')) : '';
 let browser;
 let workerProcess;
 
@@ -66,13 +67,13 @@ async function startLocal() {
       ? [process.env.npm_execpath, 'run', 'wrangler', '--', 'dev', '--local', '--port', String(port),
         '--ip', '127.0.0.1', '--persist-to', workerState, '--env-file', envFile,
         ...(demoDisabled ? ['--config', 'wrangler.toml'] : [
-          '--config', 'test/wrangler.demo.toml', '--var', `S9_TURN_DEMO_UNTIL:${demoUntil}`,
+          '--config', join(root, 'test', 'wrangler.demo.toml'), '--var', `S9_TURN_DEMO_UNTIL:${demoUntil}`,
           '--var', `S9_DEMO_TURN_PORT:${turnPort}`,
           ...(demoUnavailable ? ['--var', 'S9_DEMO_UNAVAILABLE:1'] : []),
         ])]
     : ['--import', 'tsx', 'server/dev-server.ts', '--port', String(port), '--host', '127.0.0.1', '--no-stun', ...(relay || fallback ? ['--turn-port', String(turnPort)] : [])];
   const p = workerProcess = spawn(process.execPath, args, {
-    cwd: root,
+    cwd: app,
       detached: demo && process.platform !== 'win32',
     stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false' },

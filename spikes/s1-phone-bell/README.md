@@ -9,9 +9,8 @@ copied from GACJ/handbellmanager (GPL-3.0); only its approach was studied.
 |---|---|
 | [`packages/hgp/`](../../packages/hgp/) | Shared HGP v0 types, frame parser and clock sync; the original S1 implementation is preserved at the `spike/s1-phone-bell` tag |
 | [`packages/sensing/`](../../packages/sensing/) | Ring and impact detectors, onset analysis, event matching and stats |
-| `src/core/` | Host session and bell defaults |
-| `src/host/` | Node host: HTTPS/WSS (+ optional WebRTC via `werift`), QR code, test orchestration, logging, analysis; `yarg.ts` = I1 YARG sidecar (`--yarg`) |
-| `src/web/` | Phone controller, PC dashboard, microphone latency meter (bundled by esbuild at start-up) |
+| [`apps/server/`](../../apps/server/) | Graduated HGP session and Node host: HTTPS/WSS (+ optional WebRTC via `werift`), QR code, test orchestration, logging, analysis and the optional I1 YARG sidecar |
+| [`apps/controller/`](../../apps/controller/) | Graduated phone controller, PC dashboard and microphone latency meter (bundled by esbuild at start-up) |
 | `sim/` | Synthetic motion traces + Wi-Fi/clock model → `results/sim-results.md` (`npm run sim`) |
 | `tools/` | `sim-phones.ts` (fake phones over real WebSockets), `analyze.ts` (replay recorded traces), `sim-yarg-phones.ts` (fake phones in YARG mode) |
 | `test/` | `node:test` unit tests (`npm test`) |
@@ -29,7 +28,7 @@ latency measurements below, run `npm start -- --lan-only` so every phone uses th
 
 ```powershell
 npm ci
-npm start -w s1-phone-bell
+npm run serve -w @gogoharmoniyo/server -- --lan-only
 ```
 
 1. The dashboard opens at `http://127.0.0.1:8080/dashboard` and the terminal prints a QR code.
@@ -40,7 +39,7 @@ npm start -w s1-phone-bell
 3. Type a name, tap **Tap to start**, then **ring 6 times** (forward handbell stroke, phone in
    hand, screen towards you) to calibrate. The phone chimes on each ring.
 4. Run the tests from the dashboard; each one prints a results table and appends it to
-   `data/<session>/summary.md`:
+   `apps/server/data/<session>/summary.md`:
 
 | # | Test | Dashboard | What you do | Measures |
 |---|---|---|---|---|
@@ -55,11 +54,14 @@ Generic Sensor API: real sensor timestamps), with `?rtc=1` (WebRTC data channel 
 WebSocket), and on an iPhone (Safari: tap **Show Details → visit this website**, then allow
 *Motion & Orientation*; test with the silent switch on and off).
 
-**Send back:** `data/<session>/summary.md` (paste into the PR or commit it under
+**Send back:** `apps/server/data/<session>/summary.md` (paste into the PR or commit it under
 `docs/spikes/S1-data/`). Raw traces (`raw-*.ndjson`) are only needed if detection looks wrong;
-re-tune offline with `npm run analyze -- data/<session> --minDecel 4500`.
+re-tune offline with `npm run analyze -w s1-phone-bell -- ../../apps/server/data/<session> --minDecel 4500`.
 
 ### Other modes
+
+The commands below are run from this spike's workspace and forward to `apps/server`.
+File arguments are relative to the server's directory.
 
 | Command | Transport | Notes |
 |---|---|---|
@@ -68,7 +70,7 @@ re-tune offline with `npm run analyze -- data/<session> --minDecel 4500`.
 | `npm run tunnel` | Cloud relay (Cloudflare quick tunnel) | Needs `cloudflared` on `PATH` (`winget install --id Cloudflare.cloudflared`, or without admin: download the signed `cloudflared-windows-amd64.exe` from its GitHub releases into `%LOCALAPPDATA%\Programs\cloudflared`). No cert warning; works across guest/isolated networks; adds internet RTT (judging is unaffected: source timestamps) |
 | `npm start -- --no-https` | Plain HTTP on LAN | Motion sensors **won't** work on phones; for CI/sim only |
 | `npm start -- --ip 192.168.1.23` | — | Override the auto-detected LAN IP (VPN/virtual adapters) |
-| `npm start -- --game ../i2-web-phones/dist` | — | I2: also serve a static game at `http://127.0.0.1:8080/game/` and open it instead of the dashboard (use `npm start` in `spikes/i2-web-phones`) |
+| `npm start -- --game ../host/dist` | — | Also serve the built TV game at `http://127.0.0.1:8080/game/` and open it instead of the dashboard. For a build-and-run shortcut, use root `npm start`. |
 
 Game hosts connect as `kind: "dashboard"` and use two extra commands (I2): `{type:"cmd",
 cmd:"assign-bells", deviceId, bells:[{id,label,midi,color}], ringer?:{slot,title,song?}}` and

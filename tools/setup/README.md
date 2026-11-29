@@ -22,7 +22,7 @@ Requires **PowerShell 7** (`winget install Microsoft.PowerShell`) on **Windows 1
 
 | Script | Enables |
 |---|---|
-| [`setup-web.ps1`](setup-web.ps1) | **Product path (ADR-0004).** The S1 phone host and controller (`spikes/s1-phone-bell`), [chart workspace](../../packages/charts/), S4 web host, and the I2 web game (`spikes/i2-web-phones`) |
+| [`setup-web.ps1`](setup-web.ps1) | **Product path (ADR-0004).** The [TV game](../../apps/host/), [Node host](../../apps/server/), [phone controller](../../apps/controller/) and [chart workspace](../../packages/charts/); also builds the historical S4 demo by default |
 | [`setup-yarg.ps1`](setup-yarg.ps1) | **YARG community track.** The [`dcuccia/YARG@handbell-spike`](https://github.com/dcuccia/YARG/tree/handbell-spike) fork: toolchain, checkout, headless Win64 build, and the S5 carols as YARG songs. Phones reach it through the S1 host's `--yarg` sidecar ([I1](../../docs/spikes/I1-yarg-phones.md)), so run `setup-web.ps1` too |
 
 ## setup-web.ps1
@@ -31,12 +31,14 @@ Requires **PowerShell 7** (`winget install Microsoft.PowerShell`) on **Windows 1
 |---|---|---|
 | Node.js 22+ (`winget OpenJS.NodeJS.LTS`) | `node --version` ≥ 22 | Yes (MSI) |
 | `npm ci` at the repo root | Root `node_modules` matches the root `package-lock.json` (SHA-256 stamp, or npm's hidden lockfile is newer) | No |
-| `npm run build` (S4, I2) | `dist/index.html` is newer than every tracked input. I2's inputs include S1/S4, the chart pipeline and CLI, and song sources | No |
+| `npm run build` (S4, TV game) | `dist/index.html` is newer than every tracked input. The TV game's inputs include the chart pipeline and CLI, song sources and brand files | No |
 | Smoke test: `typecheck` + `test` per project | `-SkipSmoke` | No |
 
 Switches: `-Project <names>`, `-SkipBuild`, `-SkipSmoke`, `-Force`, `-AllowElevation`, `-DryRun`.
 The handbell build regenerates tracked chart files, so setup only runs the chart workspace's
-tests. The setup selector remains `-Project s5-chart-pipeline`.
+tests. The setup selectors remain `-Project s5-chart-pipeline`, `-Project i2-web-phones`
+for the TV game, `-Project s1-phone-bell` for the Node host/controller and `-Project s4-web-host`
+for the independent demo.
 
 Expected time:
 - Already set up: ~10 s (mostly the smoke tests).
@@ -45,9 +47,9 @@ Expected time:
 - Add a few minutes if Node itself must be installed.
 
 Then, at the repo root: `npm start`
-([runbook](../../spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes)).
+([runbook](../../apps/host/README.md#owner-runbook-tv-playthrough-10-minutes)).
 Its start-up checks explain firewall, adapter and port problems. Allow Node.js through Windows
-Firewall for **Private networks** when asked. With [cloudflared](../../spikes/i2-web-phones/README.md#how-phones-connect)
+Firewall for **Private networks** when asked. With [cloudflared](../../apps/host/README.md#how-phones-connect)
 installed (`winget install --id Cloudflare.cloudflared`, recommended) phones join through the
 cloud tunnel from any network and switch to a direct link on the same Wi-Fi. Without it, the
 phones and the PC must be on the same, non-guest Wi-Fi.

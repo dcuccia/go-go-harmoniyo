@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildTeamChart, CHART_FORMAT, findPart, GUIDE_VELOCITY, isChartFormat, shortestIoiMs, type S5Chart, type S5Part } from '@gogoharmoniyo/core/team-chart';
-import { scaleChart } from '../src/speed';
+import { scaleChart } from '../../../apps/host/src/speed';
 import { pitchColor } from '@gogoharmoniyo/core/pitch-palette';
 
 function fixture(): S5Chart {
@@ -102,7 +102,7 @@ describe('buildTeamChart', () => {
     expect(isChartFormat('other.chart')).toBe(false);
   });
 
-  const charts = import.meta.glob(['../public/charts/*.json', '../public/charts/short/*.json'], { eager: true, import: 'default' }) as Record<string, S5Chart | { songs: unknown[] }>;
+  const charts = import.meta.glob(['../../../apps/host/public/charts/*.json', '../../../apps/host/public/charts/short/*.json'], { eager: true, import: 'default' }) as Record<string, S5Chart | { songs: unknown[] }>;
   const songs = Object.entries(charts).filter(([k]) => !k.endsWith('index.json')) as [string, S5Chart][];
   it.skipIf(songs.length === 0)('maps every generated part without overflow, low to high on both phone and highway', () => {
     for (const [, c] of songs) {
@@ -123,14 +123,14 @@ describe('buildTeamChart', () => {
     }
   });
 
-  const firstRingCharts = import.meta.glob('../public/charts/first-ring/*.json', { eager: true, import: 'default' }) as Record<string, S5Chart>;
+  const firstRingCharts = import.meta.glob('../../../apps/host/public/charts/first-ring/*.json', { eager: true, import: 'default' }) as Record<string, S5Chart>;
   it.skipIf(songs.length === 0)('loads only the advertised First Ring charts and plays each guide note once, including on replay', () => {
-    const index = charts['../public/charts/index.json'] as { songs: { id: string; firstRing?: { durationSec: number; ringerCounts: number[] } }[] };
+    const index = charts['../../../apps/host/public/charts/index.json'] as { songs: { id: string; firstRing?: { durationSec: number; ringerCounts: number[] } }[] };
     const offered = index.songs.filter((song) => song.firstRing);
     expect(offered.map((song) => song.id).sort()).toEqual(['deck-the-halls', 'jingle-bells']);
-    expect(Object.keys(firstRingCharts).sort()).toEqual(offered.map((song) => `../public/charts/first-ring/${song.id}.json`).sort());
+    expect(Object.keys(firstRingCharts).sort()).toEqual(offered.map((song) => `../../../apps/host/public/charts/first-ring/${song.id}.json`).sort());
     for (const song of offered) {
-      const raw = firstRingCharts[`../public/charts/first-ring/${song.id}.json`];
+      const raw = firstRingCharts[`../../../apps/host/public/charts/first-ring/${song.id}.json`];
       expect(song.firstRing).toEqual({ durationSec: raw.timing.durationSec, ringerCounts: [1, 2, 3, 4] });
       // Practice speed must stretch the guide as well as the scored lanes.
       const c = scaleChart(raw, 0.5);

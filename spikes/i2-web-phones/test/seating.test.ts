@@ -192,7 +192,7 @@ describe('part cards', () => {
     expect([0, 0.49, 0.5, 1.0, 1.5, 5].map(levelOf)).toEqual([1, 1, 2, 3, 4, 5]);
   });
 
-  const jingle = (import.meta.glob('../public/charts/jingle-bells.json', { eager: true, import: 'default' }) as Record<string, S5Chart>)['../public/charts/jingle-bells.json'];
+  const jingle = (import.meta.glob('../../../apps/host/public/charts/jingle-bells.json', { eager: true, import: 'default' }) as Record<string, S5Chart>)['../../../apps/host/public/charts/jingle-bells.json'];
   it.skipIf(!jingle)('real charts: Jingle Bells hard ×3 is Bass + tune parts (balanced) with ranges, colours and a sensible meter', () => {
     const c = jingle;
     const part = findPart(c, 'hard', 3)!;

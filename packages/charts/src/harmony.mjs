@@ -4,7 +4,7 @@
 // their notes, one chord per strong-beat segment.
 import { beatGrid, makeTimeMap, timeSigAt } from './score.mjs';
 
-// Backing style presets understood by the I2 web game (spikes/i2-web-phones/src/backing).
+// Backing style presets understood by the I2 web game (apps/host/src/backing).
 export const BACKING_STYLES = ['sleigh-ride', 'march', 'waltz', 'gentle'];
 
 const r3 = (x) => Math.round(x * 1000) / 1000;

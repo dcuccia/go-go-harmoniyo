@@ -17,8 +17,8 @@ import {
   TUNNEL_ENV,
   TUNNEL_GRACE_MS,
   type TunnelState,
-} from '../src/host/transport.ts';
-import { internetReachable, QuickTunnel, tunnelFirstQueryDelayMs, waitTunnelReady, type TunnelReady, type TunnelReadyOptions } from '../src/host/tunnel.ts';
+} from '../../../apps/server/src/host/transport.ts';
+import { internetReachable, QuickTunnel, tunnelFirstQueryDelayMs, waitTunnelReady, type TunnelReady, type TunnelReadyOptions } from '../../../apps/server/src/host/tunnel.ts';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 

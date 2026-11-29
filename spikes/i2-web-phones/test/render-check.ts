@@ -1,11 +1,11 @@
 // Offline render sanity check for the procedural backing and the performance SFX (runs in a real
 // browser: Node has no Web Audio). Driven by scripts/backing-render-check.mjs; results land on
 // window.__render.
-import { renderBell } from '../../s4-web-host/src/audio/bell';
-import { BackingTrack, type Mixer } from '../src/backing/track';
-import type { SfxCue } from '../src/sfx/director';
-import { SfxSynth } from '../src/sfx/synth';
-import { scaleChart } from '../src/speed';
+import { renderBell } from '../../../apps/host/src/audio/bell';
+import { BackingTrack, type Mixer } from '../../../apps/host/src/backing/track';
+import type { SfxCue } from '../../../apps/host/src/sfx/director';
+import { SfxSynth } from '../../../apps/host/src/sfx/synth';
+import { scaleChart } from '../../../apps/host/src/speed';
 import { findPart, partBellNotes, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 const SR = 48000;

@@ -1,10 +1,10 @@
 // Blind-listening preview renderer (runs in a real browser: Node has no Web Audio). Driven by
 // scripts/render-previews.ts, which passes the jobs in window.__jobs and collects WAVs from
 // window.__out. Uses the current S4 bell synth and I2 procedural backing synth.
-import { renderBell } from '../../s4-web-host/src/audio/bell';
-import type { BackingEvent } from '../../i2-web-phones/src/backing/patterns';
-import { BackingSynth } from '../../i2-web-phones/src/backing/synth';
-import { BackingTrack, type Mixer } from '../../i2-web-phones/src/backing/track';
+import { renderBell } from '../../../apps/host/src/audio/bell';
+import type { BackingEvent } from '../../../apps/host/src/backing/patterns';
+import { BackingSynth } from '../../../apps/host/src/backing/synth';
+import { BackingTrack, type Mixer } from '../../../apps/host/src/backing/track';
 import { findPart, partBellNotes, type Difficulty, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 interface Job {

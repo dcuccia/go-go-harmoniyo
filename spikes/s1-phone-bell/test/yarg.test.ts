@@ -3,7 +3,7 @@ import dgram from 'node:dgram';
 import { readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ChartLibrary, laneBells, LANE_COLORS, tierForDifficulty, YargLink, YargRoom, type Chart } from '../src/host/yarg.ts';
+import { ChartLibrary, laneBells, LANE_COLORS, tierForDifficulty, YargLink, YargRoom, type Chart } from '../../../apps/server/src/host/yarg.ts';
 
 const CHARTS = fileURLToPath(new URL('../../../content/charts', import.meta.url));
 

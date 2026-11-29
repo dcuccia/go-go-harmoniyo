@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import canonicalWenceslas from '../../../content/charts/good-king-wenceslas.json';
-import { generateBacking } from '../src/backing/patterns';
-import { backingTimeline, type Chord, type Timeline } from '../src/backing/timeline';
+import { generateBacking } from '../../../apps/host/src/backing/patterns';
+import { backingTimeline, type Chord, type Timeline } from '../../../apps/host/src/backing/timeline';
 import { buildTeamChart, GUIDE_VELOCITY, partBellNotes, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 const generated = import.meta.glob<S5Chart>([
-  '../public/charts/good-king-wenceslas.json',
-  '../public/charts/short/good-king-wenceslas.json',
-  '../public/charts/short/the-holly-and-the-ivy.json',
+  '../../../apps/host/public/charts/good-king-wenceslas.json',
+  '../../../apps/host/public/charts/short/good-king-wenceslas.json',
+  '../../../apps/host/public/charts/short/the-holly-and-the-ivy.json',
 ], { eager: true, import: 'default' });
-const wenceslasShort = '../public/charts/short/good-king-wenceslas.json';
-const hollyShort = '../public/charts/short/the-holly-and-the-ivy.json';
-const wenceslasFull = '../public/charts/good-king-wenceslas.json';
+const wenceslasShort = '../../../apps/host/public/charts/short/good-king-wenceslas.json';
+const hollyShort = '../../../apps/host/public/charts/short/the-holly-and-the-ivy.json';
+const wenceslasFull = '../../../apps/host/public/charts/good-king-wenceslas.json';
 
 type Harmony = Pick<Chord, 'symbol' | 'root' | 'bass' | 'tones'>;
 const wenceslasEdits = [

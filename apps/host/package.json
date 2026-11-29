@@ -1,0 +1,30 @@
+{
+  "name": "@gogoharmoniyo/host",
+  "private": true,
+  "version": "0.1.0-alpha",
+  "type": "module",
+  "description": "Go Go HarmoniYo TV game, shared by the local Node and browser hosts.",
+  "license": "MIT",
+  "scripts": {
+    "charts": "node ../../tools/charts/build-charts.mjs",
+    "brand": "node scripts/brand-assets.mjs",
+    "predev": "npm run charts && npm run brand",
+    "dev": "vite",
+    "prebuild": "npm run charts && npm run brand",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gogoharmoniyo/core": "0.0.0",
+    "@gogoharmoniyo/hgp": "0.0.0",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

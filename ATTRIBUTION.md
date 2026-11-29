@@ -136,39 +136,39 @@ repository "MIT" in a way that hides them.
 
 **Fixed backing arrangements for the S9 browser host**
 
-- Files: `spikes/s9-page-host/backing/catalog.json` (1 file(s))
+- Files: `content/backing/s9/catalog.json` (1 file(s))
 - Origin: ai-generated
 - Authors: Go Go HarmoniYo contributors (Claude Fable 5.2 through GitHub Copilot)
 - Copyright: 2026 Go Go HarmoniYo contributors (AI-assisted; dedicated to the public domain)
 - License: [CC0 1.0 Universal (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) (`CC0-1.0`)
 - Modifications: None to the final private audition score; SHA-256 78be33e61d3613ea8532acb6670570e37c75be08beab540faa89924fddcf1c4d. The build copies its event lists unchanged into per-form files.
-- AI provenance: GitHub Copilot app (Claude Fable 5.2); model Claude Fable 5.2 (claude-fable-5.2); terms <https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot> (2026-08-27); prompt: spikes/s9-page-host/backing/provenance/prompts.md; resemblance review: @dcuccia, 2026-11-25
+- AI provenance: GitHub Copilot app (Claude Fable 5.2); model Claude Fable 5.2 (claude-fable-5.2); terms <https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#github-copilot> (2026-08-27); prompt: content/backing/s9/provenance/prompts.md; resemblance review: @dcuccia, 2026-11-25
 - Review: approved by @dcuccia on 2026-11-25. The owner completed the human resemblance review of all 24 arrangements (Short and Full) in catalog SHA-256 78be33e61d3613ea8532acb6670570e37c75be08beab540faa89924fddcf1c4d and reported no concerns. Release is scoped to the public S9 browser host under ADR-0015.
-- Notes: Per-song sources, chart and score hashes, phrase plans, and deterministic generation in spikes/s9-page-host/backing/provenance/. Uses the already registered S5 editions; the separate two-song pilot score files are not included.
+- Notes: Per-song sources, chart and score hashes, phrase plans, and deterministic generation in content/backing/s9/provenance/. Uses the already registered S5 editions; the separate two-song pilot score files are not included.
 
 ### s9-vsco2-harp
 
 **Versilian Studios Chamber Orchestra 2 Community Edition harp recordings**
 
-- Files: `spikes/s9-page-host/backing/samples/*` (11 file(s))
+- Files: `content/backing/s9/samples/*` (11 file(s))
 - Origin: third-party
 - Authors: Sam Gossner; Simon Dalzell; Elan Hickler / Soundemote (sample cutting)
 - Copyright: Sam Gossner, Simon Dalzell, and Elan Hickler / Soundemote; CC0 1.0 Universal
 - License: [CC0 1.0 Universal (public domain dedication)](https://creativecommons.org/publicdomain/zero/1.0/) (`CC0-1.0`)
 - Source: <https://github.com/sgossner/VSCO-2-CE> (440300901dfe9275fd84e0b7763af1f8443ae62e), retrieved 2026-11-26
 - License evidence: CC0 1.0 Universal in LICENSE at the pinned revision; original README and license included.
-  - `spikes/s9-page-host/backing/samples/KSHarp_D2_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D2_mf.wav> sha256 `b9cbdc08e43fc0b28ac70246df991cb390f5cbd7f31519b3cc7f70d283b70566`
-  - `spikes/s9-page-host/backing/samples/KSHarp_F2_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F2_mf.wav> sha256 `d5c0fb42c176af334fd6f6d1b97858556619c51e177efb5b0c6c23bc19ce6dad`
-  - `spikes/s9-page-host/backing/samples/KSHarp_A2_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A2_mf.wav> sha256 `1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6`
-  - `spikes/s9-page-host/backing/samples/KSHarp_C3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C3_mf.wav> sha256 `e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3`
-  - `spikes/s9-page-host/backing/samples/KSHarp_E3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_E3_mf.wav> sha256 `aafa9d41ec0f77da8f2891055af8b3f9557e0ba1f1df93d53ae6e1fda07afae5`
-  - `spikes/s9-page-host/backing/samples/KSHarp_G3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G3_mf.wav> sha256 `62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772`
-  - `spikes/s9-page-host/backing/samples/KSHarp_B3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B3_mf.wav> sha256 `f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4`
-  - `spikes/s9-page-host/backing/samples/KSHarp_D4_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D4_mf.wav> sha256 `ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7`
-  - `spikes/s9-page-host/backing/samples/KSHarp_F4_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F4_mf.wav> sha256 `db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577`
-  - `spikes/s9-page-host/backing/samples/README.md` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/README.md> sha256 `8fbf399338661e6c76585ad9e75eb10324f823935168e0567553293a83f200a0`
-  - `spikes/s9-page-host/backing/samples/LICENSE.txt` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE> sha256 `36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673`
-- Modifications: Original WAVs and notices are byte-for-byte upstream. The S9 browser build derives mono PCM WAVs and their Brotli representations, without editing originals. See spikes/s9-page-host/backing/provenance/README.md and the generated legal/vsco2-ce/mono-derivation.json for the recipe, limiting events, lengths, and hashes.
+  - `content/backing/s9/samples/KSHarp_D2_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D2_mf.wav> sha256 `b9cbdc08e43fc0b28ac70246df991cb390f5cbd7f31519b3cc7f70d283b70566`
+  - `content/backing/s9/samples/KSHarp_F2_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F2_mf.wav> sha256 `d5c0fb42c176af334fd6f6d1b97858556619c51e177efb5b0c6c23bc19ce6dad`
+  - `content/backing/s9/samples/KSHarp_A2_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_A2_mf.wav> sha256 `1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6`
+  - `content/backing/s9/samples/KSHarp_C3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_C3_mf.wav> sha256 `e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3`
+  - `content/backing/s9/samples/KSHarp_E3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_E3_mf.wav> sha256 `aafa9d41ec0f77da8f2891055af8b3f9557e0ba1f1df93d53ae6e1fda07afae5`
+  - `content/backing/s9/samples/KSHarp_G3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_G3_mf.wav> sha256 `62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772`
+  - `content/backing/s9/samples/KSHarp_B3_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_B3_mf.wav> sha256 `f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4`
+  - `content/backing/s9/samples/KSHarp_D4_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_D4_mf.wav> sha256 `ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7`
+  - `content/backing/s9/samples/KSHarp_F4_mf.wav` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Harp/KSHarp_F4_mf.wav> sha256 `db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577`
+  - `content/backing/s9/samples/README.md` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/README.md> sha256 `8fbf399338661e6c76585ad9e75eb10324f823935168e0567553293a83f200a0`
+  - `content/backing/s9/samples/LICENSE.txt` ← <https://raw.githubusercontent.com/sgossner/VSCO-2-CE/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE> sha256 `36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673`
+- Modifications: Original WAVs and notices are byte-for-byte upstream. The S9 browser build derives mono PCM WAVs and their Brotli representations, without editing originals. See content/backing/s9/provenance/README.md and the generated legal/vsco2-ce/mono-derivation.json for the recipe, limiting events, lengths, and hashes.
 - Reuse limits: Only the nine samples derived from these pinned files may be served by the reviewed S9 browser build.
 - Review: approved. Source and license check: the pinned VSCO-2 CE LICENSE declares CC0 1.0 Universal, the original README confirms recording and sample-cutting credits, and the local originals match the recorded upstream SHA-256 pins. The S9 build records the hashes of both derived representations. This approval records provenance and byte verification, not a separate owner listening review.
 

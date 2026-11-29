@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ClockSync, samplePoint } from '@gogoharmoniyo/hgp';
 import { quantile } from '@gogoharmoniyo/hgp/quantile';
-import { DEFAULT_BELLS } from '../src/core/bells.ts';
+import { DEFAULT_BELLS } from '../../../apps/controller/src/bells.ts';
 import { matchNearest } from '@gogoharmoniyo/sensing/match';
 import { summarize } from '@gogoharmoniyo/sensing/stats';
 import { isAccidental, pitchColor } from '@gogoharmoniyo/core/pitch-palette';
