@@ -92,10 +92,12 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 | [`contracts/chart/`](contracts/chart/) | Language-neutral chart schema vectors |
 | [`apps/host/`](apps/host/) | The TV game: renderer, audio, input, and lobby shared by both hosts |
 | [`apps/controller/`](apps/controller/) | The shared phone controller and browser tools served by the local host |
-| [`apps/server/`](apps/server/) | The local Node launcher and HTTPS/WebSocket host, with optional YARG sidecar |
+| [`apps/server/`](apps/server/README.md) | The local Node launcher and HTTPS/WebSocket host, with optional YARG sidecar |
 | [`apps/s9/`](apps/s9/) | The in-page browser host, signalling Worker and Capacitor shells |
 | [`content/backing/s9/`](content/backing/s9/) | The fixed, reviewed S9 backing score, source WAVs and provenance |
-| [`spikes/`](spikes/) | Historical experiments and the S1, I2 and S9 test harnesses |
+| [`tests/e2e/`](tests/e2e/) | Local Node and S9 browser, controller and audio integration checks |
+| [`tools/sim/`](tools/sim/) | Simulated phones (including the optional YARG adapter) and motion fixtures |
+| [`spikes/`](spikes/) | Historical experiments, results and graduation pointers |
 | [tools/setup/](tools/setup/README.md) | Idempotent machine setup: web stack (`setup-web.ps1`), YARG fork (`setup-yarg.ps1`) |
 | [docs/design/](docs/design/visual-identity.md) | Visual identity, the pitch-class colour palette, and the [brand guide](docs/design/brand.md) (name rules, logo direction, mascot brief) |
 | [attribution/](attribution/register.json), [ATTRIBUTION.md](ATTRIBUTION.md) | Asset register (provenance + license per asset) and the generated credits |
@@ -107,10 +109,11 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 
 Run `npm ci` from the repository root on Node.js 22+, then `npm run typecheck` and
 `npm test`. The root `package-lock.json` covers `@gogoharmoniyo/hgp`, `@gogoharmoniyo/core`,
-`@gogoharmoniyo/sensing`, `@gogoharmoniyo/charts`, the four app workspaces and the
-S1, S4, I2 and S9 spike workspaces; use
+`@gogoharmoniyo/sensing`, `@gogoharmoniyo/charts`, the four app workspaces,
+the browser test and simulator workspaces, and the standalone S1 and S4 experiments; use
 `npm run <script> -w <workspace-name>` to run a script in one of them. `npm run charts`
-generates the I2 phone charts; root `npm test` does this first. The
+generates the phone charts; root `npm test` does this first, then runs the app and package
+unit tests. For browser checks, see [tests/e2e](tests/e2e/). The
 [`product` workflow](.github/workflows/product.yml) generates them during the
 S9 Worker dry run; it never deploys. To validate the fixed reviewed backing,
 run `npm run deploy:worker -w @gogoharmoniyo/s9 -- --reviewed-backing` or opt in when

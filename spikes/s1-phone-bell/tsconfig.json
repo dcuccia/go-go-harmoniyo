@@ -5,5 +5,5 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["sim", "test", "tools"]
+  "include": ["sim", "tools"]
 }

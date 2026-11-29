@@ -43,11 +43,11 @@ $minNode = 22
 
 # Keep the existing selectors. The app builds no longer depend on the older demos.
 $catalog = [ordered]@{
-    's1-phone-bell'     = @{ Dir = 'spikes/s1-phone-bell'; Build = $null; Smoke = @('typecheck', 'test'); Inputs = @() }
+    's1-phone-bell'     = @{ Dir = 'apps/server'; Build = $null; Smoke = @('typecheck', 'test'); Inputs = @() }
     # Keep the existing selector; the chart workspace build writes tracked outputs, so only test it.
     's5-chart-pipeline' = @{ Dir = 'packages/charts'; Build = $null; Smoke = @('test'); Inputs = @() }
-    's4-web-host'       = @{ Dir = 'spikes/s4-web-host'; Build = 'build'; Smoke = @('test'); Inputs = @('apps/host/src', 'packages/core', 'packages/hgp') }
-    'i2-web-phones'     = @{ Dir = 'apps/host'; Build = 'build'; Smoke = @('typecheck'); Inputs = @('packages/core', 'packages/hgp', 'packages/charts/src', 'content/songs', 'content/sources', 'tools/charts/build-charts.mjs', 'docs/design/brand') }
+    's4-web-host'       = @{ Dir = 'spikes/s4-web-host'; Build = 'build'; Smoke = @('test'); Inputs = @('apps/host/src', 'packages/core', 'packages/hgp', 'tools/charts/s4-demo-midi.mjs') }
+    'i2-web-phones'     = @{ Dir = 'apps/host'; Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('packages/core', 'packages/hgp', 'packages/charts/src', 'content/songs', 'content/sources', 'tools/charts/build-charts.mjs', 'docs/design/brand') }
 }
 $selected = @($catalog.Keys | Where-Object { $Project -contains $_ })
 
@@ -155,11 +155,10 @@ foreach ($name in $selected) {
     $step = "smoke: $name"
     $checks = @(foreach ($script in $catalog[$name].Smoke) { ,@($catalog[$name].Dir, $script) })
     if ($name -eq 's1-phone-bell') {
-        $checks += ,@('apps/server', 'typecheck')
         $checks += ,@('apps/controller', 'typecheck')
-    }
-    if ($name -eq 'i2-web-phones') {
-        $checks += ,@('spikes/i2-web-phones', 'test')
+        $checks += ,@('apps/controller', 'test')
+        $checks += ,@('packages/hgp', 'test')
+        $checks += ,@('packages/sensing', 'test')
     }
     $scripts = ($checks | ForEach-Object { "$($_[0]): npm run $($_[1])" }) -join '; '
     if ($SkipSmoke) { Add-SetupResult $step skipped '-SkipSmoke'; continue }

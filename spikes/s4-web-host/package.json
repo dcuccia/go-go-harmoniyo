@@ -12,7 +12,7 @@
     "prebuild": "npm run song",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "test": "vitest run",
+    "test": "npm test -w @gogoharmoniyo/core -- test/midi-judge.test.ts",
     "typecheck": "tsc --noEmit",
     "bench": "node scripts/bench.mjs"
   },
@@ -26,7 +26,6 @@
     "jpeg-js": "^0.4.4",
     "playwright-core": "^1.64.1",
     "typescript": "^5.9.3",
-    "vite": "^5.4.21",
-    "vitest": "^2.1.9"
+    "vite": "^5.4.21"
   }
 }

@@ -6,38 +6,15 @@
  */
 import { pathToFileURL } from 'node:url';
 import { matchNearest } from '@gogoharmoniyo/sensing/match';
-import type { Sensitivity } from '@gogoharmoniyo/hgp';
-import { DEFAULT_RING_PARAMS, expectedIoi, RingDetector, type MotionSample, type RingContext, type RingDetectorParams, type StrikeEvent } from '@gogoharmoniyo/sensing/ring-detector';
+import { DEFAULT_RING_PARAMS, type RingContext } from '@gogoharmoniyo/sensing/ring-detector';
 import { fmt } from '@gogoharmoniyo/sensing/stats';
-import { distractorSession, noteSession, passageBeats, RINGERS, ringSession, SENSOR_100HZ, SENSOR_200HZ, SENSOR_60HZ, type FastTechnique, type SensorModel } from './synth.ts';
+import { cueContext, detectWithContext, type Variant } from '../../../tools/sim/detector-context.ts';
+import { distractorSession, noteSession, passageBeats, RINGERS, ringSession, SENSOR_100HZ, SENSOR_200HZ, SENSOR_60HZ, type FastTechnique, type SensorModel } from '../../../tools/sim/synth.ts';
 
 /** Before = S1 defaults (no context); after = adaptive, Normal or Quick, with the chart's note times as cues. */
-export type Variant = 'before' | Sensitivity;
 export const VARIANTS: Variant[] = ['before', 'normal', 'quick'];
 const LABEL: Record<Variant, string> = { before: 'Before (S1 defaults)', normal: 'After · Normal', quick: 'After · Quick' };
 const PROFILES = Object.keys(RINGERS) as (keyof typeof RINGERS)[];
-
-export function detectWithContext(samples: readonly MotionSample[], params: Partial<RingDetectorParams>, ctxAt: ((t: number) => RingContext) | null): StrikeEvent[] {
-  const d = new RingDetector(params);
-  const out: StrikeEvent[] = [];
-  let lastCtx = -Infinity;
-  for (const s of samples) {
-    // The phone refreshes its context every ~50 ms (controller.ts); do the same here.
-    if (ctxAt && s.t - lastCtx >= 50) {
-      d.setContext(ctxAt(s.t));
-      lastCtx = s.t;
-    }
-    const e = d.push(s);
-    if (e) out.push(e);
-  }
-  return out;
-}
-
-/** Cue-driven context: what the phone knows from `cues` (its note times) and its lobby sensitivity. */
-export function cueContext(v: Variant, notes: readonly number[]): ((t: number) => RingContext) | null {
-  if (v === 'before') return null;
-  return (t) => ({ sensitivity: v, ioiMs: expectedIoi(notes, t) });
-}
 
 interface Score {
   truth: number;

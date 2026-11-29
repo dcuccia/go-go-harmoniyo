@@ -228,7 +228,8 @@ WKWebView host is untested on the device.
 | TURN | `node-turn` on localhost; `?relay=1` restricts ICE to relay candidates |
 | Raw data | [`results/measure.json`](../../spikes/s9-page-host/results/measure.json), [`e2e.json`](../../spikes/s9-page-host/results/e2e.json), [`e2e-relay.json`](../../spikes/s9-page-host/results/e2e-relay.json), [`e2e-worker.json`](../../spikes/s9-page-host/results/e2e-worker.json) |
 
-Reproduce with `npm run measure` and `npm run e2e` in `spikes/s9-page-host` ([README](../../apps/s9/README.md)).
+Reproduce with `npm run measure -w @gogoharmoniyo/e2e-s9` and `npm run e2e -w @gogoharmoniyo/e2e-s9`
+after the [S9 web build](../../apps/s9/README.md#run-it).
 
 ### Join time and connection success
 
@@ -399,8 +400,8 @@ revocation, use provider controls. For a standard STUN-only redeploy, remove bot
 and both provider bindings before running the unchecked workflow. For version rollback choose a
 known STUN-only version, not a previously enabled demo version; then verify `/ice` and a fresh join.
 
-Local check from `spikes/s9-page-host`, after building the web assets: `npm test` and
-`npm run e2e -- --demo`, `--demo-fallback`, `--demo-unavailable`, or `--demo-disabled` (run these
+Local check from the repository root, after building the web assets: `npm test -w @gogoharmoniyo/s9` and
+`npm run e2e -w @gogoharmoniyo/e2e-s9 -- --demo`, `--demo-fallback`, `--demo-unavailable`, or `--demo-disabled` (run these
 separately). On Windows with headless Chromium 157 and a Pixel 7 emulation, both the direct and
 forced-relay paths hit 32/32 notes in a short Silent Night round via local Workerd. The direct
 join made no credential request. The relay run used a loopback TURN server and a mocked

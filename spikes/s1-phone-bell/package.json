@@ -1,12 +1,8 @@
 {
   "name": "s1-phone-bell",
   "version": "0.0.0",
-  "description": "Spike S1: historical simulations, measurements, and phone host tests.",
+  "description": "Spike S1: historical simulations and trace analysis.",
   "scripts": {
-    "start": "npm run serve -w @gogoharmoniyo/server --",
-    "tunnel": "npm run tunnel -w @gogoharmoniyo/server --",
-    "yarg": "npm run yarg -w @gogoharmoniyo/server --",
-    "test": "tsx --test test/core.test.ts test/detectors.test.ts test/host.test.ts test/yarg.test.ts test/reconnect.test.ts test/transport.test.ts",
     "sim": "tsx sim/run-sim.ts",
     "sim:fast": "tsx sim/fast-rings.ts",
     "analyze": "tsx tools/analyze.ts",
@@ -14,15 +10,12 @@
   },
   "license": "MIT",
   "dependencies": {
-    "@gogoharmoniyo/core": "0.0.0",
     "@gogoharmoniyo/hgp": "0.0.0",
     "@gogoharmoniyo/sensing": "0.0.0",
-    "tsx": "^4.23.15",
-    "ws": "^8.22.0"
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
-    "@types/ws": "^8.18.2",
     "typescript": "^7.0.2"
   },
   "private": true,

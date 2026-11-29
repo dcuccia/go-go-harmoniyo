@@ -12,7 +12,7 @@
  * - Chromium keeps the history per element: a fresh copy of the field has none.
  *
  * Checked with document.queryCommandEnabled('undo') in Playwright WebKit and Chrome (see
- * spikes/i2-web-phones/scripts/webkit-controller-check.mjs).
+ * tests/e2e/i2/scripts/webkit-controller-check.mjs).
  */
 export function forgetTyping(input: HTMLInputElement): HTMLInputElement {
   input.blur();

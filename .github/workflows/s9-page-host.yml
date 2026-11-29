@@ -13,7 +13,7 @@ on:
       - 'apps/host/**'
       - 'apps/controller/**'
       - 'apps/server/**'
-      - 'spikes/s9-page-host/**'
+      - 'tests/e2e/s9/**'
       - 'packages/hgp/**'
       - 'packages/core/**'
       - 'packages/sensing/**'
@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 25
     defaults:
       run:
-        working-directory: spikes/s9-page-host
+        working-directory: tests/e2e/s9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -63,8 +63,7 @@ jobs:
         working-directory: apps/host
         run: npm run charts && npm run brand
       - run: npm run typecheck -w @gogoharmoniyo/s9
-      - run: npm run typecheck
-      - run: npm test
+      - run: npm test -w @gogoharmoniyo/s9
       - run: npm run build -w @gogoharmoniyo/s9
       # Headless Chrome (preinstalled on ubuntu-latest): TV page hosts, one phone page joins over
       # WebRTC, taps every note of a song; the game judges.
@@ -86,7 +85,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: s9-e2e
-          path: spikes/s9-page-host/results/e2e*.json
+          path: tests/e2e/s9/results/e2e*.json
           if-no-files-found: ignore
 
   android:

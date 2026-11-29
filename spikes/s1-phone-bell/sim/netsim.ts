@@ -1,5 +1,5 @@
 import { ClockSync } from '@gogoharmoniyo/hgp';
-import { gauss, rng, uniform } from './synth.ts';
+import { gauss, rng, uniform } from '../../../tools/sim/synth.ts';
 
 /** One-way delay model for a Wi-Fi/LAN/relay path. All ms. */
 export interface NetProfile {

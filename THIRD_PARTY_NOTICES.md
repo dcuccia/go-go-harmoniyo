@@ -22,9 +22,9 @@ Licenses are as declared in package metadata; they are not legal advice.
 | YARC-Official/YARG.Core | LGPL-3.0-or-later | `spikes/s2-yarg-core`, `spikes/s3-yarg-handbell` | `spikes/s2-yarg-core/external/`, `spikes/s3-yarg-handbell/external/` | EX-003 (accepted) |
 | dcuccia/YARG (branch handbell-spike) | LGPL-3.0-or-later | `spikes/s3-yarg-handbell`, `tools/setup` | `spikes/s3-yarg-handbell/external/` | EX-004 (accepted) |
 
-## npm packages (332)
+## npm packages (333)
 
-Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94), `packages/sensing` (1), `packages/charts` (0), `apps/host` (69), `apps/controller` (1), `apps/server` (124), `apps/s9` (143), `spikes/s1-phone-bell` (54), `spikes/s4-web-host` (105), `spikes/i2-web-phones` (96), `spikes/s9-page-host` (111), `spikes/s6-ai-arranging` (0), `tools/package/windows` (2). Scope comes from the lockfile:
+Projects: `apps/s9/app` (100), `.` (2), `packages/hgp` (32), `packages/core` (94), `packages/sensing` (32), `packages/charts` (0), `apps/host` (102), `apps/controller` (32), `apps/server` (212), `apps/s9` (143), `spikes/s1-phone-bell` (52), `spikes/s4-web-host` (72), `tests/e2e/i2` (62), `tests/e2e/s9` (22), `tools/sim` (54), `spikes/s6-ai-arranging` (0), `tools/package/windows` (2). Scope comes from the lockfile:
 *runtime* ships with the app; *dev* is build/test tooling only; *optional* installs only when available.
 
 | Package | Version | License | Scope | Used by |
@@ -34,55 +34,55 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | @capacitor/cli | 8.6.0 | MIT | dev | `apps/s9/app` |
 | @capacitor/core | 8.6.0 | MIT | runtime | `apps/s9/app` |
 | @capacitor/ios | 8.6.0 | MIT | runtime | `apps/s9/app` |
-| @esbuild/aix-ppc64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/aix-ppc64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/android-arm | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/android-arm | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/android-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/android-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/android-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/android-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/darwin-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/darwin-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/darwin-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/darwin-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/freebsd-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/freebsd-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/freebsd-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/freebsd-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-arm | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-arm | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-ia32 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-ia32 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-loong64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-loong64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-mips64el | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-mips64el | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-ppc64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-ppc64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-riscv64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-riscv64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-s390x | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-s390x | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/linux-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/linux-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/netbsd-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/netbsd-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/netbsd-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/openbsd-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/openbsd-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/openbsd-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/openharmony-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/sunos-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/sunos-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/win32-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/win32-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/win32-ia32 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/win32-ia32 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| @esbuild/win32-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @esbuild/win32-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
+| @esbuild/aix-ppc64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/aix-ppc64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/android-arm | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/android-arm | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/android-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/android-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/android-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/android-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/darwin-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/darwin-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/darwin-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/darwin-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/freebsd-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/freebsd-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/freebsd-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/freebsd-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-arm | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-arm | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-ia32 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-ia32 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-loong64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-loong64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-mips64el | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-mips64el | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-ppc64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-ppc64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-riscv64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-riscv64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-s390x | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-s390x | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/linux-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/linux-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/netbsd-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/netbsd-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/netbsd-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/openbsd-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/openbsd-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/openbsd-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/openharmony-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/sunos-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/sunos-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/win32-arm64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/win32-arm64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/win32-ia32 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/win32-ia32 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| @esbuild/win32-x64 | 0.21.5 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @esbuild/win32-x64 | 0.28.2 | MIT | dev (optional), optional | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
 | @fidm/asn1 | 1.0.4 | MIT | optional | `apps/server` |
 | @fidm/x509 | 1.2.1 | MIT | optional | `apps/server` |
 | @ionic/cli-framework-output | 2.2.8 | MIT | dev | `apps/s9/app` |
@@ -95,7 +95,7 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | @ionic/utils-terminal | 2.3.5 | MIT | dev | `apps/s9/app` |
 | @isaacs/fs-minipass | 4.0.1 | ISC | dev | `apps/s9/app` |
 | @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 | dev | `apps/s9/app` |
-| @jridgewell/sourcemap-codec | 1.6.0 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| @jridgewell/sourcemap-codec | 1.6.0 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | @leichtgewicht/ip-codec | 2.0.5 | MIT | optional | `apps/server` |
 | @noble/curves | 1.9.7 | MIT | optional | `apps/server` |
 | @noble/hashes | 1.8.0 | MIT | runtime | `apps/server` |
@@ -111,133 +111,135 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | @peculiar/asn1-x509-attr | 2.11.0 | MIT | runtime | `apps/server` |
 | @peculiar/utils | 2.0.3 | MIT | runtime | `apps/server` |
 | @peculiar/x509 | 1.14.3 | MIT | runtime | `apps/server` |
-| @rollup/rollup-android-arm-eabi | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-android-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-android-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-darwin-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-darwin-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-freebsd-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-freebsd-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-arm-gnueabihf | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-arm-musleabihf | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-arm64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-arm64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-loong64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-loong64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-ppc64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-ppc64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-riscv64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-riscv64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-s390x-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-x64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-linux-x64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-openbsd-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-openharmony-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-win32-arm64-msvc | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-win32-ia32-msvc | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-win32-x64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| @rollup/rollup-win32-x64-msvc | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| @rollup/rollup-android-arm-eabi | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-android-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-android-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-darwin-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-darwin-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-freebsd-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-freebsd-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-arm-gnueabihf | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-arm-musleabihf | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-arm64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-arm64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-loong64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-loong64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-ppc64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-ppc64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-riscv64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-riscv64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-s390x-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-x64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-linux-x64-musl | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-openbsd-x64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-openharmony-arm64 | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-win32-arm64-msvc | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-win32-ia32-msvc | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-win32-x64-gnu | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| @rollup/rollup-win32-x64-msvc | 4.68.2 | MIT | dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | @tweenjs/tween.js | 23.1.3 | MIT | dev | `apps/host`, `spikes/s4-web-host` |
 | @types/dom-mediacapture-transform | 0.1.12 | MIT | optional | `apps/server` |
 | @types/dom-webcodecs | 0.1.13 | MIT | optional | `apps/server` |
-| @types/estree | 1.0.10 | MIT | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| @types/estree | 1.0.10 | MIT | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | @types/fs-extra | 8.1.5 | MIT | dev | `apps/s9/app` |
-| @types/node | 22.20.5 | MIT | dev, dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/i2-web-phones`, `spikes/s1-phone-bell`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| @types/node | 22.20.5 | MIT | dev, dev (optional) | `apps/controller`, `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `spikes/s4-web-host`, `tests/e2e/i2`, `tools/sim` |
 | @types/node | 26.6.6 | MIT | dev | `apps/s9/app` |
 | @types/qrcode | 1.5.6 | MIT | dev | `apps/s9`, `apps/server` |
 | @types/slice-ansi | 4.0.0 | MIT | dev | `apps/s9/app` |
 | @types/stats.js | 0.17.4 | MIT | dev | `apps/host`, `spikes/s4-web-host` |
 | @types/three | 0.170.0 | MIT | dev | `apps/host`, `spikes/s4-web-host` |
 | @types/webxr | 0.5.24 | MIT | dev | `apps/host`, `spikes/s4-web-host` |
-| @types/ws | 8.18.2 | MIT | dev | `apps/s9`, `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-aix-ppc64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-darwin-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-darwin-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-freebsd-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-freebsd-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-arm | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-loong64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-mips64el | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-ppc64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-riscv64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-s390x | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-linux-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-netbsd-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-netbsd-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-openbsd-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-openbsd-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-sunos-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-win32-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @typescript/typescript-win32-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell` |
-| @vitest/expect | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| @vitest/mocker | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| @vitest/pretty-format | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| @vitest/runner | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| @vitest/snapshot | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| @vitest/spy | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| @vitest/utils | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| @types/ws | 8.18.2 | MIT | dev | `apps/s9`, `apps/server`, `tools/sim` |
+| @typescript/typescript-aix-ppc64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-darwin-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-darwin-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-freebsd-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-freebsd-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-arm | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-loong64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-mips64el | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-ppc64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-riscv64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-s390x | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-linux-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-netbsd-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-netbsd-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-openbsd-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-openbsd-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-sunos-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-win32-arm64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @typescript/typescript-win32-x64 | 7.0.2 | Apache-2.0 | dev (optional) | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| @vitest/expect | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| @vitest/mocker | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| @vitest/pretty-format | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| @vitest/runner | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| @vitest/snapshot | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| @vitest/spy | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| @vitest/utils | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | @webgpu/types | 0.1.74 | BSD-3-Clause | dev | `apps/host`, `spikes/s4-web-host` |
 | @xmldom/xmldom | 0.9.12 | MIT | dev | `apps/s9/app` |
 | ansi-regex | 5.0.1 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
 | ansi-styles | 4.3.0 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
-| argparse | 1.0.10 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| argparse | 1.0.10 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | asn1js | 3.1.0 | BSD-3-Clause | runtime | `apps/server` |
-| assertion-error | 2.0.1 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| assertion-error | 2.0.1 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | astral-regex | 2.0.0 | MIT | dev | `apps/s9/app` |
 | at-least-node | 1.0.0 | ISC | dev | `apps/s9/app` |
+| b-phones | 0.1.0-alpha | MIT | runtime | `.` |
 | balanced-match | 4.0.4 | MIT | dev | `apps/s9/app` |
-| base64-js | 1.5.1 | MIT | dev, optional | `apps/s9`, `apps/s9/app`, `apps/server`, `spikes/s9-page-host` |
+| base64-js | 1.5.1 | MIT | dev, optional | `apps/s9`, `apps/s9/app`, `apps/server`, `tests/e2e/s9` |
 | big-integer | 1.6.52 | Unlicense | dev | `apps/s9/app` |
 | bplist-creator | 0.1.0 | MIT | dev | `apps/s9/app` |
 | bplist-parser | 0.3.1 | MIT | dev | `apps/s9/app` |
 | bplist-parser | 0.3.2 | MIT | dev | `apps/s9/app` |
 | brace-expansion | 5.0.12 | MIT | dev | `apps/s9/app` |
-| buffer | 5.7.1 | MIT | dev, optional | `apps/s9`, `apps/server`, `spikes/s9-page-host` |
+| buffer | 5.7.1 | MIT | dev, optional | `apps/s9`, `apps/server`, `tests/e2e/s9` |
 | buffer-crc32 | 0.2.13 | MIT | dev | `apps/s9/app` |
 | bytestreamjs | 2.0.1 | BSD-3-Clause | runtime | `apps/server` |
-| cac | 6.7.14 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| cac | 6.7.14 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | camelcase | 5.3.1 | MIT | runtime | `apps/s9`, `apps/server` |
-| chai | 5.3.3 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| check-error | 2.1.3 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| chai | 5.3.3 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| check-error | 2.1.3 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | chownr | 3.0.0 | BlueOak-1.0.0 | dev | `apps/s9/app` |
 | cliui | 6.0.0 | ISC | runtime | `apps/s9`, `apps/server` |
 | color-convert | 2.0.1 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
 | color-name | 1.1.4 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
 | commander | 9.5.0 | MIT | dev | `tools/package/windows` |
 | commander | 12.1.0 | MIT | dev | `apps/s9/app` |
-| crc | 3.8.0 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| crc | 3.8.0 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | cross-spawn | 7.0.6 | MIT | dev | `apps/s9/app` |
-| date-format | 2.1.0 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
-| date-format | 3.0.0 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
-| debug | 4.4.3 | MIT | dev, optional | `apps/s9`, `apps/s9/app`, `apps/server`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| date-format | 2.1.0 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
+| date-format | 3.0.0 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
+| debug | 4.4.3 | MIT | dev, optional | `apps/host`, `apps/s9`, `apps/s9/app`, `apps/server`, `packages/core`, `tests/e2e/s9` |
 | decamelize | 1.2.0 | MIT | runtime | `apps/s9`, `apps/server` |
-| deep-eql | 5.0.2 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| deep-eql | 5.0.2 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | define-lazy-prop | 2.0.0 | MIT | dev | `apps/s9/app` |
 | dijkstrajs | 1.0.3 | MIT | runtime | `apps/s9`, `apps/server` |
 | dns-packet | 5.6.1 | MIT | optional | `apps/server` |
 | elementtree | 0.1.7 | Apache-2.0 | dev | `apps/s9/app` |
 | emoji-regex | 8.0.0 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
 | env-paths | 2.2.1 | MIT | dev | `apps/s9/app` |
-| es-module-lexer | 1.7.0 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| esbuild | 0.21.5 | MIT | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| esbuild | 0.28.2 | MIT | dev, runtime | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
-| esprima | 4.0.1 | BSD-2-Clause | dev | `apps/s9`, `spikes/s9-page-host` |
-| estree-walker | 3.0.3 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| expect-type | 1.4.0 | Apache-2.0 | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| es-module-lexer | 1.7.0 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| esbuild | 0.21.5 | MIT | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| esbuild | 0.28.2 | MIT | dev, runtime | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
+| esprima | 4.0.1 | BSD-2-Clause | dev | `apps/s9`, `tests/e2e/s9` |
+| estree-walker | 3.0.3 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| expect-type | 1.4.0 | Apache-2.0 | dev | `apps/host`, `apps/server`, `packages/core` |
 | fd-slicer | 1.1.0 | MIT | dev | `apps/s9/app` |
 | fflate | 0.8.3 | MIT | dev | `apps/host`, `spikes/s4-web-host` |
 | find-up | 4.1.0 | MIT | runtime | `apps/s9`, `apps/server` |
-| flatted | 2.0.2 | ISC | dev | `apps/s9`, `spikes/s9-page-host` |
-| fs-extra | 8.1.0 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| flatted | 2.0.2 | ISC | dev | `apps/s9`, `tests/e2e/s9` |
+| fs-extra | 8.1.0 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | fs-extra | 9.1.0 | MIT | dev | `apps/s9/app` |
 | fs-extra | 11.4.1 | MIT | dev | `apps/s9/app` |
-| fsevents | 2.3.3 | MIT | dev (optional), optional | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `packages/hgp`, `spikes/i2-web-phones`, `spikes/s1-phone-bell`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| fsevents | 2.3.3 | MIT | dev (optional), optional | `apps/controller`, `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `spikes/s4-web-host`, `tests/e2e/i2`, `tools/sim` |
+| ge-host | 0.0.0 | MIT | runtime | `.` |
 | get-caller-file | 2.0.5 | ISC | runtime | `apps/s9`, `apps/server` |
 | gifenc | 1.0.3 | MIT | dev | `spikes/s4-web-host` |
 | glob | 14.0.4 | BlueOak-1.0.0 | dev | `apps/s9/app` |
-| graceful-fs | 4.2.11 | ISC | dev | `apps/s9`, `apps/s9/app`, `spikes/s9-page-host` |
-| ieee754 | 1.2.1 | BSD-3-Clause | dev, optional | `apps/s9`, `apps/server`, `spikes/s9-page-host` |
+| graceful-fs | 4.2.11 | ISC | dev | `apps/s9`, `apps/s9/app`, `tests/e2e/s9` |
+| ieee754 | 1.2.1 | BSD-3-Clause | dev, optional | `apps/s9`, `apps/server`, `tests/e2e/s9` |
 | inherits | 2.0.4 | ISC | dev | `apps/s9/app` |
 | ini | 4.1.3 | ISC | dev | `apps/s9/app` |
 | is-docker | 2.2.1 | MIT | dev | `apps/s9/app` |
@@ -245,26 +247,26 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | is-wsl | 2.2.0 | MIT | dev | `apps/s9/app` |
 | isexe | 2.0.0 | ISC | dev | `apps/s9/app` |
 | jpeg-js | 0.4.4 | BSD-3-Clause | dev | `spikes/s4-web-host` |
-| js-yaml | 3.14.2 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
-| jsonfile | 4.0.0 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| js-yaml | 3.14.2 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
+| jsonfile | 4.0.0 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | jsonfile | 6.2.1 | MIT | dev | `apps/s9/app` |
 | kleur | 3.0.3 | MIT | dev | `apps/s9/app` |
 | kleur | 4.1.5 | MIT | dev | `apps/s9/app` |
 | locate-path | 5.0.0 | MIT | runtime | `apps/s9`, `apps/server` |
-| log4js | 6.3.0 | Apache-2.0 | dev | `apps/s9`, `spikes/s9-page-host` |
-| loupe | 3.2.1 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| log4js | 6.3.0 | Apache-2.0 | dev | `apps/s9`, `tests/e2e/s9` |
+| loupe | 3.2.1 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | lru-cache | 11.5.3 | BlueOak-1.0.0 | dev | `apps/s9/app` |
-| magic-string | 0.30.21 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| magic-string | 0.30.21 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | mediabunny | 1.62.1 | MPL-2.0 (CG-001) | optional | `apps/server` |
 | meshoptimizer | 0.18.1 | MIT | dev | `apps/host`, `spikes/s4-web-host` |
 | minimatch | 11.0.5 | BlueOak-1.0.0 | dev | `apps/s9/app` |
 | minipass | 7.1.3 | BlueOak-1.0.0 | dev | `apps/s9/app` |
 | minizlib | 3.1.0 | MIT | dev | `apps/s9/app` |
-| ms | 2.1.3 | MIT | dev, optional | `apps/s9`, `apps/s9/app`, `apps/server`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| ms | 2.1.3 | MIT | dev, optional | `apps/host`, `apps/s9`, `apps/s9/app`, `apps/server`, `packages/core`, `tests/e2e/s9` |
 | multicast-dns | 7.2.5 | MIT | optional | `apps/server` |
-| nanoid | 3.3.20 | MIT | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| nanoid | 3.3.20 | MIT | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | native-run | 2.1.0 | MIT | dev | `apps/s9/app` |
-| node-turn | 0.0.6 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| node-turn | 0.0.6 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | open | 8.4.2 | MIT | dev | `apps/s9/app` |
 | p-limit | 2.3.0 | MIT | runtime | `apps/s9`, `apps/server` |
 | p-locate | 4.1.0 | MIT | runtime | `apps/s9`, `apps/server` |
@@ -273,16 +275,16 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | path-exists | 4.0.0 | MIT | runtime | `apps/s9`, `apps/server` |
 | path-key | 3.1.1 | MIT | dev | `apps/s9/app` |
 | path-scurry | 3.0.0 | BlueOak-1.0.0 | dev | `apps/s9/app` |
-| pathe | 1.1.2 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| pathval | 2.0.1 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| pathe | 1.1.2 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| pathval | 2.0.1 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | pend | 1.2.0 | MIT | dev | `apps/s9/app` |
-| picocolors | 1.1.1 | ISC | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| picocolors | 1.1.1 | ISC | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | pkijs | 3.4.3 | BSD-3-Clause | runtime | `apps/server` |
-| playwright-core | 1.64.1 | Apache-2.0 | dev | `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| playwright-core | 1.65.0 | Apache-2.0 | dev | `apps/s9`, `spikes/s9-page-host` |
+| playwright-core | 1.64.1 | Apache-2.0 | dev | `spikes/s4-web-host` |
+| playwright-core | 1.65.0 | Apache-2.0 | dev | `apps/s9`, `tests/e2e/i2`, `tests/e2e/s9` |
 | plist | 3.1.1 | MIT | dev | `apps/s9/app` |
 | pngjs | 5.0.0 | MIT | runtime | `apps/s9`, `apps/server` |
-| postcss | 8.5.32 | MIT | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| postcss | 8.5.32 | MIT | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | postject | 1.0.0-alpha.6 | MIT | dev | `tools/package/windows` |
 | prompts | 2.4.2 | MIT | dev | `apps/s9/app` |
 | pvtsutils | 1.3.6 | MIT | runtime | `apps/server` |
@@ -292,9 +294,9 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | reflect-metadata | 0.2.2 | Apache-2.0 | runtime | `apps/server` |
 | require-directory | 2.1.1 | MIT | runtime | `apps/s9`, `apps/server` |
 | require-main-filename | 2.0.0 | ISC | runtime | `apps/s9`, `apps/server` |
-| rfdc | 1.4.1 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| rfdc | 1.4.1 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | rimraf | 6.1.4 | BlueOak-1.0.0 | dev | `apps/s9/app` |
-| rollup | 4.68.2 | MIT | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| rollup | 4.68.2 | MIT | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | safe-buffer | 5.2.1 | MIT | dev | `apps/s9/app` |
 | sax | 1.1.4 | ISC | dev | `apps/s9/app` |
 | selfsigned | 5.5.0 | MIT | runtime | `apps/server` |
@@ -302,56 +304,55 @@ Projects: `apps/s9/app` (100), `.` (0), `packages/hgp` (30), `packages/core` (94
 | set-blocking | 2.0.0 | ISC | runtime | `apps/s9`, `apps/server` |
 | shebang-command | 2.0.0 | MIT | dev | `apps/s9/app` |
 | shebang-regex | 3.0.0 | MIT | dev | `apps/s9/app` |
-| siginfo | 2.0.0 | ISC | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| siginfo | 2.0.0 | ISC | dev | `apps/host`, `apps/server`, `packages/core` |
 | signal-exit | 3.0.7 | ISC | dev | `apps/s9/app` |
 | simple-plist | 1.3.1 | MIT | dev | `apps/s9/app` |
 | sisteransi | 1.0.5 | MIT | dev | `apps/s9/app` |
 | slice-ansi | 4.0.0 | MIT | dev | `apps/s9/app` |
-| source-map-js | 1.2.2 | BSD-3-Clause | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| source-map-js | 1.2.2 | BSD-3-Clause | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
 | split2 | 4.2.0 | ISC | dev | `apps/s9/app` |
-| sprintf-js | 1.0.3 | BSD-3-Clause | dev | `apps/s9`, `spikes/s9-page-host` |
-| stackback | 0.0.2 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| std-env | 3.10.0 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| sprintf-js | 1.0.3 | BSD-3-Clause | dev | `apps/s9`, `tests/e2e/s9` |
+| stackback | 0.0.2 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| std-env | 3.10.0 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | stream-buffers | 2.2.0 | Unlicense | dev | `apps/s9/app` |
-| streamroller | 2.2.4 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| streamroller | 2.2.4 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | string_decoder | 1.3.0 | MIT | dev | `apps/s9/app` |
 | string-width | 4.2.3 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
 | strip-ansi | 6.0.1 | MIT | dev, runtime | `apps/s9`, `apps/s9/app`, `apps/server` |
 | tar | 7.5.22 | BlueOak-1.0.0 | dev | `apps/s9/app` |
-| three | 0.170.0 | MIT | runtime | `apps/host`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| three | 0.170.0 | MIT | runtime | `apps/host`, `spikes/s4-web-host` |
 | through2 | 4.0.2 | MIT | dev | `apps/s9/app` |
 | thunky | 1.1.0 | MIT | optional | `apps/server` |
-| tinybench | 2.9.0 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| tinyexec | 0.3.2 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| tinypool | 1.1.1 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| tinyrainbow | 1.2.0 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| tinyspy | 3.0.2 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| tinybench | 2.9.0 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| tinyexec | 0.3.2 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| tinypool | 1.1.1 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| tinyrainbow | 1.2.0 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| tinyspy | 3.0.2 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | tree-kill | 1.2.2 | MIT | dev | `apps/s9/app` |
 | tslib | 1.14.1 | 0BSD | runtime | `apps/server` |
 | tslib | 2.8.1 | 0BSD | runtime | `apps/server` |
 | tslib | 2.9.1 | 0BSD | runtime | `apps/s9/app` |
-| tsx | 4.23.15 | MIT | dev, runtime | `apps/s9`, `apps/server`, `packages/hgp`, `spikes/s1-phone-bell`, `spikes/s9-page-host` |
+| tsx | 4.23.15 | MIT | dev, runtime | `apps/controller`, `apps/s9`, `apps/server`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `tools/sim` |
 | tsyringe | 4.10.0 | MIT | runtime | `apps/server` |
 | tweetnacl | 1.0.3 | Unlicense | optional | `apps/server` |
-| typescript | 5.9.3 | Apache-2.0 | dev | `apps/controller`, `apps/host`, `apps/s9`, `packages/core`, `packages/hgp`, `packages/sensing`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| typescript | 7.0.2 | Apache-2.0 | dev | `apps/server`, `spikes/s1-phone-bell` |
-| undici-types | 6.21.0 | MIT | dev, dev (optional) | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/i2-web-phones`, `spikes/s1-phone-bell`, `spikes/s4-web-host`, `spikes/s9-page-host` |
+| typescript | 5.9.3 | Apache-2.0 | dev | `apps/controller`, `apps/host`, `apps/s9`, `packages/core`, `packages/hgp`, `packages/sensing`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| typescript | 7.0.2 | Apache-2.0 | dev | `apps/server`, `spikes/s1-phone-bell`, `tools/sim` |
+| undici-types | 6.21.0 | MIT | dev, dev (optional) | `apps/controller`, `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `packages/hgp`, `packages/sensing`, `spikes/s1-phone-bell`, `spikes/s4-web-host`, `tests/e2e/i2`, `tools/sim` |
 | undici-types | 8.9.0 | MIT | dev | `apps/s9/app` |
-| universalify | 0.1.2 | MIT | dev | `apps/s9`, `spikes/s9-page-host` |
+| universalify | 0.1.2 | MIT | dev | `apps/s9`, `tests/e2e/s9` |
 | universalify | 2.0.1 | MIT | dev | `apps/s9/app` |
 | untildify | 4.0.0 | MIT | dev | `apps/s9/app` |
 | util-deprecate | 1.0.2 | MIT | dev | `apps/s9/app` |
-| vite | 5.4.21 | MIT | dev | `apps/host`, `apps/s9`, `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host`, `spikes/s9-page-host` |
-| vite-node | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
-| vitest | 2.1.9 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| vite | 5.4.21 | MIT | dev | `apps/host`, `apps/s9`, `apps/server`, `packages/core`, `spikes/s4-web-host`, `tests/e2e/i2` |
+| vite-node | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
+| vitest | 2.1.9 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | werift | 0.25.1 | MIT | optional | `apps/server` |
 | which | 2.0.2 | ISC | dev | `apps/s9/app` |
 | which-module | 2.0.1 | ISC | runtime | `apps/s9`, `apps/server` |
-| why-is-node-running | 2.3.0 | MIT | dev | `packages/core`, `spikes/i2-web-phones`, `spikes/s4-web-host` |
+| why-is-node-running | 2.3.0 | MIT | dev | `apps/host`, `apps/server`, `packages/core` |
 | wrap-ansi | 6.2.0 | MIT | runtime | `apps/s9`, `apps/server` |
 | wrap-ansi | 7.0.0 | MIT | dev | `apps/s9/app` |
-| ws | 8.22.0 | MIT | runtime | `spikes/s1-phone-bell` |
-| ws | 8.22.2 | MIT | dev, runtime | `apps/s9`, `apps/server` |
+| ws | 8.22.2 | MIT | dev, runtime | `apps/s9`, `apps/server`, `tools/sim` |
 | xcode | 4.0.0 | Apache-2.0 | dev | `apps/s9/app` |
 | xml2js | 0.6.2 | MIT | dev | `apps/s9/app` |
 | xmlbuilder | 11.0.1 | MIT | dev | `apps/s9/app` |

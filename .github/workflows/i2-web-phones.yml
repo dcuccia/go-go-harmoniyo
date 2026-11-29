@@ -4,18 +4,17 @@ name: i2-web-phones
 # Ports used by the e2e scripts are non-default (18080+, 18500, 18600, 18700).
 on:
   pull_request:
-    paths:
+    paths: &i2-paths
       - 'package*.json'
       - 'tsconfig.base.json'
       - 'apps/host/**'
       - 'apps/controller/**'
       - 'apps/server/**'
-      - 'spikes/i2-web-phones/**'
+      - 'tests/e2e/i2/**'
       - 'packages/hgp/**'
       - 'packages/core/**'
       - 'packages/sensing/**'
-      - 'spikes/s1-phone-bell/**'
-      - 'spikes/s4-web-host/**'
+      - 'tools/sim/**'
       - 'packages/charts/**'
       - 'contracts/chart/**'
       - 'content/**'
@@ -24,24 +23,7 @@ on:
       - '.github/workflows/i2-web-phones.yml'
   push:
     branches: [main]
-    paths:
-      - 'package*.json'
-      - 'tsconfig.base.json'
-      - 'apps/host/**'
-      - 'apps/controller/**'
-      - 'apps/server/**'
-      - 'spikes/i2-web-phones/**'
-      - 'packages/hgp/**'
-      - 'packages/core/**'
-      - 'packages/sensing/**'
-      - 'spikes/s1-phone-bell/**'
-      - 'spikes/s4-web-host/**'
-      - 'packages/charts/**'
-      - 'contracts/chart/**'
-      - 'content/**'
-      - 'tools/charts/**'
-      - 'docs/design/brand/**'
-      - '.github/workflows/i2-web-phones.yml'
+    paths: *i2-paths
   workflow_dispatch:
 
 permissions:
@@ -58,7 +40,7 @@ jobs:
     timeout-minutes: 12
     defaults:
       run:
-        working-directory: spikes/i2-web-phones
+        working-directory: tests/e2e/i2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,21 +54,16 @@ jobs:
       # Build first: its prebuild generates public/charts/ (gitignored), which the chart, seating and
       # backing tests need (they skip themselves without it).
       - run: npm run build
-      - run: npm test
-      - name: S4 unit tests
-        working-directory: spikes/s4-web-host
-        run: npm test
-      - name: Chart pipeline and contract tests
-        working-directory: packages/charts
-        run: npm test
+      - name: Host, shared core and chart tests
+        run: npm test -w @gogoharmoniyo/host -w @gogoharmoniyo/core -w @gogoharmoniyo/charts
       # Headless Chrome (preinstalled on ubuntu-latest). --ignore-scripts skips the pre-script's second build.
       - name: Shared controller pitch targets (emulated touchscreen)
-        run: node scripts/controller-pitch-check.mjs
+        run: npm run controller-pitch-check
       - name: Controller check
-        run: node scripts/controller-check.mjs
+        run: npm run controller-check
       - name: Audio check
         run: npm run audio-check --ignore-scripts
-      - name: Seating e2e (real S1 host, 2 emulated phone pages + 1 simulated phone)
+      - name: Seating e2e (Node host, 2 emulated phone pages + 1 simulated phone)
         run: npm run e2e:seating --ignore-scripts
       - name: Drop-in + practice speed e2e (join mid-song → seated next round; corner QR; speed control)
         run: npm run e2e:dropin --ignore-scripts
@@ -97,9 +74,9 @@ jobs:
         with:
           name: i2-seating-e2e
           path: |
-            spikes/i2-web-phones/results/seating-e2e.json
-            spikes/i2-web-phones/results/dropin-e2e.json
-            spikes/i2-web-phones/results/takeover-e2e.json
+            tests/e2e/i2/results/seating-e2e.json
+            tests/e2e/i2/results/dropin-e2e.json
+            tests/e2e/i2/results/takeover-e2e.json
           if-no-files-found: ignore
 
   # Gating since #18: misses wait for in-flight rings (source-timestamp judging survives slow frames
@@ -111,7 +88,7 @@ jobs:
     timeout-minutes: 18
     defaults:
       run:
-        working-directory: spikes/i2-web-phones
+        working-directory: tests/e2e/i2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -122,7 +99,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: .
       - run: npm run build
-      - name: Timing e2e (5 scenarios, one at 50 % practice speed)
+      - name: Timing e2e (6 scenarios, one at 50 % practice speed)
         run: npm run e2e --ignore-scripts
       - if: always()
         run: cat results/e2e-summary.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -130,7 +107,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: i2-timing-e2e
-          path: spikes/i2-web-phones/results/e2e-*.json
+          path: tests/e2e/i2/results/e2e-*.json
           if-no-files-found: ignore
 
   # Early Safari-engine signal for the phone controller (#27). Informational: not a substitute for a real
@@ -141,7 +118,7 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        working-directory: spikes/i2-web-phones
+        working-directory: tests/e2e/i2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -157,7 +134,7 @@ jobs:
       - name: WebKit controller check
         id: webkit
         continue-on-error: true
-        run: node scripts/webkit-controller-check.mjs
+        run: npm run webkit-controller-check
       - if: steps.webkit.outcome == 'failure'
         run: >-
           echo "::warning title=WebKit controller check failed (informational)::See the job summary and results/webkit-controller-check.md; file holiday issues under #34"
@@ -168,6 +145,6 @@ jobs:
         with:
           name: i2-webkit-controller-check
           path: |
-            spikes/i2-web-phones/results/webkit-controller-check.json
-            spikes/i2-web-phones/results/webkit-controller-check.md
+            tests/e2e/i2/results/webkit-controller-check.json
+            tests/e2e/i2/results/webkit-controller-check.md
           if-no-files-found: ignore

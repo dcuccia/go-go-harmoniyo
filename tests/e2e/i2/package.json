@@ -1,0 +1,38 @@
+{
+  "name": "@gogoharmoniyo/e2e-i2",
+  "private": true,
+  "version": "0.1.0-alpha",
+  "type": "module",
+  "description": "Integration I2 test harness for the graduated product apps.",
+  "license": "MIT",
+  "scripts": {
+    "charts": "npm run charts -w @gogoharmoniyo/host",
+    "build": "npm run build -w @gogoharmoniyo/host",
+    "pree2e": "npm run build",
+    "e2e": "node scripts/e2e.mjs",
+    "pree2e:seating": "npm run build",
+    "e2e:seating": "node scripts/seating-e2e.mjs",
+    "pree2e:dropin": "npm run build",
+    "e2e:dropin": "node scripts/dropin-e2e.mjs",
+    "pree2e:takeover": "npm run build",
+    "e2e:takeover": "node scripts/takeover-e2e.mjs",
+    "preaudio-check": "npm run charts",
+    "audio-check": "node scripts/backing-render-check.mjs",
+    "controller-check": "node scripts/controller-check.mjs",
+    "controller-pitch-check": "node scripts/controller-pitch-check.mjs",
+    "webkit-controller-check": "node scripts/webkit-controller-check.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gogoharmoniyo/core": "0.0.0",
+    "@gogoharmoniyo/hgp": "0.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.64.1",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -2,3 +2,5 @@
 /node_modules/
 /packages/*/node_modules/
 /apps/*/node_modules/
+/spikes/*/node_modules/
+/tools/sim/node_modules/

@@ -1,0 +1,19 @@
+{
+  "name": "@gogoharmoniyo/e2e-s9",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Browser-host integration tests and measurement harness.",
+  "license": "MIT",
+  "scripts": {
+    "e2e": "node scripts/e2e.mjs",
+    "measure": "node scripts/measure.mjs"
+  },
+  "devDependencies": {
+    "node-turn": "^0.0.6",
+    "playwright-core": "^1.64.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

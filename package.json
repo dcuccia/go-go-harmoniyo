@@ -15,16 +15,17 @@
     "apps/s9",
     "spikes/s1-phone-bell",
     "spikes/s4-web-host",
-    "spikes/i2-web-phones",
-    "spikes/s9-page-host"
+    "tests/e2e/i2",
+    "tests/e2e/s9",
+    "tools/sim"
   ],
   "scripts": {
     "start": "node apps/server/scripts/start.mjs",
     "preflight": "node apps/server/scripts/start.mjs --check",
     "charts": "node tools/charts/build-charts.mjs",
     "pretest": "npm run charts",
-    "test": "npm test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "test": "npm test -w packages -w apps --if-present",
+    "typecheck": "npm run typecheck -w packages -w apps -w tests/e2e -w tools/sim --if-present"
   },
   "engines": {
     "node": ">=22"

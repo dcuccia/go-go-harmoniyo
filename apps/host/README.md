@@ -323,7 +323,7 @@ not the melody-only Mutopia edition or an experimental S6 arrangement. The fixes
 verses and the optional transposition; the generated modulation bars are not changed.
 
 For level and timing checks, see [the offline render](../../spikes/i2-web-phones/results/backing-render.md). Run
-`npm run audio-check -w i2-web-phones -- --audition-dir=<outside-worktree-directory>` from the root to generate
+`npm run audio-check -w @gogoharmoniyo/e2e-i2 -- --audition-dir=<outside-worktree-directory>` from the root to generate
 two sets of matched clips (Short form, 6.1 s Wenceslas / 8.9 s Holly). `harmony-before` and
 `harmony-after` use the same new synth and same bell stem, with only the backing score overlay
 switched. Compare `harmony-after`, `legacy-timbre` (voices from `0c0cb51`), and `sample-bank` with
@@ -379,30 +379,32 @@ before, with no backing (the count-in then uses the first tempo and meter).
 
 ## Other commands
 
-Run `dev`, `build`, and `charts` from this folder, or add `-w @gogoharmoniyo/host` at the
-repo root. `npm start` and `npm run preflight` are root commands. I2's tests, `scripts/` and
-`results/` below remain under [`spikes/i2-web-phones/`](../../spikes/i2-web-phones/); run test
-commands there or select `-w i2-web-phones` from the root.
+Run `dev`, `build`, `charts` and host unit tests from this folder, or add `-w @gogoharmoniyo/host`
+at the repo root. Root `npm test` generates charts and runs all app/package unit tests,
+including the server's preflight checks. `npm start` and `npm run preflight` are root commands.
+Run the e2e, audio and controller commands from [`tests/e2e/i2/`](../../tests/e2e/i2/),
+or select `-w @gogoharmoniyo/e2e-i2` from the root; browser reports go to that workspace's
+ignored `results/`. Build the TV game before running controller checks.
 
 | Command | What |
 |---|---|
 | `npm run dev` | Vite dev server (http://localhost:5173) — connects to the Node server already running on port 8080 (`npm run serve -w @gogoharmoniyo/server`). For a game started with root `npm start` (port 18900), add `?hgp=ws://127.0.0.1:18900/hgp`. |
-| `npm test` | Unit tests (chart → team chart mapping; seating chart: claim/swap, seeded shuffle, rotate, balance, persistence across ringer-count changes, late join, disconnect/reconnect; drop-in join queue: mid-song joiners wait and are seated first come first served; practice speed: 5 % steps, chart/tempo/beat-grid stretching, judging windows in real time, backing and count-in follow, slow-motion scroll, every generated tier; part names and difficulty; backing chord timeline, count-in and patterns; start-up checks: adapters, ports, firewall rules, cloudflared). |
+| `npm test` | TV game unit tests: team chart, seating, drop-in queue, practice speed, backing, score corrections and SFX. Run `npm run charts` first if working from this workspace directly. |
 | `npm start -- --check` | Start-up checks only (same as `npm run preflight` at the repo root). `npm start -- --help` lists the options. |
 | `npm run build` | Typecheck + build to `dist/` (also regenerates `public/charts/` and copies the brand files to `public/brand/`). |
-| `npm run e2e` | End-to-end without phones: real S1 host + S1 simulated phones (`tools/sim-phones.ts --game`) + headless Chrome. Five scenarios, one at 50 % practice speed (the stretched song, rings still judged in real time against the same offset tolerances). Add `-- --shots` for screenshots, `-- --channel=msedge` for Edge. Hosts use ports 18080+ (`-- --port=N`), so a game you are running (`npm start`, port 18900) or an S1 host on 8080 is not in the way. Flake hunting: `node scripts/e2e.mjs --repeat=50 [--load=16] [--bail]` runs the suite N times (optionally with N busy CPU threads) and appends one row per scenario to `results/e2e-repeat.ndjson`. A failing scenario prints its timing evidence (cue-anchor drift, audio clock re-anchorings, host clock-sync jumps, long frames, ring arrival latency, strays, each phone's ring plan); see [#18](https://github.com/dcuccia/go-go-harmoniyo/issues/18). Runs in CI (`.github/workflows/i2-web-phones.yml`). |
+| `npm run e2e` | End-to-end without phones: Node host, [simulated phones](../../tools/sim/sim-phones.ts) and headless Chrome. Six scenarios include a full song and 50 % practice speed; rings are judged in real time. Add `-- --shots` for screenshots or `-- --channel=msedge` for Edge. Hosts use ports 18080+ (`-- --port=N`). For repeats without rebuilding, run `node scripts/e2e.mjs --repeat=50 [--load=16] [--bail]` from the e2e workspace after building. Results append to `results/e2e-repeat.ndjson`; failure diagnostics include cue-anchor drift, clock jumps, frame times, ring arrival and each phone's ring plan ([#18](https://github.com/dcuccia/go-go-harmoniyo/issues/18)). |
 | `npm run e2e:seating` | Seating chart end-to-end: real S1 host, two S1 phone pages in mobile emulation (Alice, Bob) and one S1 simulated phone (Cara, `--claim`/`--ready`): phone claim, swap, Ready, TV picker by keyboard, drag, 🔁/🎲, late join, disconnect → TV → reconnect reclaims, Play without everyone Ready, and the regression for the collapsing dropdown (the picker survives device broadcasts). Also checks First Ring selection, return to Standard, and a complete Deck the Halls autoplay. Writes `results/seating-e2e.json`; `-- --shots` captures `i2-seating-lobby.png` and `i2-phone-part-picker.png`. |
 | `npm run e2e:dropin` | Drop-in + practice speed end-to-end (port 18600): the lobby speed control (5 % steps, kept across a reload), Alice plays at 50 % (HUD badge, phone label, stretched song, results line), Bob joins mid-song from a phone page (*You're in!*, TV corner QR + *+1 waiting*, seats unchanged), results (*Joining: Bob*, he can pick a part), **Again** seats him in the TV's part, the corner QR hides in the lobby and with `?joinQr=0`. Writes `results/dropin-e2e.json`; `-- --shots` captures `i2-ingame-join-qr.png`, `i2-results-join-qr.png` and `i2-phone-waiting.png`. |
 | `npm run e2e:takeover` | Reconnect/takeover end-to-end (port 18800), the regression for the 2026-10-25 joining thrash (two tabs of one phone kicking each other off): a second tab of a joined phone shows *connected in another tab — Use this tab* without connecting; **Use this tab** takes over exactly once and stays stable (the TV never sees the phone offline, seats unchanged, device broadcasts at heartbeat level); the TV's QR scanned again mid-song leaves the playing tab connected and ringing; two pages that can't see each other (separate profiles, same deviceId) end after one host `replaced`; and the same with Web Locks removed (iOS Safari < 15.4: localStorage heartbeat). Counts hellos/replacements in the host's event log. Writes `results/takeover-e2e.json`. |
 | `npm run audio-check` | Offline Chrome render: peaks, bell balance, count-in/downbeat onsets, 0.75× speed, closing tag, stop/replay and SFX. Writes `results/backing-render.md`; `-- --audition-dir=<outside-worktree-directory>` writes the optional loudness-matched A/B WAVs and sample-bank metrics. |
-| `node scripts/controller-check.mjs` | Drives S1's real phone page (mobile emulation, touch mode) through a song. |
-| `node scripts/webkit-controller-check.mjs` | WebKit smoke test (#27): S1's phone page in Playwright **WebKit** with an iPhone profile (`--device="iPhone 15"`) over HTTPS with the self-signed certificate, TV page in Chrome. Tap to start (stubbed `DeviceMotionEvent.requestPermission`), Web Audio unlock, joining and *Pick your part*, zones and the next-zone glow, and synthetic `devicemotion` rings (calibration, lobby practice, then the song's notes) reaching the host. Needs `npm run build` and, once, `npx playwright-core install webkit` (Linux: `--with-deps`; use `playwright-core`, already a dev dependency, so the browser matches its version). Writes `results/webkit-controller-check.{json,md}`, including what emulation can't show. An early signal, not a substitute for a real iPhone. |
+| `npm run controller-check` | Drives the real phone page (mobile emulation, touch mode) through a song. `npm run controller-pitch-check` separately checks coordinate taps and pitch targets. |
+| `npm run webkit-controller-check` | WebKit smoke test (#27): the phone page in Playwright **WebKit** with an iPhone profile (`-- --device="iPhone 15"`) over HTTPS with the self-signed certificate, TV page in Chrome. Checks motion permission, audio unlock, joining, pitch selection and synthetic `devicemotion` rings reaching the host. Needs `npm run build` and `npx playwright-core install webkit` (Linux: `--with-deps`). Writes `results/webkit-controller-check.{json,md}`. An early signal, not a substitute for a real iPhone. |
 | `npm run charts` | Regenerate `public/charts/` (full form) and `public/charts/short/` from S5: every arrangement and tier, 1–4 ringers; skipped when nothing changed (`-- --force`). `-- --key-change` adds the step up in the last verse (off by default; it can move more notes to the TV guide because phone pitch sets stay fixed). Use `-- --profile handbell --ringers 3,4,5` for the S5 defaults. URL: `?form=short`, `?parts=chord-split`, `?diff=super-easy`. |
 
 CI ([`.github/workflows/i2-web-phones.yml`](../../.github/workflows/i2-web-phones.yml)) runs on changes to
 the game, controller, server, test harnesses, shared packages or workspace config: root `npm ci`, then
-`typecheck`, `test`, `build`, the
-S4 and S5 unit tests, `e2e:seating`, `e2e:dropin` and `e2e:takeover`, plus `npm run e2e` in its own job (all gating; the timing
+typecheck, build, host/core/chart unit tests, controller and audio checks, `e2e:seating`, `e2e:dropin`
+and `e2e:takeover`, plus `npm run e2e` in its own job (all gating; the timing
 e2e has gated since [#18](https://github.com/dcuccia/go-go-harmoniyo/issues/18)); the WebKit smoke
 test runs in an informational job (results in the job summary).
 

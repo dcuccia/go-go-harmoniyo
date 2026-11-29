@@ -5,7 +5,7 @@
 // a ringer's highway, under normal vision and simulated protanopia, deuteranopia and tritanopia
 // (Machado, Oliveira & Fernandes 2009, severity 1.0). Exit code 1 if a check fails.
 // --sheet renders a swatch sheet (normal + three simulations) with playwright-core from
-// spikes/s4-web-host (run `npm ci` at the repo root first) and a locally installed Chrome.
+// the browser test workspace (run `npm ci` at the repo root first) and a locally installed Chrome.
 import { readFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -176,7 +176,7 @@ table{border-collapse:separate;border-spacing:8px}th{text-align:right;padding-ri
 h1{font-size:16px;margin:0 0 6px;color:#ccd}small{color:#889;font-weight:400}</style>
 <h1>Pitch-class palette: naturals, then sharps/flats (ring outline)<br><small>Colour-vision simulation: Machado et al. 2009, severity 1.0 (tools/design/palette-check.mjs)</small></h1>
 <table>${KINDS.map(row).join('')}</table>`;
-  const require = createRequire(join(root, 'spikes/s4-web-host/package.json'));
+  const require = createRequire(join(root, 'tests/e2e/i2/package.json'));
   const { chromium } = require('playwright-core');
   const browser = await chromium.launch({ channel: opt('channel') ?? 'chrome', headless: true });
   const page = await browser.newPage({ viewport: { width: 1200, height: 500 }, deviceScaleFactor: 1 });

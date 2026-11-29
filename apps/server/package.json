@@ -10,6 +10,7 @@
     "serve": "tsx src/host/server.ts",
     "tunnel": "tsx src/host/server.ts --tunnel",
     "yarg": "tsx src/host/server.ts --yarg",
+    "test": "tsx --test \"test/*.test.ts\" && vitest run test/preflight.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -26,7 +27,8 @@
     "@types/node": "^22.20.5",
     "@types/qrcode": "^1.5.6",
     "@types/ws": "^8.18.2",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^2.1.9"
   },
   "optionalDependencies": {
     "werift": "^0.25.1"

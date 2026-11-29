@@ -35,7 +35,8 @@ flowchart LR
 | `server/dev-server.ts` | Local Node stand-in for the Worker (same relay), optional local TURN and cloudflared quick tunnel |
 | `app/` | Capacitor 8 shells: Android TV/tablet APK, iPad. Native projects are generated, not committed |
 | `scripts/` | Web build, reviewed backing preparation and Worker deployment |
-| [`spikes/s9-page-host/`](../../spikes/s9-page-host/) | Unit tests, song e2e and RTT/jitter/join measurements |
+| `test/` | Host, signalling, TURN and deploy unit tests |
+| [`tests/e2e/s9/`](../../tests/e2e/s9/) | Song e2e, local Worker fixture, and RTT/jitter/join measurements |
 | [`content/backing/s9/`](../../content/backing/s9/) | Fixed S9 backing catalog, original WAVs and provenance |
 
 The page reuses [`HostSession`](../server/src/core/host-session.ts) from the local Node server,
@@ -57,18 +58,20 @@ npm run tunnel       # same, published on a cloudflared quick tunnel (HTTPS) for
 npm run worker       # the real Worker + Durable Object locally (wrangler dev, port 18961)
 ```
 
-In the S9 test workspace (`spikes/s9-page-host`), after building the web assets:
+From the repository root, after building the web assets:
 
 ```powershell
-npm test             # unit tests
-npm run e2e          # TV page hosts, emulated phone joins over WebRTC and plays a song
-node scripts/e2e.mjs --relay                         # forced through a local TURN relay
-node scripts/e2e.mjs --trial                        # fake trial API; direct ICE must not request a grant
-node scripts/e2e.mjs --trial-fallback               # fake trial API + local TURN after direct ICE fails
-node scripts/e2e.mjs --trial-unavailable            # fake 503; phone shows recovery guidance
-node scripts/e2e.mjs --origin=http://127.0.0.1:18961 # against `npm run worker`
-npm run measure      # → results/measure.json
+npm test -w @gogoharmoniyo/s9
+npm run e2e -w @gogoharmoniyo/e2e-s9                     # direct WebRTC
+npm run e2e -w @gogoharmoniyo/e2e-s9 -- --relay          # forced local TURN relay
+npm run e2e -w @gogoharmoniyo/e2e-s9 -- --demo           # local Worker
+npm run e2e -w @gogoharmoniyo/e2e-s9 -- --demo-fallback  # local Worker and forced relay
+npm run e2e -w @gogoharmoniyo/e2e-s9 -- --origin=http://127.0.0.1:18961  # against `npm run worker`
+npm run measure -w @gogoharmoniyo/e2e-s9                 # → tests/e2e/s9/results/measure.json
 ```
+
+The local demo also supports `--demo-unavailable` and `--demo-disabled`. The fake trial API
+supports `--trial`, `--trial-fallback` and `--trial-unavailable`. Run each mode separately.
 
 Open the TV page on the PC (`http://localhost:18960/`, a secure context). Phones need HTTPS from
 another device: use `npm run tunnel` and open the TV page at the printed `https://…trycloudflare.com`
