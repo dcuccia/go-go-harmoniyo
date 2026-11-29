@@ -11,7 +11,7 @@
       "ttf", "otf", "woff", "woff2",
       "mp4", "webm", "mov"
     ],
-    "include": ["spikes/*/charts/*.json", "spikes/s9-page-host/backing/catalog.json", "**/song.ini", "**/*.glsl", "**/*.wgsl", "**/*.frag", "**/*.vert"],
+    "include": ["content/charts/*.json", "spikes/*/charts/*.json", "spikes/s9-page-host/backing/catalog.json", "**/song.ini", "**/*.glsl", "**/*.wgsl", "**/*.frag", "**/*.vert"],
     "exclude": ["**/node_modules/**", "LICENSES/**"]
   },
   "assets": [
