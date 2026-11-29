@@ -115,7 +115,9 @@ most recent process:
    Intentional space or a round with no remaining candidate notes is not a load error;
    leave the bells alone. These checks do not certify musical quality or resemblance.
 
-After generating default I2 charts, run from the root:
+To reproduce the fixed score's authoring process, use the
+[pre-migration checkout in the provenance instructions](../spikes/s9-page-host/backing/provenance/README.md).
+After generating its default I2 charts, run from that checkout's root:
 
 ```powershell
 node spikes\s9-page-host\backing\provenance\build.mjs
@@ -126,7 +128,7 @@ for every song in the built index and Standard charts without `--key-change`. It
 ignored `out/manifest.json`, `out/report.json`, and `out/corpus.md` beside the script.
 Passing existing song IDs prints a scoped reading copy instead of exporting a sidecar.
 It does not author backing for an unknown song or recreate release approval: even line
-endings can change the I2 `sourceHash` embedded in a regenerated manifest.
+endings and build-input paths can change the I2 `sourceHash` embedded in a regenerated manifest.
 
 ## 4. Listen and rehearse privately
 
