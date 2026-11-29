@@ -1,21 +1,22 @@
 name: s9-page-host
 
-# Spike S9 (docs/spikes/S9-page-host.md): the HGP host in the TV/tablet page, phones over WebRTC data
+# S9 (docs/spikes/S9-page-host.md): the HGP host in the TV/tablet page, phones over WebRTC data
 # channels via a small signalling service, and Capacitor app shells. Builds a debug APK for sideloading
 # (Android TV / Gemini) as an artifact, and an informational iOS simulator build. Nothing is deployed
 # or uploaded anywhere. Ports used by the e2e scripts: 18960-18970.
 on:
   pull_request:
-    paths:
+    paths: &s9-paths
       - 'package*.json'
       - 'tsconfig.base.json'
+      - 'apps/s9/**'
+      - 'apps/host/**'
+      - 'apps/controller/**'
+      - 'apps/server/**'
       - 'spikes/s9-page-host/**'
-      - 'spikes/i2-web-phones/**'
       - 'packages/hgp/**'
       - 'packages/core/**'
       - 'packages/sensing/**'
-      - 'spikes/s1-phone-bell/**'
-      - 'spikes/s4-web-host/**'
       - 'packages/charts/**'
       - 'content/**'
       - 'tools/charts/**'
@@ -23,21 +24,7 @@ on:
       - '.github/workflows/s9-page-host.yml'
   push:
     branches: [main]
-    paths:
-      - 'package*.json'
-      - 'tsconfig.base.json'
-      - 'spikes/s9-page-host/**'
-      - 'spikes/i2-web-phones/**'
-      - 'packages/hgp/**'
-      - 'packages/core/**'
-      - 'packages/sensing/**'
-      - 'spikes/s1-phone-bell/**'
-      - 'spikes/s4-web-host/**'
-      - 'packages/charts/**'
-      - 'content/**'
-      - 'tools/charts/**'
-      - 'docs/design/brand/**'
-      - '.github/workflows/s9-page-host.yml'
+    paths: *s9-paths
   workflow_dispatch:
     inputs:
       signal_origin:
@@ -73,11 +60,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: .
       - name: I2 charts and brand (gitignored inputs of the web build)
-        working-directory: spikes/i2-web-phones
+        working-directory: apps/host
         run: npm run charts && npm run brand
+      - run: npm run typecheck -w @gogoharmoniyo/s9
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+      - run: npm run build -w @gogoharmoniyo/s9
       # Headless Chrome (preinstalled on ubuntu-latest): TV page hosts, one phone page joins over
       # WebRTC, taps every note of a song; the game judges.
       - name: Song e2e (direct)
@@ -109,7 +97,7 @@ jobs:
       S9_DEBUG_KEYSTORE_B64: ${{ secrets.S9_DEBUG_KEYSTORE_B64 }}
     defaults:
       run:
-        working-directory: spikes/s9-page-host
+        working-directory: apps/s9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -118,7 +106,7 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            spikes/s9-page-host/app/package-lock.json
+            apps/s9/app/package-lock.json
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -127,15 +115,15 @@ jobs:
         working-directory: .
         run: |
           npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix spikes/s9-page-host/app
-      - working-directory: spikes/i2-web-phones
+          npm ci --no-audit --no-fund --prefix apps/s9/app
+      - working-directory: apps/host
         run: npm run charts && npm run brand
       - name: Web build (signal origin baked in when set)
         run: npm run build
       # The native project is generated, not committed: cap add + an idempotent patch (leanback launcher,
       # banner, optional touchscreen, keep-screen-on, autoplay, brand art from the committed SVGs).
       - name: Generate and patch the Android project
-        working-directory: spikes/s9-page-host/app
+        working-directory: apps/s9/app
         run: npx cap add android && node patch-android.mjs
       # Optional stable debug key (repo secret, base64 of a debug.keystore) so `adb install -r` can
       # update an earlier build; without it each run signs with the runner's fresh debug key.
@@ -143,10 +131,10 @@ jobs:
         if: env.S9_DEBUG_KEYSTORE_B64 != ''
         run: mkdir -p ~/.android && echo "$S9_DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
       - name: assembleDebug
-        working-directory: spikes/s9-page-host/app/android
+        working-directory: apps/s9/app/android
         run: ./gradlew assembleDebug --no-daemon --stacktrace
       - name: Rename and describe the APK
-        working-directory: spikes/s9-page-host/app/android/app/build/outputs/apk/debug
+        working-directory: apps/s9/app/android/app/build/outputs/apk/debug
         run: |
           mv app-debug.apk go-go-harmoniyo-s9-debug.apk
           {
@@ -158,7 +146,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: go-go-harmoniyo-s9-debug-apk
-          path: spikes/s9-page-host/app/android/app/build/outputs/apk/debug/go-go-harmoniyo-s9-debug.apk
+          path: apps/s9/app/android/app/build/outputs/apk/debug/go-go-harmoniyo-s9-debug.apk
           if-no-files-found: error
 
   # Informational: proves the iPad shell compiles. Unsigned simulator build; TestFlight needs the
@@ -170,7 +158,7 @@ jobs:
     continue-on-error: true
     defaults:
       run:
-        working-directory: spikes/s9-page-host
+        working-directory: apps/s9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -179,20 +167,20 @@ jobs:
           cache: npm
           cache-dependency-path: |
             package-lock.json
-            spikes/s9-page-host/app/package-lock.json
+            apps/s9/app/package-lock.json
       - name: npm ci (product and standalone Capacitor shell)
         working-directory: .
         run: |
           npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix spikes/s9-page-host/app
-      - working-directory: spikes/i2-web-phones
+          npm ci --no-audit --no-fund --prefix apps/s9/app
+      - working-directory: apps/host
         run: npm run charts && npm run brand
       - run: npm run build
       - name: Generate and patch the iOS project
-        working-directory: spikes/s9-page-host/app
+        working-directory: apps/s9/app
         run: npx cap add ios && node patch-ios.mjs
       - name: xcodebuild (iphonesimulator, no signing)
-        working-directory: spikes/s9-page-host/app/ios/App
+        working-directory: apps/s9/app/ios/App
         run: >-
           set -o pipefail;
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator

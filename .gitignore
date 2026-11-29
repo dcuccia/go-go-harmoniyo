@@ -1,4 +1,4 @@
 /.backing-preview/
-/spikes/i2-web-phones/dist-backing-preview/
 /node_modules/
 /packages/*/node_modules/
+/apps/*/node_modules/

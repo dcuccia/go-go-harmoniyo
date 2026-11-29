@@ -42,7 +42,7 @@ Steps:
 | Package build (`build.mjs`) | 79 s; exe 89.4 MB, zip 56.1 MB |
 | Sign an exe built **without** removing Node's signature first | **Fails.** `signtool remove /s` → `0x00000057`; `signtool sign` → `0x800700C1` (bad exe format). The leftover certificate table no longer matches the file after injection. |
 | Sign an exe with the signature removed **before** `postject` | Works. 2.4–2.6 s without a timestamp server. The status is `UnknownError` (untrusted root, expected for a self-signed certificate), not `HashMismatch`. |
-| rcedit (before `postject`) | FileDescription / ProductName = "Go Go HarmoniYo", CompanyName = "Go Go HarmoniYo contributors", FileVersion and icon set (`spikes/i2-web-phones/public/brand/favicon.ico`) |
+| rcedit (before `postject`) | FileDescription / ProductName = "Go Go HarmoniYo", CompanyName = "Go Go HarmoniYo contributors", FileVersion and icon set (`apps/host/public/brand/favicon.ico`) |
 | Signed exe, full `smoke.mjs` | **Passed:** URLs, trycloudflare tunnel, WebRTC (werift) available, 16 charts, controller page, brand files, state in `GOGOHARMONIYO_STATE_DIR` |
 | `cloudflared.exe` in the zip | Already signed **Valid** by "Cloudflare, Inc." (EV subject, DigiCert chain). Only our exe needs signing. |
 

@@ -41,16 +41,11 @@ Other scripts:
 
 ## Layout
 
-The MIDI parser, chart, judge, stats, session and input contracts now live in
-[`packages/core`](../../packages/core/). The original prototype is at `spike/s4-web-host`.
-
-```
-src/input/    keyboard.ts, hgp.ts (stub + min-RTT clock mapper)
-src/audio/    bell.ts (additive handbell synth), clock.ts (AudioContext ↔ performance.now), engine.ts
-src/render/   highway.ts (Three.js scene, shader highway, instanced bells, bloom), fx.ts (particles, snow)
-src/ui/       hud.ts (DOM HUD)
-scripts/      make-song.mjs, bench.mjs, capture-gif.mjs
-```
+The demo still runs from [`src/main.ts`](src/main.ts), using the renderer, audio, input and HUD
+in [`apps/host/src/`](../../apps/host/src/) and the MIDI parser, chart, judge, stats,
+session and input contracts in [`packages/core/`](../../packages/core/). Its song generator,
+benchmarks and capture scripts stay here under `scripts/`. The original prototype is at
+`spike/s4-web-host`.
 
 ## Assets and licenses
 
@@ -58,7 +53,7 @@ scripts/      make-song.mjs, bench.mjs, capture-gif.mjs
 |---|---|---|
 | "Jingle Bells" chorus melody | J. L. Pierpont, 1857 — public domain | PD |
 | `public/songs/jingle-bells.mid` (notes, rhythm, accompaniment) | Self-encoded in `scripts/make-song.mjs` | MIT (repo) |
-| Bell sound, reverb IR | Synthesized at runtime (`src/audio/bell.ts`) | MIT (repo) |
+| Bell sound, reverb IR | Synthesized at runtime ([`bell.ts`](../../apps/host/src/audio/bell.ts)) | MIT (repo) |
 | Visuals (highway shader, bell mesh, glow texture, particles) | Procedural, self-made | MIT (repo) |
 | Fonts | System UI fonts only (none bundled) | — |
 | three (+ examples/jsm postprocessing, RoomEnvironment) | npm `three@0.170` | MIT |

@@ -38,8 +38,9 @@ Working conventions learned so far:
 
 ## Where things stand
 
-- **Product:** the web game in `spikes/i2-web-phones`, built on S1 (phone host, controller
-  and the HGP protocol), S4 (renderer, judge), S5 (chart pipeline) and procedural backing.
+- **Product:** the TV game in `apps/host` shares the controller in `apps/controller` between
+  the PC Node host (`apps/server`) and the in-page host (`apps/s9`). The test harnesses remain
+  in `spikes/` until ADR-0010 step 6.
   Start with `npm start` from the repo root (preflight checks). With cloudflared installed it
   joins phones through a cloud tunnel and upgrades them to a direct WebRTC link on the same
   Wi-Fi,   falling back to the LAN QR without it or when the tunnel isn't ready within 60 s (ADR-0012, Accepted 2026-11-09; 60 s chosen 2026-11-10). `--lan-only` / `--tunnel`

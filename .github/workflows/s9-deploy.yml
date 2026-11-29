@@ -31,7 +31,7 @@ jobs:
     environment: s9-worker
     defaults:
       run:
-        working-directory: spikes/s9-page-host
+        working-directory: apps/s9
     steps:
       - uses: actions/checkout@v4
         with:

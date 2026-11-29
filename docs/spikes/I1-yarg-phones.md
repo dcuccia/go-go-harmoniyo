@@ -26,7 +26,7 @@ flowchart LR
 
 | Piece | Where | What it does |
 |---|---|---|
-| Sidecar | `spikes/s1-phone-bell/src/host/yarg.ts`, wired into `server.ts` with `--yarg` | Seats, bell assignment from S5 charts, ring → `hgp0 ring`, 10 Hz `sync`, 2 s seat re-announce |
+| Sidecar | `apps/server/src/host/yarg.ts`, wired into `server.ts` with `--yarg` | Seats, bell assignment from S5 charts, ring → `hgp0 ring`, 10 Hz `sync`, 2 s seat re-announce |
 | Phone UI | `src/web/controller.*` | Shows "🎮 Ringer N · Part · tier — Song"; up to 5 thumb zones in one row, coloured like YARG's lanes (green, red, yellow, blue, orange) |
 | Dashboard | `src/web/dashboard.*` | "YARG ringers" panel: bridge status, song/difficulty picker, seats, rings, source→host age p50/p95, "Free seat" |
 | Simulated phones | `tools/sim-yarg-phones.ts` | N fake phones with own clocks; ring every beat; `--churn` drops/rejoins one phone, `--extra` adds a phone more than there are seats |
@@ -100,7 +100,7 @@ Reproduce:
 # terminal 1 — YARG (scratch data dir keeps your own profiles untouched)
 C:\Projects\YARG-handbell-build\YARG.exe -hgp -offline -persistent-data-path $env:TEMP\yarg-i1
 # terminal 2
-cd spikes\s1-phone-bell; npm install; npm run yarg -- --no-https --no-open
+npm ci; npm run yarg -w @gogoharmoniyo/server -- --no-https --no-open
 # terminal 3
 cd spikes\s1-phone-bell; npx tsx tools/sim-yarg-phones.ts --phones 4 --seconds 30 --bpm 100 --churn --extra --require-yarg
 # then: Select-String $env:TEMP\yarg-i1\logs\*.log -Pattern HGP
@@ -110,7 +110,7 @@ cd spikes\s1-phone-bell; npx tsx tools/sim-yarg-phones.ts --phones 4 --seconds 3
 
 **Once** (if not done for S1/S3):
 1. Install Node 22+ (`winget install OpenJS.NodeJS.LTS`).
-2. `cd spikes\s1-phone-bell` then `npm install`.
+2. Run `npm ci` at the repository root.
 3. The PC and the phones must be on the same Wi-Fi, and not a guest network.
 
 The YARG build in `C:\Projects\YARG-handbell-build` is current. To rebuild after pulling the

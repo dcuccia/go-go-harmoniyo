@@ -1,11 +1,11 @@
-import './style.css';
+import '../../../apps/host/src/highway.css';
 import { chartFromMidi, calibrationChart, type Chart } from '@gogoharmoniyo/core/chart';
 import { parseMidi } from '@gogoharmoniyo/core/midi';
-import { AudioEngine } from './audio/engine';
-import { HighwayRenderer } from './render/highway';
-import { KeyboardSource } from './input/keyboard';
+import { AudioEngine } from '../../../apps/host/src/audio/engine';
+import { HighwayRenderer } from '../../../apps/host/src/render/highway';
+import { KeyboardSource } from '../../../apps/host/src/input/keyboard';
 import { Session, type Mode, type Offsets, type SessionResult } from '@gogoharmoniyo/core/session';
-import { Hud } from './ui/hud';
+import { Hud } from '../../../apps/host/src/ui/hud';
 
 const params = new URLSearchParams(location.search);
 const num = (k: string, d: number): number => (params.has(k) ? Number(params.get(k)) : d);

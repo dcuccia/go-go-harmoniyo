@@ -22,7 +22,7 @@ vector against the TypeScript workspace; root `npm test` and the `product` workf
 With the fork fetched, run `dotnet run --project spikes/s3-yarg-handbell/src/S3Harness -c Release -- selftest`
 from the repository root (see the [S3 runbook](../../spikes/s3-yarg-handbell/README.md)).
 That command checks YARG's separate `hgp0` UDP bridge, not these JSON vectors. The
-[I1 sidecar](../../spikes/s1-phone-bell/src/host/yarg.ts) translates already-synchronized
+[I1 sidecar](../../apps/server/src/host/yarg.ts) translates already-synchronized
 host times from milliseconds to seconds before sending `hgp0 ring`; YARG then maps the
 Node host clock to its own clock with a different estimator. The
 [S1 sidecar tests](../../spikes/s1-phone-bell/test/yarg.test.ts) exercise that boundary.

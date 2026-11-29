@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { handleTrial, mintTurn, TrialState } from '../worker/turn-trial.mjs';
+import { handleTrial, mintTurn, TrialState } from '../../../apps/s9/worker/turn-trial.mjs';
 
 const minute = 60_000;
 const hour = 60 * minute;

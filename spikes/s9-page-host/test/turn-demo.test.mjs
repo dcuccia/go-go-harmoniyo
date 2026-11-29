@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { DemoState, demoAdmit, demoExpiry, handleDemo } from '../worker/turn-demo.mjs';
+import { DemoState, demoAdmit, demoExpiry, handleDemo } from '../../../apps/s9/worker/turn-demo.mjs';
 
 const minute = 60_000;
 const windowMs = 10 * minute;

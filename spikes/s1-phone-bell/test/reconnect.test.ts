@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Backoff } from '../src/core/backoff.ts';
-import { TabGuard } from '../src/web/tab-guard.ts';
+import { Backoff } from '../../../apps/controller/src/backoff.ts';
+import { TabGuard } from '../../../apps/controller/src/tab-guard.ts';
 
 test('backoff: doubles with equal jitter, capped at 5 s', () => {
   const lo = new Backoff({}, () => 0);

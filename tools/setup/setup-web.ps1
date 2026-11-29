@@ -1,8 +1,8 @@
 #Requires -Version 7.0
 <#
 .SYNOPSIS
-    Idempotent setup for the web stack carried forward by ADR-0004/0005: the S1 phone host and
-    controller, S4 web host, S5 chart pipeline, and I2 web game.
+    Idempotent setup for the local web game, phone host and controller, chart pipeline,
+    and historical S4 demo.
 
 .DESCRIPTION
     Steps (each one is skipped if it's already done):
@@ -41,16 +41,14 @@ Initialize-Setup -Name 'setup-web' -DryRun ($DryRun -or $WhatIfPreference)
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $minNode = 22
 
-# Build inputs include the sibling spikes and chart sources used by I2.
+# Keep the existing selectors. The app builds no longer depend on the older demos.
 $catalog = [ordered]@{
     's1-phone-bell'     = @{ Dir = 'spikes/s1-phone-bell'; Build = $null; Smoke = @('typecheck', 'test'); Inputs = @() }
     # Keep the existing selector; the chart workspace build writes tracked outputs, so only test it.
     's5-chart-pipeline' = @{ Dir = 'packages/charts'; Build = $null; Smoke = @('test'); Inputs = @() }
-    's4-web-host'       = @{ Dir = 'spikes/s4-web-host'; Build = 'build'; Smoke = @('test'); Inputs = @() }
-    'i2-web-phones'     = @{ Dir = 'spikes/i2-web-phones'; Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('packages/hgp', 'spikes/s4-web-host/src', 'spikes/s1-phone-bell/src', 'packages/charts/src', 'content/songs', 'content/sources', 'tools/charts/build-charts.mjs') }
+    's4-web-host'       = @{ Dir = 'spikes/s4-web-host'; Build = 'build'; Smoke = @('test'); Inputs = @('apps/host/src', 'packages/core', 'packages/hgp') }
+    'i2-web-phones'     = @{ Dir = 'apps/host'; Build = 'build'; Smoke = @('typecheck'); Inputs = @('packages/core', 'packages/hgp', 'packages/charts/src', 'content/songs', 'content/sources', 'tools/charts/build-charts.mjs', 'docs/design/brand') }
 }
-# Keep building the S4 reference host when I2 is selected.
-if ($Project -contains 'i2-web-phones' -and $Project -notcontains 's4-web-host') { $Project += 's4-web-host' }
 $selected = @($catalog.Keys | Where-Object { $Project -contains $_ })
 
 function Get-NodeMajor {
@@ -155,14 +153,22 @@ foreach ($name in $selected) {
 # --- 4. Smoke test ------------------------------------------------------------------------------
 foreach ($name in $selected) {
     $step = "smoke: $name"
-    $scripts = $catalog[$name].Smoke -join ' + '
+    $checks = @(foreach ($script in $catalog[$name].Smoke) { ,@($catalog[$name].Dir, $script) })
+    if ($name -eq 's1-phone-bell') {
+        $checks += ,@('apps/server', 'typecheck')
+        $checks += ,@('apps/controller', 'typecheck')
+    }
+    if ($name -eq 'i2-web-phones') {
+        $checks += ,@('spikes/i2-web-phones', 'test')
+    }
+    $scripts = ($checks | ForEach-Object { "$($_[0]): $($_[1])" }) -join '; '
     if ($SkipSmoke) { Add-SetupResult $step skipped '-SkipSmoke'; continue }
     if (Test-SetupDryRun) { Add-SetupResult $step would "npm run $scripts"; continue }
     if (-not $depsOk) { Add-SetupResult $step skipped 'dependencies not installed'; continue }
-    $dir = Join-Path $repo $catalog[$name].Dir
     try {
-        $summary = foreach ($s in $catalog[$name].Smoke) {
-            $log = Invoke-Logged -LogName "smoke-$name-$s" -WorkingDirectory $dir -Command { npm run $s }
+        $summary = foreach ($check in $checks) {
+            $dir, $s = $check
+            $log = Invoke-Logged -LogName "smoke-$($dir.Replace('/', '-'))-$s" -WorkingDirectory (Join-Path $repo $dir) -Command { npm run $s }
             # node:test prints "# pass N"; vitest prints "Tests  N passed".
             $text = (Get-Content $log -Raw) -replace "`e\[[0-9;]*m", ''
             if ($text -match '# pass (\d+)') { "$s $($Matches[1]) passed" }

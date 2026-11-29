@@ -9,7 +9,7 @@
 // For each: N clock-sync exchanges → RTT (p50/p95/p99/max), jitter (mean |ΔRTT|), loss, offset
 // spread; for S9 also the clock-sync error against the truth (both pages share one browser clock).
 // Join: N PeerSocket joins per path → time to open and success rate.
-//   npm run build && node scripts/measure.mjs [--n 500] [--joins 20]
+//   npm run build -w @gogoharmoniyo/s9 && node scripts/measure.mjs [--n 500] [--joins 20]
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus, platform, release } from 'node:os';
@@ -20,7 +20,9 @@ import { chromium } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const s1 = join(root, '..', 's1-phone-bell');
+const apps = join(root, '..', '..', 'apps');
+const server = join(apps, 'server');
+const s9 = join(apps, 's9');
 const outDir = join(root, 'results');
 mkdirSync(outDir, { recursive: true });
 const argv = process.argv.slice(2);
@@ -102,7 +104,7 @@ const probeBundle = (
   await build({
     stdin: {
       contents: `import { PeerSocket } from './src/peer-socket.ts'; window.PeerSocket = PeerSocket;`,
-      resolveDir: root,
+      resolveDir: s9,
       sourcefile: 'probe-entry.ts',
       loader: 'ts',
     },
@@ -141,11 +143,11 @@ window.peerJoin = (room, params, timeoutMs = 20000) => new Promise((resolve) => 
 `;
 
 // ── run ────────────────────────────────────────────────────────────────────
-const s1Host = await start('s1 host', s1, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--no-https', '--http-port', String(S1_PORT), '--rtc', 'on'], /RTC:/);
+const s1Host = await start('s1 host', server, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--no-https', '--http-port', String(S1_PORT), '--rtc', 'on'], /RTC:/);
 console.log('s1 host started');
 await waitHttp(`http://127.0.0.1:${S1_PORT}/`);
 console.log('s1 host up');
-const s9Dev = await start('s9 dev server', root, ['--import', 'tsx', 'server/dev-server.ts', '--port', String(S9_PORT), '--host', '127.0.0.1', '--no-stun', '--turn-port', String(TURN_PORT)], /S9 dev server/);
+const s9Dev = await start('s9 dev server', s9, ['--import', 'tsx', 'server/dev-server.ts', '--port', String(S9_PORT), '--host', '127.0.0.1', '--no-stun', '--turn-port', String(TURN_PORT)], /S9 dev server/);
 
 const browser = await chromium.launch({
   channel: opt('channel', 'chrome'),

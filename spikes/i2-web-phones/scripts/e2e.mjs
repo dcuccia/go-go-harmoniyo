@@ -18,6 +18,8 @@ import { chromium } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
+const apps = join(root, '..', '..', 'apps');
+const server = join(apps, 'server');
 const s1 = join(root, '..', 's1-phone-bell');
 const outDir = join(root, 'results');
 const media = join(root, '..', '..', 'docs', 'spikes', 'media');
@@ -65,7 +67,7 @@ const meanTolMs = (n, floor = 12) => Math.max(floor, (4.5 * RING_SIGMA_MS) / Mat
 
 function startHost(port) {
   return new Promise((resolve, reject) => {
-    const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(root, 'dist'), '--http-port', String(port), '--port', String(port + 363)], { cwd: s1, stdio: ['ignore', 'pipe', 'pipe'] });
+    const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(apps, 'host', 'dist'), '--http-port', String(port), '--port', String(port + 363)], { cwd: server, stdio: ['ignore', 'pipe', 'pipe'] });
     let buf = '';
     const t = setTimeout(() => reject(new Error(`host did not start:\n${buf}`)), 30000);
     const on = (d) => {
@@ -215,7 +217,7 @@ for (let run = 1; run <= repeat; run++) {
     if (r.speed !== wantSpeed) fails.push(`practice speed ${r.speed}, expected ${wantSpeed}`);
     if (sc.speed) {
       // The chart is stretched (song length = written length / speed) and so is the time the round took.
-      const written = JSON.parse(readFileSync(join(root, 'public', 'charts', ...((sc.form ?? 'short') === 'short' ? ['short'] : []), `${sc.song}.json`), 'utf8')).timing.durationSec;
+      const written = JSON.parse(readFileSync(join(apps, 'host', 'public', 'charts', ...((sc.form ?? 'short') === 'short' ? ['short'] : []), `${sc.song}.json`), 'utf8')).timing.durationSec;
       const want = written / wantSpeed;
       if (!(r.chartDurationSec >= want - 0.01 && r.chartDurationSec <= want + 1 / wantSpeed)) fails.push(`stretched song ${r.chartDurationSec} s, expected ${want.toFixed(1)} s (${written} s at ${sc.speed} %)`);
       if (!(wallS > want)) fails.push(`round took ${wallS.toFixed(1)} s, shorter than the ${want.toFixed(1)} s stretched song`);

@@ -1,8 +1,8 @@
 // Optional developer audition. Never imported by the game.
-import { renderBell } from '../../s4-web-host/src/audio/bell';
-import { generateBacking, type BackingEvent } from '../src/backing/patterns';
-import { BackingSynth } from '../src/backing/synth';
-import { backingTimeline } from '../src/backing/timeline';
+import { renderBell } from '../../../apps/host/src/audio/bell';
+import { generateBacking, type BackingEvent } from '../../../apps/host/src/backing/patterns';
+import { BackingSynth } from '../../../apps/host/src/backing/synth';
+import { backingTimeline } from '../../../apps/host/src/backing/timeline';
 import { findPart, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 const RATE = 48000;

@@ -1,12 +1,15 @@
 name: i2-web-phones
 
-# The alpha path (docs/plan/v0.1-alpha.md, A7): the I2 game and the S1/S4/S5 and workspace code it uses.
+# The local TV game and phone controller, exercised by the I2 integration harness.
 # Ports used by the e2e scripts are non-default (18080+, 18500, 18600, 18700).
 on:
   pull_request:
     paths:
       - 'package*.json'
       - 'tsconfig.base.json'
+      - 'apps/host/**'
+      - 'apps/controller/**'
+      - 'apps/server/**'
       - 'spikes/i2-web-phones/**'
       - 'packages/hgp/**'
       - 'packages/core/**'
@@ -24,6 +27,9 @@ on:
     paths:
       - 'package*.json'
       - 'tsconfig.base.json'
+      - 'apps/host/**'
+      - 'apps/controller/**'
+      - 'apps/server/**'
       - 'spikes/i2-web-phones/**'
       - 'packages/hgp/**'
       - 'packages/core/**'

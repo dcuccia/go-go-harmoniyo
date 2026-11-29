@@ -4,7 +4,7 @@
 - Requested: 2026-11-10 by the owner, via the coordinator session, to inform Proposed
   [ADR-0014](../decisions/0014-store-era-host-architecture.md)
 - Time box: a working prototype in about 3 agent-days
-- Report: [S9-report.md](S9-report.md); prototype: [`spikes/s9-page-host/`](../../spikes/s9-page-host/README.md)
+- Report: [S9-report.md](S9-report.md); prototype: [`apps/s9/`](../../apps/s9/README.md)
 
 ## Why
 

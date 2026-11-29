@@ -20,7 +20,7 @@ import {
   parseStartArgs,
   probePort,
   runPreflight,
-} from '../scripts/preflight.mjs';
+} from '../../../apps/server/scripts/preflight.mjs';
 
 const NODE = 'C:\\Program Files\\nodejs\\node.exe';
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -93,7 +93,7 @@ describe('argProblems', () => {
     expect(lost[0].title).toContain('--lan-qr-after');
   });
   it('knows exactly the options of the S1 host (server.ts)', () => {
-    const src = readFileSync(join(__dirname, '..', '..', 's1-phone-bell', 'src', 'host', 'server.ts'), 'utf8');
+    const src = readFileSync(join(__dirname, '..', '..', '..', 'apps', 'server', 'src', 'host', 'server.ts'), 'utf8');
     const block = /parseArgs\(\{\s*options:\s*\{([\s\S]*?)\r?\n  \},\r?\n\}\);/.exec(src)?.[1] ?? '';
     const names = [...block.matchAll(/^\s*'?([a-z-]+)'?:\s*\{\s*type:\s*'(string|boolean)'/gm)].map((m) => `${m[1]}:${m[2]}`).sort();
     expect(names.length).toBeGreaterThan(10);

@@ -46,7 +46,7 @@
       "ecosystem": "npm",
       "name": "mediabunny",
       "license": "MPL-2.0",
-      "scope": ["spikes/s1-phone-bell"],
+      "scope": ["apps/server"],
       "adr": "0008",
       "gate": "spike-only, gate pending",
       "reason": "Optional transitive dependency of werift (S1's WebRTC DataChannel experiment), used unmodified from npm and not bundled into any web page.",

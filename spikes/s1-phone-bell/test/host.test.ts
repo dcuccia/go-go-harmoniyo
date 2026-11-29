@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { analyzeMetronome, analyzeClink } from '../src/host/analysis.ts';
+import { analyzeMetronome, analyzeClink } from '../../../apps/server/src/host/analysis.ts';
 import { analyzeOnsets, encodeWav } from '@gogoharmoniyo/sensing/onsets';
 import { rng, gauss } from '../sim/synth.ts';
 

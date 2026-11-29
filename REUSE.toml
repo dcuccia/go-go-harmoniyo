@@ -16,13 +16,13 @@ SPDX-License-Identifier = "MIT"
 
 # Fixed S9 backing score and original VSCO-2 CE recordings.
 [[annotations]]
-path = "spikes/s9-page-host/backing/catalog.json"
+path = "content/backing/s9/catalog.json"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Go Go HarmoniYo contributors (AI-assisted; dedicated to the public domain)"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = "spikes/s9-page-host/backing/samples/**"
+path = "content/backing/s9/samples/**"
 precedence = "override"
 SPDX-FileCopyrightText = "Sam Gossner, Simon Dalzell, and Elan Hickler / Soundemote; CC0 1.0 Universal"
 SPDX-License-Identifier = "CC0-1.0"

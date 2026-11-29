@@ -1,6 +1,6 @@
 # S9 report — The host in the page: TV/tablet app, no PC
 
-- Brief: [S9-page-host.md](S9-page-host.md). Prototype: [`spikes/s9-page-host/`](../../spikes/s9-page-host/README.md).
+- Brief: [S9-page-host.md](S9-page-host.md). Prototype: [`apps/s9/`](../../apps/s9/README.md).
 - Informs Proposed [ADR-0014](../decisions/0014-store-era-host-architecture.md). **ADR-0014's status is
   unchanged**; the owner accepts ADRs.
 - Date: 2026-11-10. One session, inside the ~3 agent-day time box.
@@ -83,7 +83,7 @@ tests and the seating e2e; the Windows package build ([validation](#validation))
   and 2.5.2). They load it from `https://localhost` (Android) or `capacitor://localhost` (iOS)
   and reach the Worker for signalling only; `/ice` sends CORS `*` for that. The signal origin is
   baked in at build time (`npm run build -- --signal <origin>`, or CI's `signal_origin`).
-- **The relay** ([`signal/relay.mjs`](../../spikes/s9-page-host/signal/relay.mjs), shared by the
+- **The relay** ([`signal/relay.mjs`](../../apps/s9/signal/relay.mjs), shared by the
   Worker and the local Node stand-in) passes only offers, answers and ICE candidates. It keeps
   nothing; the Durable Object stores nothing. Limits: rooms are 4–12 characters (the TV makes 6,
   no 0/O/1/I), 32 peers per room, 32 KiB per message. A new host replaces the old one; a phone
@@ -150,14 +150,14 @@ Capacitor's WebView is already a full Chromium/WKWebView page with our code unch
 
 ### Android TV / Gemini APK
 
-- `spikes/s9-page-host/app/`: `capacitor.config.json`, `patch-android.mjs` and `make-art.mjs`.
+- `apps/s9/app/`: `capacitor.config.json`, `patch-android.mjs` and `make-art.mjs`.
   The native `android/` and `ios/` projects are generated (`npx cap add`) and not committed.
 - App id `io.github.dcuccia.gogoharmoniyo`, name "Go Go HarmoniYo". minSdk 24, target/compile
   36, JDK 21. Pure Java + system WebView, no native libraries, so it suits the Gemini V2's arm64
   S905X5 and older 32-bit Gemini boxes alike.
 - Leanback: a `LEANBACK_LAUNCHER` category; touchscreen and leanback `uses-feature` with
   `required="false"` (the same APK installs on tablets); a 320×180 banner.
-- D-pad ([`tv-input.ts`](../../spikes/s9-page-host/src/tv-input.ts)): I2's lobby already moves with
+- D-pad ([`tv-input.ts`](../../apps/s9/src/tv-input.ts)): I2's lobby already moves with
   arrows and Enter. S9 adds a visible focus ring, D-pad centre → click (it arrives as `Enter`
   without a `code`, or keyCode 23 on some WebViews), arrows on the results screen, and Back
   (Escape in a song; exit from the lobby). **Not verified on a real remote.**
@@ -228,7 +228,7 @@ WKWebView host is untested on the device.
 | TURN | `node-turn` on localhost; `?relay=1` restricts ICE to relay candidates |
 | Raw data | [`results/measure.json`](../../spikes/s9-page-host/results/measure.json), [`e2e.json`](../../spikes/s9-page-host/results/e2e.json), [`e2e-relay.json`](../../spikes/s9-page-host/results/e2e-relay.json), [`e2e-worker.json`](../../spikes/s9-page-host/results/e2e-worker.json) |
 
-Reproduce with `npm run measure` and `npm run e2e` in `spikes/s9-page-host` ([README](../../spikes/s9-page-host/README.md)).
+Reproduce with `npm run measure` and `npm run e2e` in `spikes/s9-page-host` ([README](../../apps/s9/README.md)).
 
 ### Join time and connection success
 
@@ -325,7 +325,7 @@ deployment or PC Node host in this path.
 **Dry run (PowerShell or CI)** — from the repository root:
 
 ```powershell
-Set-Location spikes\s9-page-host
+Set-Location apps\s9
 npm run deploy:worker
 ```
 

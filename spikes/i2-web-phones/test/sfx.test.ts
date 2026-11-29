@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applauseShape, isMilestone, PerformanceDirector } from '../src/sfx/director';
+import { applauseShape, isMilestone, PerformanceDirector } from '../../../apps/host/src/sfx/director';
 
 /** 3 phrases of 4 notes, one note per second. */
 const phrases = [

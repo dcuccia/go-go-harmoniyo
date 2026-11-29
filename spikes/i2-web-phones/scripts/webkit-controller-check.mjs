@@ -19,7 +19,8 @@ import { chromium, devices, webkit } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const s1 = join(root, '..', 's1-phone-bell');
+const apps = join(root, '..', '..', 'apps');
+const server = join(apps, 'server');
 const outDir = join(root, 'results');
 mkdirSync(outDir, { recursive: true });
 const argv = process.argv.slice(2);
@@ -200,7 +201,7 @@ function phoneInit() {
 
 // ── run ─────────────────────────────────────────────────────────────────────────────────────────
 const host = await new Promise((resolve, reject) => {
-  const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(root, 'dist'), '--http-port', String(port), '--port', String(httpsPort)], { cwd: s1, stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(apps, 'host', 'dist'), '--http-port', String(port), '--port', String(httpsPort)], { cwd: server, stdio: ['ignore', 'pipe', 'pipe'] });
   let buf = '';
   const t = setTimeout(() => {
     p.kill();

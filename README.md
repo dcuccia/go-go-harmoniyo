@@ -36,10 +36,10 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 > Christmas carols in a living room, using their **phones as handbells** and a PC driving the
 > TV. Set up a machine with [tools/setup](tools/setup/README.md).
 >
-> **Play in the browser:** [S9](spikes/s9-page-host/README.md) runs the host in the TV/tablet
+> **Play in the browser:** [S9](apps/s9/README.md) runs the host in the TV/tablet
 > page. For the **local Node host**, run `npm start` at the repo root with Node.js 22+. It
 > checks the setup (ports, network, firewall), installs, builds and opens the game; scan the QR
-> code with the phones. See the [local runbook](spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes).
+> code with the phones. See the [local runbook](apps/host/README.md#owner-runbook-tv-playthrough-10-minutes).
 > Without Node.js on Windows, use the portable zip
 > ([tools/package/windows](tools/package/windows/README.md)): unzip and double-click
 > `Play Go Go HarmoniYo.cmd`.
@@ -90,7 +90,12 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 | [`contracts/hgp/`](contracts/hgp/) | Language-neutral HGP v0 message and clock vectors |
 | [`contracts/judge/`](contracts/judge/) | Language-neutral judge replay and expected team results |
 | [`contracts/chart/`](contracts/chart/) | Language-neutral chart schema vectors |
-| `spikes/` | Historical experiments and the S9 browser and I2 local hosts, which have not yet moved to `apps/` per [ADR-0010](docs/decisions/0010-product-layout.md) |
+| [`apps/host/`](apps/host/) | The TV game: renderer, audio, input, and lobby shared by both hosts |
+| [`apps/controller/`](apps/controller/) | The shared phone controller and browser tools served by the local host |
+| [`apps/server/`](apps/server/) | The local Node launcher and HTTPS/WebSocket host, with optional YARG sidecar |
+| [`apps/s9/`](apps/s9/) | The in-page browser host, signalling Worker and Capacitor shells |
+| [`content/backing/s9/`](content/backing/s9/) | The fixed, reviewed S9 backing score, source WAVs and provenance |
+| [`spikes/`](spikes/) | Historical experiments and the S1, I2 and S9 test harnesses |
 | [tools/setup/](tools/setup/README.md) | Idempotent machine setup: web stack (`setup-web.ps1`), YARG fork (`setup-yarg.ps1`) |
 | [docs/design/](docs/design/visual-identity.md) | Visual identity, the pitch-class colour palette, and the [brand guide](docs/design/brand.md) (name rules, logo direction, mascot brief) |
 | [attribution/](attribution/register.json), [ATTRIBUTION.md](ATTRIBUTION.md) | Asset register (provenance + license per asset) and the generated credits |
@@ -102,15 +107,16 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 
 Run `npm ci` from the repository root on Node.js 22+, then `npm run typecheck` and
 `npm test`. The root `package-lock.json` covers `@gogoharmoniyo/hgp`, `@gogoharmoniyo/core`,
-`@gogoharmoniyo/sensing`, `@gogoharmoniyo/charts`, S1, S4, I2 and S9; use
+`@gogoharmoniyo/sensing`, `@gogoharmoniyo/charts`, the four app workspaces and the
+S1, S4, I2 and S9 spike workspaces; use
 `npm run <script> -w <workspace-name>` to run a script in one of them. `npm run charts`
 generates the I2 phone charts; root `npm test` does this first. The
 [`product` workflow](.github/workflows/product.yml) generates them during the
 S9 Worker dry run; it never deploys. To validate the fixed reviewed backing,
-run `npm run deploy:worker -w s9-page-host -- --reviewed-backing` or opt in when
+run `npm run deploy:worker -w @gogoharmoniyo/s9 -- --reviewed-backing` or opt in when
 dispatching `product` manually.
 
-The [Capacitor shell](spikes/s9-page-host/README.md#app-shells-app) and
+The [Capacitor shell](apps/s9/README.md#app-shells-app) and
 [Windows packager](tools/package/windows/README.md) keep their own installs and
 lockfiles. Historical experiments such as S6 are not installed as workspaces.
 

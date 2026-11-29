@@ -1,0 +1,37 @@
+{
+  "name": "@gogoharmoniyo/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Go Go HarmoniYo's local Node host, launcher, and optional YARG sidecar.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "serve": "tsx src/host/server.ts",
+    "tunnel": "tsx src/host/server.ts --tunnel",
+    "yarg": "tsx src/host/server.ts --yarg",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@gogoharmoniyo/core": "0.0.0",
+    "@gogoharmoniyo/hgp": "0.0.0",
+    "@gogoharmoniyo/sensing": "0.0.0",
+    "esbuild": "^0.28.2",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^5.5.0",
+    "tsx": "^4.23.15",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  },
+  "optionalDependencies": {
+    "werift": "^0.25.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

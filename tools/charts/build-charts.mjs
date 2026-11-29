@@ -21,7 +21,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, '..', '..');
 const songs = join(repo, 'content', 'songs');
 const inputs = [join(repo, 'packages', 'charts', 'src'), songs, join(repo, 'content', 'sources')];
-const out = join(repo, 'spikes', 'i2-web-phones', 'public', 'charts');
+const out = join(repo, 'apps', 'host', 'public', 'charts');
 const arg = (name, def) => {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : def;

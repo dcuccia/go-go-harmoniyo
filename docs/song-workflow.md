@@ -63,7 +63,7 @@ unrelated output churn. `npm run charts` generates separate, ignored `public/cha
 `public/charts/short/<id>.json`, and `index.json` under I2;
 the Node launcher installs missing packages and builds the game. Use the printed TV address
 with keyboard or Autoplay first. For LAN phone play, use the same Wi-Fi and follow the
-[I2 HTTPS setup](../spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes).
+[I2 HTTPS setup](../apps/host/README.md#owner-runbook-tv-playthrough-10-minutes).
 
 Current source files live under `content/songs/` and `content/sources/`. The `song.source.file`
 and `generator.name` fields in built charts keep their historical S5 values for byte stability;
@@ -87,7 +87,7 @@ tempo map, beat/bar grid, form, count-in anchors, bell pitches, player and guide
 onsets and durations), lane assignments, cue timing, and judging fixed. Practice speed stretches
 the same timeline for every comparison; it does not change the judge's real-time windows.
 
-The [fixed catalog's provenance](../spikes/s9-page-host/backing/provenance/README.md) shows the
+The [fixed catalog's provenance](../content/backing/s9/provenance/README.md) shows the
 most recent process:
 
 1. **Fable 5.2 writes a score-aware phrase plan.** Use the cleared S5 source and the actual
@@ -95,8 +95,8 @@ most recent process:
    inner responses, phrase contrast, and cadences by bar. Use the score's bass/inner
    harmony or the lead-sheet chord tones rather than inventing unrelated harmonies.
    Mark deliberate passing notes and leave space under and between bell attacks. The
-   [phrase plans](../spikes/s9-page-host/backing/provenance/specs.mjs) combine compact recipes
-   with explicit bar overrides; the [prompt log](../spikes/s9-page-host/backing/provenance/prompts.md)
+   [phrase plans](../content/backing/s9/provenance/specs.mjs) combine compact recipes
+   with explicit bar overrides; the [prompt log](../content/backing/s9/provenance/prompts.md)
    records the inputs, prompts, model/version and terms reference.
 2. **Realize, then get one bounded Astra 6.2 critique.** Give the independent reviewer the
    reading score, flagged bars, exact chart/part and hashes. Ask for bar/beat-specific
@@ -104,19 +104,19 @@ most recent process:
    intervals, register and headroom, collisions with player and guide bells, and phrase
    arrivals. A line that works over melody alone may clash with fuller variants. Apply
    one targeted revision pass, then rerun the checks and audition that exact export.
-3. **Validate deterministically.** The [realizer](../spikes/s9-page-host/backing/provenance/engine.mjs)
-   uses source ticks and score harmony; the [exporter](../spikes/s9-page-host/backing/provenance/build.mjs)
+3. **Validate deterministically.** The [realizer](../content/backing/s9/provenance/engine.mjs)
+   uses source ticks and score harmony; the [exporter](../content/backing/s9/provenance/build.mjs)
    lays the phrases onto Short/Full sections, filters conflicts across built bell parts,
    coalesces same-onset/same-pitch harp attacks without summing gains, and reports flags
    and chart hashes. Check source coverage, bar length, key, range, legal event lengths,
    end-of-chart bounds and the locked bell/cue invariants. Also check the
-   [runtime guard](../spikes/i2-web-phones/src/backing/preview-score.ts) on the selected
+   [runtime guard](../apps/host/src/backing/preview-score.ts) on the selected
    part: it clears occupied bass, doubles and close clashes (including guide notes).
    Intentional space or a round with no remaining candidate notes is not a load error;
    leave the bells alone. These checks do not certify musical quality or resemblance.
 
 To reproduce the fixed score's authoring process, use the
-[pre-migration checkout in the provenance instructions](../spikes/s9-page-host/backing/provenance/README.md).
+[pre-migration checkout in the provenance instructions](../content/backing/s9/provenance/README.md).
 After generating its default I2 charts, run from that checkout's root:
 
 ```powershell
@@ -137,7 +137,7 @@ endings and build-input paths can change the I2 `sourceHash` embedded in a regen
   backing level. Then play the **same backing events** (pitches, onsets, lengths, dynamics)
   through synth and recorded harp, level-matched with the same bells. Keep blind clip labels
   neutral and the key/private provenance separate. The
-  [I2 offline audio check](../spikes/i2-web-phones/README.md#score-audit-and-audition) has a
+  [I2 offline audio check](../apps/host/README.md#score-audit-and-audition) has a
   matched-render example (`npm run audio-check -- --audition-dir=<outside-worktree-directory>`
   from I2 after a root `npm ci`, with Chrome installed); it uses fixed audit excerpts, not an
   arbitrary candidate/harp renderer. The playable Node switch compares complete mixes,
@@ -153,12 +153,12 @@ endings and build-input paths can change the I2 `sourceHash` embedded in a regen
 Put a verified `manifest.json` and the required original WAVs in ordinary files under the
 worktree-root `.backing-preview/` (`samples/` for the WAVs). Use the exact default chart
 build from this worktree. The
-[Node audition contract](../spikes/i2-web-phones/README.md#private-catalog-audition-local-node-only)
+[Node audition contract](../apps/host/README.md#private-catalog-audition-local-node-only)
 requires `backing-preview-v1`, the same I2 `sourceHash`, and **every** catalog ID, with nonempty
 `short` and `full` event arrays and no extra IDs or First Ring. This is not a one-song sidecar
 format. Events are `[beatIndex, offsetBeats, lengthBeats, midi, voice, velocity]` against that
 form's zero-based `harmony.beats` grid, interpolated through tempo changes to the chart end.
-The host checks event bounds and the [pinned sample hashes](../spikes/i2-web-phones/src/backing/preview-samples.ts).
+The host checks event bounds and the [pinned sample hashes](../apps/host/src/backing/preview-samples.ts).
 
 ```powershell
 # From the repo root, after preparing .backing-preview
@@ -179,9 +179,9 @@ locked dependencies and generate I2 charts and brand files. Use the same-origin 
 
 ```powershell
 npm ci
-npm run charts -w i2-web-phones -- --force
-npm run brand -w i2-web-phones
-Set-Location spikes\s9-page-host
+npm run charts -w @gogoharmoniyo/host -- --force
+npm run brand -w @gogoharmoniyo/host
+Set-Location apps\s9
 npm run build -- --test-reviewed-backing
 npm run wrangler -- dev --local --ip 127.0.0.1 --port 18961 --assets dist\web-backing-local
 ```
@@ -220,7 +220,7 @@ substitute for the asset register.
 **Public S9 is not an ordinary song rollout.** ADR-0015 authorizes only the fixed 24-song
 Short/Full pack with source manifest SHA-256
 `78be33e61d3613ea8532acb6670570e37c75be08beab540faa89924fddcf1c4d`.
-The [bake](../spikes/s9-page-host/scripts/reviewed-backing.mjs) checks the source catalog
+The [bake](../apps/s9/scripts/reviewed-backing.mjs) checks the source catalog
 digest and provenance, the exact 24 IDs and 48 chart JSON hashes, default key-change
 setting, and the harp pins. Release mode also checks the accepted ADR and register review
 for that digest. The baked per-form envelope takes the current index's `sourceHash` to
@@ -234,7 +234,7 @@ approved extension with new review and matching release validation. Do not edit 
 drop an existing song, or turn off reviewed backing just to get a deploy through.
 
 For the reviewed pack, keep the nine used CC0 VSCO-2 CE stereo WAVs and upstream license/README
-unchanged. [Sample provenance](../spikes/s9-page-host/backing/provenance/samples.json) records
+unchanged. [Sample provenance](../content/backing/s9/provenance/samples.json) records
 the upstream revision, recording credits, and hashes. The S9 browser build derives
 content-versioned 44.1 kHz mono PCM16 WAVs and Brotli variants. It preserves attacks and sizes
 tails for the longest required source span at 50% practice speed, accounting for pitch rate

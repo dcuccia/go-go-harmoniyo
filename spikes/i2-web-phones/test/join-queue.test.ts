@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { JoinQueue, waitingLabel } from '../src/join-queue';
+import { JoinQueue, waitingLabel } from '../../../apps/host/src/join-queue';
 import { Seating, TV } from '@gogoharmoniyo/core/seating';
 
 /** Lobby with Alice and Bob in a 3-part arrangement (the TV plays part 2), then a round starts. */

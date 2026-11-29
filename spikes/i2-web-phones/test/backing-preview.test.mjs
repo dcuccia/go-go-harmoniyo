@@ -2,9 +2,9 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { loadBackingPreview } from '../../s1-phone-bell/src/host/backing-preview';
-import { protectBells, scoreEvents } from '../src/backing/preview-score';
-import { BackingTrack } from '../src/backing/track';
+import { loadBackingPreview } from '../../../apps/server/src/host/backing-preview';
+import { protectBells, scoreEvents } from '../../../apps/host/src/backing/preview-score';
+import { BackingTrack } from '../../../apps/host/src/backing/track';
 
 const part = {
   difficulty: 'easy', ringerCount: 1, ringers: [{ index: 0, bells: ['C4'] }],
@@ -63,7 +63,7 @@ describe('preview notes', () => {
 it('validates a synthetic sidecar and serves only exact loopback TV fetches', () => {
   const repo = mkdtempSync(join(tmpdir(), 'backing-preview-'));
   try {
-    const dist = join(repo, 'spikes', 'i2-web-phones', 'dist-backing-preview');
+    const dist = join(repo, 'apps', 'host', 'dist-backing-preview');
     const sidecar = join(repo, '.backing-preview');
     mkdirSync(join(dist, 'charts', 'short'), { recursive: true });
     mkdirSync(sidecar);

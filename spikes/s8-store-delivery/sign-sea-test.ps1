@@ -52,7 +52,7 @@ if ($Rcedit) {
     New-Item -ItemType Directory -Force $tmp | Out-Null
     Push-Location $tmp; npm init -y --silent | Out-Null; npm install rcedit@4.0.1 --silent | Out-Null; Pop-Location
   }
-  $ico = Join-Path $root 'spikes\i2-web-phones\public\brand\favicon.ico'
+  $ico = Join-Path $root 'apps\host\public\brand\favicon.ico'
   & "$tmp\node_modules\rcedit\bin\rcedit-x64.exe" $exe `
     --set-version-string FileDescription 'Go Go HarmoniYo' --set-version-string ProductName 'Go Go HarmoniYo' `
     --set-version-string CompanyName 'Go Go HarmoniYo contributors' --set-version-string OriginalFilename 'go-go-harmoniyo.exe' `

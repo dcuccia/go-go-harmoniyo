@@ -16,7 +16,8 @@ import { chromium, devices } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const s1 = join(root, '..', 's1-phone-bell');
+const apps = join(root, '..', '..', 'apps');
+const server = join(apps, 'server');
 const outDir = join(root, 'results');
 mkdirSync(outDir, { recursive: true });
 const argv = process.argv.slice(2);
@@ -26,7 +27,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SONG = 'we-wish-you-a-merry-christmas';
 
 const host = await new Promise((resolve, reject) => {
-  const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(root, 'dist'), '--http-port', String(port), '--port', String(port + 363)], { cwd: s1, stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--game', join(apps, 'host', 'dist'), '--http-port', String(port), '--port', String(port + 363)], { cwd: server, stdio: ['ignore', 'pipe', 'pipe'] });
   let buf = '';
   const t = setTimeout(() => reject(new Error(`host did not start:\n${buf}`)), 30000);
   const on = (d) => {
@@ -75,7 +76,7 @@ try {
     };
   });
   const session = await game.evaluate(() => window.__i2.link.info.session);
-  const eventsFile = join(s1, 'data', session, 'events.ndjson');
+  const eventsFile = join(server, 'data', session, 'events.ndjson');
   /** Host event log: hellos / replaced / disconnects / gestures for one deviceId. */
   function log(id) {
     const lines = existsSync(eventsFile) ? readFileSync(eventsFile, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];

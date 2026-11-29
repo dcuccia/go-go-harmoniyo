@@ -3,7 +3,7 @@
 // (melody bells + AMT accompaniment through the I2 synth voices). Headless Chrome renders with
 // OfflineAudioContext; clips are loudness-matched mono WAVs with shuffled letters.
 //   node scripts/render-previews.ts [--mock] [--ogg-python <python with soundfile>] [--songs deck-the-halls,the-holly-and-the-ivy] [--channel chrome]
-// Needs root `npm ci` (I2 provides Vite + playwright-core) and a local Chrome or Edge.
+// Needs root `npm ci` (the host and I2 test workspaces provide Vite and playwright-core) and a local Chrome or Edge.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -19,7 +19,7 @@ const opt = (k: string, d: string) => (argv.includes(`--${k}`) ? argv[argv.index
 const songs = opt('songs', 'deck-the-halls,the-holly-and-the-ivy').split(',');
 const channel = opt('channel', 'chrome');
 const SPIKES = join(S6_DIR, '..');
-const I2 = join(SPIKES, 'i2-web-phones');
+const I2 = join(SPIKES, '..', 'apps', 'host');
 const req = createRequire(join(I2, 'package.json'));
 const { createServer } = await import(pathToFileURL(join(dirname(req.resolve('vite/package.json')), 'dist', 'node', 'index.js')).href);
 const { chromium } = req('playwright-core');

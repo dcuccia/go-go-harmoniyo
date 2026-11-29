@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Judge } from '@gogoharmoniyo/core/judge';
-import { backingTimeline, countIn } from '../src/backing/timeline';
-import { generateBacking } from '../src/backing/patterns';
-import { clampSpeed, DEFAULT_SPEED, parseSpeedPercent, scaleChart, scaledScroll, SPEED_MIN, speedNote, speedPercent } from '../src/speed';
+import { backingTimeline, countIn } from '../../../apps/host/src/backing/timeline';
+import { generateBacking } from '../../../apps/host/src/backing/patterns';
+import { clampSpeed, DEFAULT_SPEED, parseSpeedPercent, scaleChart, scaledScroll, SPEED_MIN, speedNote, speedPercent } from '../../../apps/host/src/speed';
 import { buildTeamChart, findPart, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 /** 4/4 at 120 bpm (0.5 s beats), one ringer, two bars of C | G with a harmony block. */
@@ -145,7 +145,7 @@ describe('practice speed: chart scaling', () => {
     expect(scaledScroll(base, 1)).toEqual(base);
   });
 
-  const charts = import.meta.glob('../public/charts/*.json', { eager: true, import: 'default' }) as Record<string, S5Chart | { songs: unknown[] }>;
+  const charts = import.meta.glob('../../../apps/host/public/charts/*.json', { eager: true, import: 'default' }) as Record<string, S5Chart | { songs: unknown[] }>;
   const songs = Object.entries(charts).filter(([k]) => !k.endsWith('index.json')) as [string, S5Chart][];
   it.skipIf(songs.length === 0)('composes with every generated tier and ringer count (run "npm run charts" first)', () => {
     for (const [, c] of songs) {

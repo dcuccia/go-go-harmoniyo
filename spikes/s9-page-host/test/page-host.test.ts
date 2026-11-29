@@ -2,10 +2,10 @@
 // the join link and host info. The WebRTC parts are covered by scripts/e2e.mjs in real Chrome.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { newRoomCode, normalizeOrigin, wsUrl } from '../src/config.ts';
-import { iceConfig } from '../src/ice.ts';
-import { PageHost } from '../src/page-host.ts';
-import { isTrialOrigin, trialInvite } from '../src/turn-trial.ts';
+import { newRoomCode, normalizeOrigin, wsUrl } from '../../../apps/s9/src/config.ts';
+import { iceConfig } from '../../../apps/s9/src/ice.ts';
+import { PageHost } from '../../../apps/s9/src/page-host.ts';
+import { isTrialOrigin, trialInvite } from '../../../apps/s9/src/turn-trial.ts';
 
 const tick = (ms = 5) => new Promise((r) => setTimeout(r, ms));
 
