@@ -112,7 +112,8 @@ drive any host.
   (`AudioContext.outputLatency`).
 - Decided (owner, 2026-10-25): product code layout ([ADR-0010](../decisions/0010-product-layout.md),
   Accepted, option A): npm workspaces with `packages/`, `apps/`, `content/` and `contracts/`; the
-  alpha ships from `spikes/i2-web-phones` and graduates Nov 16–24. The TV page's default port is
+  alpha shipped from `spikes/i2-web-phones`; product code now runs from [`apps/`](../../apps/)
+  and integration tests from [`tests/e2e/`](../../tests/e2e/). The TV page's default port is
   18900 (loopback only), with automatic fallback to the next free port
   ([#53](https://github.com/dcuccia/go-go-harmoniyo/issues/53)).
 - Learned (S3 Phase A): a YARG "thin fork" reuses Five-Lane Keys for up to 5 ringers × 5 bells,

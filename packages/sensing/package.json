@@ -13,12 +13,15 @@
     "./stats": "./src/stats.ts"
   },
   "scripts": {
+    "test": "tsx --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
     "@gogoharmoniyo/hgp": "0.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
   "engines": {

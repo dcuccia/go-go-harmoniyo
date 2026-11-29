@@ -1,7 +1,7 @@
 # Judge contract vectors
 
 [`team-play.json`](team-play.json) is a short, deterministic chart and ring stream patterned
-after the [I2 e2e scenarios](../../spikes/i2-web-phones/scripts/e2e.mjs)
+after the [I2 e2e scenarios](../../tests/e2e/i2/scripts/e2e.mjs)
 `joy-easy-2-with-host` and `silent-night-late60`. The expected verdicts and team result are
 from the pre-migration S4 judge. This is the judge's input chart, not an S5 interchange file;
 the backing notes never enter the judge. HGP clock mapping has [separate vectors](../hgp/).

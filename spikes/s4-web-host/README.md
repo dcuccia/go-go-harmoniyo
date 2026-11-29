@@ -43,18 +43,19 @@ Other scripts:
 
 The demo still runs from [`src/main.ts`](src/main.ts), using the renderer, audio, input and HUD
 in [`apps/host/src/`](../../apps/host/src/) and the MIDI parser, chart, judge, stats,
-session and input contracts in [`packages/core/`](../../packages/core/). Its song generator,
-benchmarks and capture scripts stay here under `scripts/`. The original prototype is at
-`spike/s4-web-host`.
+session and input contracts in [`packages/core/`](../../packages/core/), alongside the
+[MIDI and judge tests](../../packages/core/test/midi-judge.test.ts). The demo's build, benchmark
+and capture commands stay here. The original prototype is at the
+[`spike/s4-web-host` tag](https://github.com/dcuccia/go-go-harmoniyo/tree/spike/s4-web-host/spikes/s4-web-host).
 
 ## Assets and licenses
 
 | Item | Source | License |
 |---|---|---|
 | "Jingle Bells" chorus melody | J. L. Pierpont, 1857 — public domain | PD |
-| `public/songs/jingle-bells.mid` (notes, rhythm, accompaniment) | Self-encoded in `scripts/make-song.mjs` | MIT (repo) |
+| `public/songs/jingle-bells.mid` (notes, rhythm, accompaniment) | Self-encoded in [`tools/charts/s4-demo-midi.mjs`](../../tools/charts/s4-demo-midi.mjs) | MIT (repo) |
 | Bell sound, reverb IR | Synthesized at runtime ([`bell.ts`](../../apps/host/src/audio/bell.ts)) | MIT (repo) |
 | Visuals (highway shader, bell mesh, glow texture, particles) | Procedural, self-made | MIT (repo) |
 | Fonts | System UI fonts only (none bundled) | — |
 | three (+ examples/jsm postprocessing, RoomEnvironment) | npm `three@0.170` | MIT |
-| Dev only: vite, vitest, typescript, playwright-core, gifenc, jpeg-js | npm | MIT / MIT / Apache-2.0 / Apache-2.0 / MIT / BSD-3-Clause |
+| Dev only: vite, typescript, playwright-core, gifenc, jpeg-js | npm | MIT / Apache-2.0 / Apache-2.0 / MIT / BSD-3-Clause |

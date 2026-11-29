@@ -284,7 +284,7 @@ types were originally in S1 and now live in [`packages/hgp/src/hgp.ts`](../../pa
 
 ## Owner actions (physical tests, ~20 min, Pixel first)
 
-Follow the [runbook](../../spikes/s1-phone-bell/README.md#owner-runbook-pixel-first-20-minutes):
+Follow the [runbook](../../apps/server/README.md#owner-runbook-pixel-first-20-minutes):
 `npm install && npm start`, scan the QR, then run **A** (metronome ×100), **B** (false rings, 2 min),
 **C** (clink, 2 phones), **D** (4-bell zones), and **E** (sound latency, phone vs host). Send
 `data/<session>/summary.md` back. Optional: `?api=generic`, `?rtc=1`, `npm run tunnel`, iPhone.

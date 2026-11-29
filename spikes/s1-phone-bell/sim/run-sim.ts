@@ -10,7 +10,7 @@ import { DEFAULT_RING_PARAMS, learnAxis, RingDetector, type MotionSample, type R
 import { centeredAbs, fmt, summarize } from '@gogoharmoniyo/sensing/stats';
 import { fastRingsReport } from './fast-rings.ts';
 import { NET_PROFILES, simulateSync, type DeviceClock } from './netsim.ts';
-import { clinkSession, distractorSession, RINGERS, ringSession, SENSOR_100HZ, SENSOR_60HZ, type SensorModel } from './synth.ts';
+import { clinkSession, distractorSession, RINGERS, ringSession, SENSOR_100HZ, SENSOR_60HZ, type SensorModel } from '../../../tools/sim/synth.ts';
 
 const out: string[] = [];
 const log = (s = '') => out.push(s);

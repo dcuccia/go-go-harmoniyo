@@ -23,7 +23,7 @@ Requires **PowerShell 7** (`winget install Microsoft.PowerShell`) on **Windows 1
 | Script | Enables |
 |---|---|
 | [`setup-web.ps1`](setup-web.ps1) | **Product path (ADR-0004).** The [TV game](../../apps/host/), [Node host](../../apps/server/), [phone controller](../../apps/controller/) and [chart workspace](../../packages/charts/); also builds the historical S4 demo by default |
-| [`setup-yarg.ps1`](setup-yarg.ps1) | **YARG community track.** The [`dcuccia/YARG@handbell-spike`](https://github.com/dcuccia/YARG/tree/handbell-spike) fork: toolchain, checkout, headless Win64 build, and the S5 carols as YARG songs. Phones reach it through the S1 host's `--yarg` sidecar ([I1](../../docs/spikes/I1-yarg-phones.md)), so run `setup-web.ps1` too |
+| [`setup-yarg.ps1`](setup-yarg.ps1) | **YARG community track.** The [`dcuccia/YARG@handbell-spike`](https://github.com/dcuccia/YARG/tree/handbell-spike) fork: toolchain, checkout, headless Win64 build, and the carols as YARG songs. Phones reach it through `apps/server`'s `--yarg` sidecar ([I1](../../docs/spikes/I1-yarg-phones.md)), so run `setup-web.ps1` too |
 
 ## setup-web.ps1
 

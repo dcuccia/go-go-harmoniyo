@@ -6,6 +6,7 @@
   "description": "Go Go HarmoniYo's shared phone controller and local host browser tools.",
   "license": "MIT",
   "scripts": {
+    "test": "tsx --test \"test/*.test.ts\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -14,6 +15,8 @@
     "@gogoharmoniyo/sensing": "0.0.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.5",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   },
   "engines": {

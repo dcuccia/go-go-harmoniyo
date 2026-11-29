@@ -15,6 +15,9 @@ npm run charts -- --force
 node tools/charts/build.mjs --ringers 3,4,5 --arrangements balanced,chord-split,by-range --export-ringers 5 --form short
 ```
 
+The chart generator ID, schema ID and source-file labels still name S5 for compatibility
+with the fixed S9 chart digests. They are provenance strings, not paths read by the build.
+
 ## Song form, balanced parts and super easy (chart format 0.3)
 
 Owner feedback from a 4-player session: parts were unbalanced (one player one bass bell, another

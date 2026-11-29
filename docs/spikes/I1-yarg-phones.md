@@ -100,9 +100,9 @@ Reproduce:
 # terminal 1 — YARG (scratch data dir keeps your own profiles untouched)
 C:\Projects\YARG-handbell-build\YARG.exe -hgp -offline -persistent-data-path $env:TEMP\yarg-i1
 # terminal 2
-npm ci; npm run yarg -w @gogoharmoniyo/server -- --no-https --no-open
+npm ci; npm run yarg -w @gogoharmoniyo/server -- --lan-only --no-https --no-open
 # terminal 3
-cd spikes\s1-phone-bell; npx tsx tools/sim-yarg-phones.ts --phones 4 --seconds 30 --bpm 100 --churn --extra --require-yarg
+npm run yarg -w @gogoharmoniyo/sim -- --phones 4 --seconds 30 --bpm 100 --churn --extra --require-yarg
 # then: Select-String $env:TEMP\yarg-i1\logs\*.log -Pattern HGP
 ```
 
@@ -116,10 +116,9 @@ cd spikes\s1-phone-bell; npx tsx tools/sim-yarg-phones.ts --phones 4 --seconds 3
 The YARG build in `C:\Projects\YARG-handbell-build` is current. To rebuild after pulling the
 fork, run `C:\Projects\YARG-handbell\scripts\handbell\build.ps1`.
 
-1. **Start the host** (PC, PowerShell):
+1. **Start the host** (PC, PowerShell, from the repository root):
    ```powershell
-   cd spikes\s1-phone-bell
-   npm run yarg
+   npm run yarg -w @gogoharmoniyo/server -- --lan-only
    ```
    The terminal prints a QR code and opens the dashboard at `http://127.0.0.1:8080/dashboard`.
    If Windows Firewall asks about Node.js, allow **Private networks**.

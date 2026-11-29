@@ -136,7 +136,7 @@ adapter; RTX 2000 Ada present), Chrome 155 headless via Playwright, 1920×1080 v
 48 kHz, `getOutputTimestamp` available, reported output latency 40–48 ms + 10 ms base.
 Simulated phones: S1's `tools/sim-phones.ts --game` (own clock offset + drift, 60 Hz sample
 grid, detector back-dating, 25 ms send delay, ±20 ms human jitter, 3 % missed notes, 3 % wrong
-zone, 300 ± 120 ms zone-touch lead). Reproduce: `npm run e2e` in `spikes/i2-web-phones`.
+zone, 300 ± 120 ms zone-touch lead). Reproduce: `npm run e2e -w @gogoharmoniyo/e2e-i2` from the repository root.
 
 | Scenario | Result | Team score | Team acc. | Ringers (hit/notes, mean offset, p95 abs) | Ring→page p50 | Host clock err | fps |
 |---|---|---|---|---|---|---|---|

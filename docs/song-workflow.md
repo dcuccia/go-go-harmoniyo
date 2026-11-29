@@ -138,7 +138,7 @@ endings and build-input paths can change the I2 `sourceHash` embedded in a regen
   through synth and recorded harp, level-matched with the same bells. Keep blind clip labels
   neutral and the key/private provenance separate. The
   [I2 offline audio check](../apps/host/README.md#score-audit-and-audition) has a
-  matched-render example (`npm run audio-check -- --audition-dir=<outside-worktree-directory>`
+  matched-render example (`npm run audio-check -w @gogoharmoniyo/e2e-i2 -- --audition-dir=<outside-worktree-directory>`
   from I2 after a root `npm ci`, with Chrome installed); it uses fixed audit excerpts, not an
   arbitrary candidate/harp renderer. The playable Node switch compares complete mixes,
   so by itself it cannot tell you whether a preference came from the notes or the timbre.
@@ -244,8 +244,8 @@ don't replace them with derivatives or re-vendor the whole sample bank.
 
 For an authorized release, use the
 [S9 Worker owner runbook](spikes/S9-report.md#deploy-the-signalling-worker-your-existing-cloudflare-account)
-with the matching clean checkout: `npm run deploy:worker -- --reviewed-backing` for the
-credential-free dry run from S9, then the main-only **Deploy S9 signalling Worker** workflow
+with the matching clean checkout: `npm run deploy:worker -w @gogoharmoniyo/s9 -- --reviewed-backing`
+from the root for the credential-free dry run, then the main-only **Deploy S9 signalling Worker** workflow
 with `reviewed_backing` selected. Without that opt-in it deploys procedural backing.
 Check the live build marker and digest, credits, sample loads, Short/Full playback and a
 real phone join. Rehearse blocked/failed harp loads and **Play with standard backing**: those

@@ -2,7 +2,7 @@ name: s1-phone-bell
 
 on:
   pull_request:
-    paths: &phone-paths ['package*.json', 'tsconfig.base.json', 'packages/hgp/**', 'packages/core/**', 'packages/sensing/**', 'apps/server/**', 'apps/controller/**', 'apps/host/src/backing/**', 'spikes/s1-phone-bell/**', 'docs/design/brand/**', 'content/charts/*.json', '.github/workflows/s1-phone-bell.yml']
+    paths: &phone-paths ['package*.json', 'tsconfig.base.json', 'packages/hgp/**', 'packages/core/**', 'packages/sensing/**', 'apps/server/**', 'apps/controller/**', 'apps/host/src/backing/**', 'tools/sim/**', 'docs/design/brand/**', 'content/charts/*.json', '.github/workflows/s1-phone-bell.yml']
   push:
     branches: [main]
     paths: *phone-paths
@@ -13,9 +13,6 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: spikes/s1-phone-bell
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,22 +21,15 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
-        working-directory: .
-      - run: npm run typecheck -w @gogoharmoniyo/server -w @gogoharmoniyo/controller
-        working-directory: .
-      - run: npm run typecheck
-      - run: npm test
-      - name: Emulated measurements
-        run: |
-          npm run sim > /dev/null
-          cat results/sim-results.md >> "$GITHUB_STEP_SUMMARY"
+      - run: npm run typecheck -w @gogoharmoniyo/server -w @gogoharmoniyo/controller -w @gogoharmoniyo/sim
+      - run: npm test -w @gogoharmoniyo/server -w @gogoharmoniyo/controller -w @gogoharmoniyo/hgp -w @gogoharmoniyo/sensing
       - name: End-to-end (host + simulated phones over WebSocket)
         run: |
-          npm run serve -w @gogoharmoniyo/server -- --no-open --no-https --http-port 8080 &
+          npm run serve -w @gogoharmoniyo/server -- --lan-only --no-open --no-https --http-port 8080 &
           sleep 8
-          npx tsx tools/sim-phones.ts --url ws://127.0.0.1:8080/hgp --count 24 --bpm 150
+          npm run phones -w @gogoharmoniyo/sim -- --url ws://127.0.0.1:8080/hgp --count 24 --bpm 150
       - name: End-to-end YARG sidecar (I1; no YARG on CI, so the bridge side is not checked)
         run: |
-          npm run yarg -w @gogoharmoniyo/server -- --song jingle-bells --no-open --no-https --http-port 8081 &
+          npm run yarg -w @gogoharmoniyo/server -- --song jingle-bells --lan-only --no-open --no-https --http-port 8081 &
           sleep 8
-          npx tsx tools/sim-yarg-phones.ts --url ws://127.0.0.1:8081/hgp --phones 4 --seconds 12 --churn --extra
+          npm run yarg -w @gogoharmoniyo/sim -- --url ws://127.0.0.1:8081/hgp --phones 4 --seconds 12 --churn --extra

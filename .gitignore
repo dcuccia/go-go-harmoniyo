@@ -2,3 +2,21 @@
 /node_modules/
 /packages/*/node_modules/
 /apps/*/node_modules/
+/spikes/*/node_modules/
+/tools/sim/node_modules/
+
+# Ignore generated files left behind by checkouts from before app graduation.
+/spikes/i2-web-phones/dist/
+/spikes/i2-web-phones/dist-backing-preview/
+/spikes/i2-web-phones/public/brand/
+/spikes/i2-web-phones/public/charts/
+/spikes/i2-web-phones/results/*.png
+/spikes/i2-web-phones/results/e2e-repeat*.ndjson
+/spikes/s9-page-host/.dev.vars
+/spikes/s9-page-host/.wrangler/
+/spikes/s9-page-host/dist/
+/spikes/s9-page-host/test/.wrangler/
+/spikes/s9-page-host/app/node_modules/
+/spikes/s9-page-host/app/android/
+/spikes/s9-page-host/app/ios/
+/spikes/s9-page-host/results/*.png

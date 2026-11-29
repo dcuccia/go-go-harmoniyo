@@ -37,7 +37,7 @@ The output is deterministic.
 ## Where the game uses them
 
 The prototype ([I2](../../../apps/host/README.md#branding) on the TV,
-[S1](../../../spikes/s1-phone-bell/README.md) on the phones) uses these files directly. Nothing is
+[controller](../../../apps/controller/) on the phones) uses these files directly. Nothing is
 copied into the repo: the I2 build copies what it needs into its gitignored `public/brand/`, and
 the S1 host serves this folder at `/brand/`.
 

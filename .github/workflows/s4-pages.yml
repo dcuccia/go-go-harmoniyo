@@ -30,7 +30,6 @@ jobs:
         working-directory: .
       - run: npm test -w @gogoharmoniyo/core
         working-directory: .
-      - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

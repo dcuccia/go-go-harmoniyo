@@ -12,6 +12,7 @@
     "wrangler": "npx --yes wrangler@4.159.0",
     "worker": "npm run wrangler -- dev --port 18961",
     "deploy:worker": "node scripts/deploy.mjs",
+    "test": "tsx --test \"test/*.test.ts\" \"test/*.test.mjs\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
