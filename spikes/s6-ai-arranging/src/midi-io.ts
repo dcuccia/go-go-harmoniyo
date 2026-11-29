@@ -1,6 +1,6 @@
 // MIDI helpers for the AMT round trip: melody notes → melody.mid, accompaniment.mid → notes.
 // @ts-ignore -- S5 JS modules
-import { writeMidi, meta, noteEvents, midiToScore } from '../../s5-chart-pipeline/src/midi.mjs';
+import { writeMidi, meta, noteEvents, midiToScore } from '../../../packages/charts/src/midi.mjs';
 import type { Note, Score } from './abc-io.ts';
 
 /** Single-track Type-1 MIDI with tempo/meter from the score. GM program 0 by default. */

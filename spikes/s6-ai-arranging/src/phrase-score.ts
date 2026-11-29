@@ -2,10 +2,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseAbc, scoreToAbc, measureStarts, tonicPc, type Chord, type Note, type Score } from './abc-io.ts';
-import { bars, loadS5Song, S5_DIR } from './songs.ts';
+import { bars, loadS5Song, CONTENT_DIR } from './songs.ts';
 import { verticals } from './theory.ts';
 // @ts-ignore -- S5 JavaScript modules
-import { assignBells, evaluateRinger, PROFILES } from '../../s5-chart-pipeline/src/assign.mjs';
+import { assignBells, evaluateRinger, PROFILES } from '../../../packages/charts/src/assign.mjs';
 
 export const SONGS = ['deck-the-halls', 'the-holly-and-the-ivy'] as const;
 export type SongId = typeof SONGS[number];
@@ -96,7 +96,7 @@ export function loadExcerpt(id: SongId) {
     ...Array.from({ length: 4 }, (_, i) =>
       bodyBars.slice(i === 0 ? 0 : pickup + i * 4, pickup + (i + 1) * 4).map((b) => b.start + offset)),
     [tail]];
-  const sha256 = digest(readFileSync(join(S5_DIR, 'songs', song.entry.file), 'utf8').replace(/\r\n/g, '\n'));
+  const sha256 = digest(readFileSync(join(CONTENT_DIR, 'songs', song.entry.file), 'utf8').replace(/\r\n/g, '\n'));
   const inputSha256 = digest(JSON.stringify([score.ppq, score.barTicks, score.tempos, score.timeSigs,
     fixed.map(keyOfNote), score.chords.map(keyOfChord)]));
   return { id, score, fixed, melody, sections, meter, offset, tail, source: song.entry.file, sha256, inputSha256 };

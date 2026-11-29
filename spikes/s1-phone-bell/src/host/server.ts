@@ -342,7 +342,8 @@ let testTimer: NodeJS.Timeout | null = null;
 
 // ── YARG sidecar (I1) ───────────────────────────────────────────────────────
 
-const charts = ChartLibrary.load(args.charts ?? join(ROOT, '..', 's5-chart-pipeline', 'charts'));
+const chartDir = args.charts ?? (APP_DIR ? undefined : join(ROOT, '..', '..', 'content', 'charts'));
+const charts = chartDir ? ChartLibrary.load(chartDir) : new ChartLibrary();
 let yarg: { room: YargRoom; link: YargLink } | null = null;
 if (args.yarg) {
   const link = new YargLink(Number(args['yarg-port']), now, (text) => onYargMessage(text));

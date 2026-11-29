@@ -41,13 +41,13 @@ Initialize-Setup -Name 'setup-web' -DryRun ($DryRun -or $WhatIfPreference)
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $minNode = 22
 
-# Build inputs include sibling spikes that a project imports from (I2 imports S1, S4, S5 code).
+# Build inputs include the sibling spikes and chart sources used by I2.
 $catalog = [ordered]@{
-    's1-phone-bell'     = @{ Build = $null; Smoke = @('typecheck', 'test'); Inputs = @() }
-    # S5's build.mjs regenerates tracked charts/exports, so setup doesn't run it.
-    's5-chart-pipeline' = @{ Build = $null; Smoke = @('test'); Inputs = @() }
-    's4-web-host'       = @{ Build = 'build'; Smoke = @('test'); Inputs = @() }
-    'i2-web-phones'     = @{ Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('packages/hgp', 'spikes/s4-web-host/src', 'spikes/s1-phone-bell/src', 'spikes/s5-chart-pipeline/charts', 'spikes/s5-chart-pipeline/src') }
+    's1-phone-bell'     = @{ Dir = 'spikes/s1-phone-bell'; Build = $null; Smoke = @('typecheck', 'test'); Inputs = @() }
+    # Keep the existing selector; the chart workspace build writes tracked outputs, so only test it.
+    's5-chart-pipeline' = @{ Dir = 'packages/charts'; Build = $null; Smoke = @('test'); Inputs = @() }
+    's4-web-host'       = @{ Dir = 'spikes/s4-web-host'; Build = 'build'; Smoke = @('test'); Inputs = @() }
+    'i2-web-phones'     = @{ Dir = 'spikes/i2-web-phones'; Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('packages/hgp', 'spikes/s4-web-host/src', 'spikes/s1-phone-bell/src', 'packages/charts/src', 'content/songs', 'content/sources', 'tools/charts/build-charts.mjs') }
 }
 # Keep building the S4 reference host when I2 is selected.
 if ($Project -contains 'i2-web-phones' -and $Project -notcontains 's4-web-host') { $Project += 's4-web-host' }
@@ -135,15 +135,15 @@ foreach ($name in $selected) {
         Add-SetupResult $step $st 'after dependencies are installed'
         continue
     }
-    $dir = Join-Path $repo "spikes\$name"
+    $dir = Join-Path $repo $entry.Dir
     $out = Join-Path $dir 'dist\index.html'
-    $newest = Get-NewestTrackedWrite (@("spikes/$name", 'package-lock.json', 'tsconfig.base.json') + $entry.Inputs)
+    $newest = Get-NewestTrackedWrite (@($entry.Dir, 'package-lock.json', 'tsconfig.base.json') + $entry.Inputs)
     if (-not $Force -and (Test-Path $out) -and (Get-Item $out).LastWriteTimeUtc -gt $newest) {
         Add-SetupResult $step ok 'dist/ is newer than its sources'
         continue
     }
     try {
-        $ran = Invoke-SetupChange "npm run build in spikes/$name" {
+        $ran = Invoke-SetupChange "npm run build in $($entry.Dir)" {
             Invoke-Logged -LogName "build-$name" -WorkingDirectory $dir -Command { npm run build } | Out-Null
         }
         if ($ran) { Add-SetupResult $step done 'dist/ built' } else { Add-SetupResult $step would 'npm run build' }
@@ -159,7 +159,7 @@ foreach ($name in $selected) {
     if ($SkipSmoke) { Add-SetupResult $step skipped '-SkipSmoke'; continue }
     if (Test-SetupDryRun) { Add-SetupResult $step would "npm run $scripts"; continue }
     if (-not $depsOk) { Add-SetupResult $step skipped 'dependencies not installed'; continue }
-    $dir = Join-Path $repo "spikes\$name"
+    $dir = Join-Path $repo $catalog[$name].Dir
     try {
         $summary = foreach ($s in $catalog[$name].Smoke) {
             $log = Invoke-Logged -LogName "smoke-$name-$s" -WorkingDirectory $dir -Command { npm run $s }

@@ -102,7 +102,7 @@ mkdirSync(work, { recursive: true });
 
 // ── 2. the game (I2, Vite) → app/game ──────────────────────────────────────────────────────────
 step('Game (spikes/i2-web-phones: charts, brand, vite build)');
-run(process.execPath, ['scripts/build-charts.mjs'], i2);
+run(process.execPath, ['tools/charts/build-charts.mjs'], repo);
 run(process.execPath, ['scripts/brand-assets.mjs'], i2);
 // Vite's ESM entry (its CJS API is deprecated); esbuild and postject are CommonJS.
 const vite = await import(pathToFileURL(join(dirname(createRequire(join(i2, 'package.json')).resolve('vite/package.json')), 'dist', 'node', 'index.js')).href);

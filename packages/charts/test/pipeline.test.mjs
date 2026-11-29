@@ -18,12 +18,15 @@ import { validate } from '../src/validate.mjs';
 import { buildHarmony, backingStyle, BACKING_STYLES } from '../src/harmony.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const manifest = JSON.parse(readFileSync(join(root, 'songs', 'manifest.json'), 'utf8'));
+const content = join(root, '..', '..', 'content');
+const songs = join(content, 'songs');
+const charts = join(content, 'charts');
+const manifest = JSON.parse(readFileSync(join(songs, 'manifest.json'), 'utf8'));
 const names = (notes) => notes.map((n) => pitchName(n.midi));
 const MUTOPIA_HOLLY = { id: 'mutopia-holly', file: '../sources/mutopia/thehollyandtheivy.mid', format: 'midi', options: { pickupTicks: 480 } };
 
 test('ABC: pitches, key signature, lengths, chord symbols', () => {
-  const s = parseAbc(readFileSync(join(root, 'songs', 'jingle-bells.abc'), 'utf8'));
+  const s = parseAbc(readFileSync(join(songs, 'jingle-bells.abc'), 'utf8'));
   assert.equal(s.title, 'Jingle Bells');
   // "Dashing through the snow" starts on the low D and rises to B (#30).
   assert.deepEqual(names(s.notes.slice(0, 7)), ['D4', 'B4', 'A4', 'G4', 'D4', 'D4', 'D4']);
@@ -35,10 +38,10 @@ test('ABC: pitches, key signature, lengths, chord symbols', () => {
 });
 
 test('ABC: pickup bar and compound-meter tempo', () => {
-  const w = parseAbc(readFileSync(join(root, 'songs', 'we-wish-you-a-merry-christmas.abc'), 'utf8'));
+  const w = parseAbc(readFileSync(join(songs, 'we-wish-you-a-merry-christmas.abc'), 'utf8'));
   assert.equal(measureStarts(w)[1], PPQ, 'one-beat pickup');
   assert.equal(beatGrid(w).find((b) => b.downbeat && b.tick > 0).tick, PPQ);
-  const sn = parseAbc(readFileSync(join(root, 'songs', 'silent-night.abc'), 'utf8'));
+  const sn = parseAbc(readFileSync(join(songs, 'silent-night.abc'), 'utf8'));
   assert.equal(Math.round(60e6 / sn.tempos[0].usPerQuarter), 84, 'dotted-quarter 56 = quarter 84');
   assert.deepEqual(sn.timeSigs[0], { tick: 0, num: 6, den: 8 });
 });
@@ -62,28 +65,28 @@ test('ABC lead sheets added 2026-10-25: opening notes in the right octave (verif
   };
   for (const [id, first] of Object.entries(open)) {
     const entry = manifest.songs.find((e) => e.id === id);
-    const s = parseAbc(readFileSync(join(root, 'songs', entry.file), 'utf8'));
+    const s = parseAbc(readFileSync(join(songs, entry.file), 'utf8'));
     assert.deepEqual(names(s.notes.slice(0, 5)), first, id);
     assert.ok(s.chords.length > 0, `${id}: lead sheet has chord symbols`);
   }
   // Ding Dong's Gloria run starts an octave above the verse.
-  const dd = parseAbc(readFileSync(join(root, 'songs', 'ding-dong-merrily-on-high.abc'), 'utf8'));
+  const dd = parseAbc(readFileSync(join(songs, 'ding-dong-merrily-on-high.abc'), 'utf8'));
   assert.equal(pitchName(dd.notes.find((n) => n.tick === 8 * 4 * PPQ).midi), 'F5');
   // Jolly Old bar 7 ("What I'm going to say") rises from the leading tone (1881 printing).
-  const jo = parseAbc(readFileSync(join(root, 'songs', 'jolly-old-st-nicholas.abc'), 'utf8'));
+  const jo = parseAbc(readFileSync(join(songs, 'jolly-old-st-nicholas.abc'), 'utf8'));
   assert.deepEqual(names(jo.notes.filter((n) => n.tick >= 6 * 2 * PPQ && n.tick < 8 * 2 * PPQ)), ['G#4', 'A4', 'B4', 'C#5', 'B4']);
 });
 
 test('ABC multi-voice SATB: Holly and the Ivy soprano equals the Mutopia melody; voices become roles', () => {
   const entry = manifest.songs.find((e) => e.id === 'the-holly-and-the-ivy');
   assert.equal(entry.format, 'abc');
-  const { score, roleNotes } = loadSong(entry, join(root, 'songs'));
+  const { score, roleNotes } = loadSong(entry, songs);
   assert.deepEqual([...new Set(score.notes.map((n) => n.voice))].sort(), ['A', 'B', 'S', 'T']);
   for (const v of ['S', 'A', 'T', 'B']) {
     const end = Math.max(...score.notes.filter((n) => n.voice === v).map((n) => n.tick + n.dur));
     assert.equal(end, score.endTick, `voice ${v} fills every bar`);
   }
-  const ref = loadSong(MUTOPIA_HOLLY, join(root, 'songs')).score.notes;
+  const ref = loadSong(MUTOPIA_HOLLY, songs).score.notes;
   const rel = (ns) => ns.map((n) => `${n.tick - ns[0].tick}:${pitchName(n.midi)}`);
   assert.deepEqual(rel(roleNotes.filter((n) => n.role === 'melody')), rel(ref));
   assert.ok(roleNotes.filter((n) => n.role === 'melody').every((n) => n.voice === 'S'));
@@ -96,7 +99,7 @@ test('ABC multi-voice SATB: Holly and the Ivy soprano equals the Mutopia melody;
 
 test('ABC multi-voice: Carol of the Bells (our arrangement of the PD Shchedryk material)', () => {
   const entry = manifest.songs.find((e) => e.id === 'carol-of-the-bells');
-  const { score, roleNotes } = loadSong(entry, join(root, 'songs'));
+  const { score, roleNotes } = loadSong(entry, songs);
   assert.deepEqual([score.timeSigs[0].num, score.timeSigs[0].den], [3, 4]);
   assert.equal(score.endTick, 44 * 3 * PPQ);
   const melody = roleNotes.filter((n) => n.role === 'melody');
@@ -129,7 +132,7 @@ test('MIDI: write -> read round trip', () => {
 
 test('MIDI: Mutopia SATB file -> soprano melody via top-line extraction', () => {
   const entry = manifest.songs.find((e) => e.id === 'it-came-upon-the-midnight-clear');
-  const { roleNotes } = loadSong(entry, join(root, 'songs'));
+  const { roleNotes } = loadSong(entry, songs);
   const melody = roleNotes.filter((n) => n.role === 'melody');
   // Soprano opening from carol.ly: f'8 d''4 a'8 c'' bes' g' f'4 g'8 (B-flat major)
   assert.deepEqual(names(melody.slice(0, 8)), ['F4', 'D5', 'A4', 'C5', 'A#4', 'G4', 'F4', 'G4']);
@@ -166,22 +169,22 @@ function lySoprano(ly) {
 // the melody voice), else the arranger's melody (ABC lead sheets, melody-only files).
 function sourceMelody(entry) {
   if (entry.format === 'midi') {
-    const ly = readFileSync(join(root, 'songs', entry.file.replace(/\.mid$/, '.ly')), 'utf8');
+    const ly = readFileSync(join(songs, entry.file.replace(/\.mid$/, '.ly')), 'utf8');
     if (/^Soprano = /m.test(ly)) {
       const v = entry.options.melodyVoice;
       const fixes = (entry.options.corrections ?? []).filter((c) => c.voice === v);
       return applyCorrections(lySoprano(ly).map((n) => ({ ...n, voice: v })), fixes);
     }
   }
-  return loadSong(entry, join(root, 'songs')).roleNotes.filter((n) => n.role === 'melody');
+  return loadSong(entry, songs).roleNotes.filter((n) => n.role === 'melody');
 }
 
 test('MIDI: every Mutopia SATB melody matches the soprano line of its .ly source', () => {
   let checked = 0;
   for (const entry of manifest.songs.filter((e) => e.format === 'midi')) {
-    const ly = readFileSync(join(root, 'songs', entry.file.replace(/\.mid$/, '.ly')), 'utf8');
+    const ly = readFileSync(join(songs, entry.file.replace(/\.mid$/, '.ly')), 'utf8');
     if (!/^Soprano = /m.test(ly)) continue;
-    const { score, roleNotes } = loadSong(entry, join(root, 'songs'));
+    const { score, roleNotes } = loadSong(entry, songs);
     const melody = roleNotes.filter((n) => n.role === 'melody').map((n) => `${n.tick}:${pitchName(n.midi)}`);
     assert.deepEqual(melody, sourceMelody(entry).map((n) => `${n.tick}:${pitchName(n.midi)}`), entry.id);
     // Bar lines: a \partial in the source must be the pickup the score is barred with.
@@ -209,7 +212,7 @@ test('manifest corrections: re-pitch the named onsets, refuse to land anywhere e
 test('manifest timeSig override re-bars a source engraved in the wrong meter', () => {
   const entry = manifest.songs.find((e) => e.id === 'away-in-a-manger');
   assert.equal(entry.options.timeSig, '3/4');
-  const { score } = loadSong(entry, join(root, 'songs'));
+  const { score } = loadSong(entry, songs);
   assert.deepEqual([score.timeSigs[0].num, score.timeSigs[0].den], [3, 4]);
   const starts = measureStarts(score);
   assert.deepEqual(starts.slice(0, 4), [0, PPQ, 4 * PPQ, 7 * PPQ], 'one-beat pickup, then 3/4 bars');
@@ -263,10 +266,10 @@ test('handbell set fit', () => {
 
 test('every committed chart validates against the schema and matches a fresh build', () => {
   const schema = JSON.parse(readFileSync(join(root, 'schema', 'chart.schema.json'), 'utf8'));
-  const files = readdirSync(join(root, 'charts')).filter((f) => f.endsWith('.json'));
+  const files = readdirSync(charts).filter((f) => f.endsWith('.json'));
   assert.ok(files.length >= 5);
   for (const f of files) {
-    const chart = JSON.parse(readFileSync(join(root, 'charts', f), 'utf8'));
+    const chart = JSON.parse(readFileSync(join(charts, f), 'utf8'));
     assert.deepEqual(validate(schema, chart), [], f);
     const tune = (p) => p.notes.filter((n) => n.role === 'melody').length + (p.guide ?? []).filter((n) => n.role === 'melody').length;
     const full = chart.parts.find((p) => p.difficulty === 'easy');
@@ -277,19 +280,19 @@ test('every committed chart validates against the schema and matches a fresh bui
     }
   }
   const entry = manifest.songs[0];
-  const broken = JSON.parse(readFileSync(join(root, 'charts', `${entry.id}.json`), 'utf8'));
+  const broken = JSON.parse(readFileSync(join(charts, `${entry.id}.json`), 'utf8'));
   delete broken.song.license;
   broken.parts[0].notes[0].bell = 'H9';
   assert.equal(validate(schema, broken).length, 2, 'validator catches errors');
-  const { score, roleNotes, song } = loadSong(entry, join(root, 'songs'));
+  const { score, roleNotes, song } = loadSong(entry, songs);
   const fresh = buildChart({ score, roleNotes, song, ringerCounts: [4], arrangements: ['balanced'] });
-  const committed = JSON.parse(readFileSync(join(root, 'charts', `${entry.id}.json`), 'utf8'));
-  assert.deepEqual(fresh, committed, 'deterministic and up to date (run node build.mjs)');
+  const committed = JSON.parse(readFileSync(join(charts, `${entry.id}.json`), 'utf8'));
+  assert.deepEqual(fresh, committed, 'deterministic and up to date (run node tools/charts/build.mjs)');
 });
 
 test('chart format id: writes go-go-harmoniyo.chart, still reads the legacy handbell-hero.chart', () => {
   const schema = JSON.parse(readFileSync(join(root, 'schema', 'chart.schema.json'), 'utf8'));
-  const chart = JSON.parse(readFileSync(join(root, 'charts', `${manifest.songs[0].id}.json`), 'utf8'));
+  const chart = JSON.parse(readFileSync(join(charts, `${manifest.songs[0].id}.json`), 'utf8'));
   assert.equal(chart.format, FORMAT);
   assert.equal(FORMAT, 'go-go-harmoniyo.chart');
   assert.deepEqual(validate(schema, { ...chart, format: 'handbell-hero.chart' }), []);
@@ -300,7 +303,7 @@ test('chart format id: writes go-go-harmoniyo.chart, still reads the legacy hand
 
 test('Clone Hero / YARG export: track names and GH note ranges', () => {
   const entry = manifest.songs.find((e) => e.id === 'silent-night');
-  const { score, roleNotes, song } = loadSong(entry, join(root, 'songs'));
+  const { score, roleNotes, song } = loadSong(entry, songs);
   const formed = formSong(score, roleNotes, 'short');
   const chart = buildChart({ score, roleNotes, song, ringerCounts: [4], formed });
   const { midi } = exportCloneHero(formed.score, chart, 4);
@@ -320,7 +323,7 @@ test('Clone Hero / YARG export: track names and GH note ranges', () => {
 });
 
 test('harmony: lead-sheet chords + beat grid carried into the chart (format 0.2)', () => {
-  const load = (id) => loadSong(manifest.songs.find((e) => e.id === id), join(root, 'songs'));
+  const load = (id) => loadSong(manifest.songs.find((e) => e.id === id), songs);
   const jb = load('jingle-bells');
   const h = buildHarmony(jb.score, jb.roleNotes);
   assert.equal(h.source, 'lead-sheet');
@@ -351,14 +354,14 @@ test('harmony: beat times follow tempo changes', () => {
 });
 
 test('harmony: chords inferred for scores without chord symbols', () => {
-  const load = (id) => loadSong(manifest.songs.find((e) => e.id === id), join(root, 'songs'));
+  const load = (id) => loadSong(manifest.songs.find((e) => e.id === id), songs);
   const gk = load('good-king-wenceslas');
   const h = buildHarmony(gk.score, gk.roleNotes);
   assert.equal(h.source, 'inferred');
   assert.equal(h.chords[0].symbol, 'A', 'A major tonic');
   assert.equal(h.chords.at(-1).symbol, 'A', 'ends on the tonic');
   // The melody-only Mutopia Holly and the Ivy (kept in sources/ as provenance for the SATB ABC).
-  const hi = loadSong(MUTOPIA_HOLLY, join(root, 'songs'));
+  const hi = loadSong(MUTOPIA_HOLLY, songs);
   const hh = buildHarmony(hi.score, hi.roleNotes);
   assert.equal(hh.source, 'inferred');
   assert.equal(hh.chords.at(-1).symbol, 'F', 'melody-only song still ends on the tonic');
@@ -374,7 +377,7 @@ test('harmony: chords inferred for scores without chord symbols', () => {
 
 test('harmony is optional: a 0.1 chart without it still validates', () => {
   const schema = JSON.parse(readFileSync(join(root, 'schema', 'chart.schema.json'), 'utf8'));
-  const chart = JSON.parse(readFileSync(join(root, 'charts', 'jingle-bells.json'), 'utf8'));
+  const chart = JSON.parse(readFileSync(join(charts, 'jingle-bells.json'), 'utf8'));
   assert.equal(chart.formatVersion, '0.3.0');
   assert.ok(chart.harmony.chords.length > 0);
   const old = { ...chart, formatVersion: '0.1.0' };
@@ -392,7 +395,7 @@ const formCache = new Map();
 const formed = (id, form = 'full') => {
   const k = `${id}|${typeof form === 'string' ? form : JSON.stringify(form)}`;
   if (!formCache.has(k)) {
-    const { score, roleNotes } = loadSong(manifest.songs.find((e) => e.id === id), join(root, 'songs'));
+    const { score, roleNotes } = loadSong(manifest.songs.find((e) => e.id === id), songs);
     formCache.set(k, formSong(score, roleNotes, form));
   }
   return formCache.get(k);
@@ -430,7 +433,7 @@ test('form: every song lands at 2–3 minutes, sections tile the timeline, short
     // Coda: ritardando into the held last bar.
     assert.ok(f.score.tempos.at(-1).usPerQuarter > f.score.tempos[0].usPerQuarter, `${entry.id}: ritardando`);
     const short = formed(entry.id, 'short');
-    const { score } = loadSong(entry, join(root, 'songs'));
+    const { score } = loadSong(entry, songs);
     assert.equal(short.sections.length, 1);
     // ABC: the short form's tune is the source's tune (multi-voice ABC: its melody voice).
     const tune = score.notes.filter((n) => !entry.options?.melodyVoice || n.voice === entry.options.melodyVoice);
@@ -632,7 +635,7 @@ test('First Ring: Short carols split the source tune between stable one-pitch se
   const schema = JSON.parse(readFileSync(join(root, 'schema', 'chart.schema.json'), 'utf8'));
   const noteKey = ({ tick, bell, dur, time, role }) => `${tick}:${bell}:${dur}:${time}:${role}`;
   for (const id of ['jingle-bells', 'deck-the-halls']) {
-    const options = loadSong(manifest.songs.find((e) => e.id === id), join(root, 'songs'));
+    const options = loadSong(manifest.songs.find((e) => e.id === id), songs);
     const { score, roleNotes, song } = options;
     const toSec = makeTimeMap(score);
     // Both lead sheets are melody-only. Read the expected tune before building the chart.
@@ -678,7 +681,7 @@ test('First Ring: Short carols split the source tune between stable one-pitch se
 });
 
 test('First Ring: rejects unsupported songs, ringer counts and forms explicitly', () => {
-  const load = (id) => loadSong(manifest.songs.find((e) => e.id === id), join(root, 'songs'));
+  const load = (id) => loadSong(manifest.songs.find((e) => e.id === id), songs);
   const options = load('jingle-bells');
   assert.throws(() => buildFirstRingChart(load('silent-night')), /First Ring is not available for silent-night/);
   for (const count of [0, 5, 1.5]) {
@@ -690,7 +693,7 @@ test('First Ring: rejects unsupported songs, ringer counts and forms explicitly'
 
 test('every arrangement × tier validates (format 0.3) and a 0.2-shaped chart still does', () => {
   const schema = JSON.parse(readFileSync(join(root, 'schema', 'chart.schema.json'), 'utf8'));
-  const { score, roleNotes, song } = loadSong(manifest.songs.find((e) => e.id === 'joy-to-the-world'), join(root, 'songs'));
+  const { score, roleNotes, song } = loadSong(manifest.songs.find((e) => e.id === 'joy-to-the-world'), songs);
   const chart = buildChart({ score, roleNotes, song, ringerCounts: [3], profile: 'phone-4zone', formed: formed('joy-to-the-world') });
   assert.deepEqual(validate(schema, chart), []);
   assert.deepEqual([...new Set(chart.parts.map((p) => p.arrangement))], ARRANGEMENTS);
@@ -716,7 +719,7 @@ test('every arrangement × tier validates (format 0.3) and a 0.2-shaped chart st
 // the tonic: A A G# A B A E, here in G.
 test('O Come, All Ye Faithful: the refrain\'s first "O come, let us adore Him" starts on the tonic', () => {
   const entry = manifest.songs.find((e) => e.id === 'o-come-all-ye-faithful');
-  const { score, roleNotes } = loadSong(entry, join(root, 'songs'));
+  const { score, roleNotes } = loadSong(entry, songs);
   const melody = roleNotes.filter((n) => n.role === 'melody');
   const at = melody.findIndex((n) => n.tick === 23040); // beat 4 of bar 12 (after the 1-beat pickup)
   const line = (i) => names(melody.slice(at + 7 * i, at + 7 * i + 7)).join(' ');
@@ -755,7 +758,7 @@ test('every song, form, arrangement, tier and ringer count rings the source melo
   let checked = 0;
   for (const entry of manifest.songs) {
     const src = sourceMelody(entry);
-    const { score, roleNotes } = loadSong(entry, join(root, 'songs'));
+    const { score, roleNotes } = loadSong(entry, songs);
     for (const { profile, ringerCounts, forms } of configs) {
       for (const form of forms) {
         const f = formed(entry.id, form);
@@ -772,7 +775,7 @@ test('every song, form, arrangement, tier and ringer count rings the source melo
         }
         want.sort();
         // The committed chart (handbell, full form, 4 ringers) too, so a stale chart is caught.
-        const committed = profile === 'handbell' && form === 'full' ? JSON.parse(readFileSync(join(root, 'charts', `${entry.id}.json`), 'utf8')).parts : [];
+        const committed = profile === 'handbell' && form === 'full' ? JSON.parse(readFileSync(join(charts, `${entry.id}.json`), 'utf8')).parts : [];
         for (const p of [...chart.parts, ...committed]) {
           const where = `${entry.id} ${typeof form === 'string' ? form : form.id} ${profile} ${p.arrangement} ${p.difficulty} ×${p.ringerCount}`;
           const got = [...p.notes, ...(p.guide ?? [])].filter((n) => n.role === 'melody').map((n) => `${n.tick}:${n.bell}`).sort();

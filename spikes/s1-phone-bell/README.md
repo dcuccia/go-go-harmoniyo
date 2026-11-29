@@ -109,7 +109,7 @@ and results: [docs/spikes/I1-yarg-phones.md](../../docs/spikes/I1-yarg-phones.md
 |---|---|---|
 | `--song <id or title>` | — (YARG reports it on chart load) | Pre-select the chart whose bells the phones get |
 | `--difficulty easy\|medium\|hard\|expert` | `expert` | Tier for `--song` (Expert = Hard) |
-| `--charts <dir>` | `../s5-chart-pipeline/charts` | S5 chart JSON folder |
+| `--charts <dir>` | `content/charts` from the repository root | Handbell chart JSON folder |
 | `--yarg-phones N` | 4 | Ringer seats (max 5) |
 | `--yarg-ringers N` | 4 | Ringer count of the exported chart part |
 | `--yarg-port N` | 47800 | Bridge port (YARG `-hgp-port`) |

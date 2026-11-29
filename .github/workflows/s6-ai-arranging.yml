@@ -7,13 +7,15 @@ on:
   pull_request:
     paths:
       - 'spikes/s6-ai-arranging/**'
-      - 'spikes/s5-chart-pipeline/**'
+      - 'packages/charts/**'
+      - 'content/**'
       - '.github/workflows/s6-ai-arranging.yml'
   push:
     branches: [main]
     paths:
       - 'spikes/s6-ai-arranging/**'
-      - 'spikes/s5-chart-pipeline/**'
+      - 'packages/charts/**'
+      - 'content/**'
       - '.github/workflows/s6-ai-arranging.yml'
   workflow_dispatch:
 

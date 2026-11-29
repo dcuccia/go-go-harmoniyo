@@ -6,7 +6,7 @@
   "description": "Integration I2: phones (S1 HGP host) driving the S4 web host with S5 charts, multi-ringer (spike code).",
   "license": "MIT",
   "scripts": {
-    "charts": "node scripts/build-charts.mjs",
+    "charts": "node ../../tools/charts/build-charts.mjs",
     "brand": "node scripts/brand-assets.mjs",
     "predev": "npm run charts && npm run brand",
     "dev": "vite",

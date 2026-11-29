@@ -24,7 +24,7 @@ Licenses are as declared in package metadata; they are not legal advice.
 
 ## npm packages (332)
 
-Projects: `.` (0), `packages/hgp` (30), `packages/core` (94), `packages/sensing` (1), `spikes/s1-phone-bell` (124), `spikes/s4-web-host` (105), `spikes/s5-chart-pipeline` (0), `spikes/i2-web-phones` (103), `spikes/s9-page-host` (143), `spikes/s6-ai-arranging` (0), `spikes/s9-page-host/app` (100), `tools/package/windows` (2). Scope comes from the lockfile:
+Projects: `.` (0), `packages/hgp` (30), `packages/core` (94), `packages/sensing` (1), `packages/charts` (0), `spikes/s1-phone-bell` (124), `spikes/s4-web-host` (105), `spikes/i2-web-phones` (103), `spikes/s9-page-host` (143), `spikes/s6-ai-arranging` (0), `spikes/s9-page-host/app` (100), `tools/package/windows` (2). Scope comes from the lockfile:
 *runtime* ships with the app; *dev* is build/test tooling only; *optional* installs only when available.
 
 | Package | Version | License | Scope | Used by |

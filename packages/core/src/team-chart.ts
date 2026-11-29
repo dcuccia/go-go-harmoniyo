@@ -40,7 +40,7 @@ export interface S5Harmony {
   beats: S5Beat[];
 }
 
-// ── S5 chart format (subset we read; see spikes/s5-chart-pipeline/schema/chart.schema.json) ──
+// ── S5 chart format (subset we read; see packages/charts/schema/chart.schema.json) ──
 export type Difficulty = 'super-easy' | 'easy' | 'medium' | 'hard' | 'expert';
 /** Format 0.3+: how a part spreads the music over the ringers (absent = by-range). */
 export type Arrangement = 'balanced' | 'chord-split' | 'by-range';

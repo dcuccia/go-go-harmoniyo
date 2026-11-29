@@ -8,16 +8,17 @@
     "packages/hgp",
     "packages/core",
     "packages/sensing",
+    "packages/charts",
     "spikes/s1-phone-bell",
     "spikes/s4-web-host",
-    "spikes/s5-chart-pipeline",
     "spikes/i2-web-phones",
     "spikes/s9-page-host"
   ],
   "scripts": {
     "start": "node spikes/i2-web-phones/scripts/start.mjs",
     "preflight": "node spikes/i2-web-phones/scripts/start.mjs --check",
-    "pretest": "npm run charts -w i2-web-phones",
+    "charts": "node tools/charts/build-charts.mjs",
+    "pretest": "npm run charts",
     "test": "npm test --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },

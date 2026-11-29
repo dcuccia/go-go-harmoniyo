@@ -22,7 +22,7 @@ Requires **PowerShell 7** (`winget install Microsoft.PowerShell`) on **Windows 1
 
 | Script | Enables |
 |---|---|
-| [`setup-web.ps1`](setup-web.ps1) | **Product path (ADR-0004).** The S1 phone host and controller (`spikes/s1-phone-bell`), S5 chart pipeline, S4 web host, and the I2 web game (`spikes/i2-web-phones`) |
+| [`setup-web.ps1`](setup-web.ps1) | **Product path (ADR-0004).** The S1 phone host and controller (`spikes/s1-phone-bell`), [chart workspace](../../packages/charts/), S4 web host, and the I2 web game (`spikes/i2-web-phones`) |
 | [`setup-yarg.ps1`](setup-yarg.ps1) | **YARG community track.** The [`dcuccia/YARG@handbell-spike`](https://github.com/dcuccia/YARG/tree/handbell-spike) fork: toolchain, checkout, headless Win64 build, and the S5 carols as YARG songs. Phones reach it through the S1 host's `--yarg` sidecar ([I1](../../docs/spikes/I1-yarg-phones.md)), so run `setup-web.ps1` too |
 
 ## setup-web.ps1
@@ -31,11 +31,12 @@ Requires **PowerShell 7** (`winget install Microsoft.PowerShell`) on **Windows 1
 |---|---|---|
 | Node.js 22+ (`winget OpenJS.NodeJS.LTS`) | `node --version` ≥ 22 | Yes (MSI) |
 | `npm ci` at the repo root | Root `node_modules` matches the root `package-lock.json` (SHA-256 stamp, or npm's hidden lockfile is newer) | No |
-| `npm run build` (S4, I2) | `dist/index.html` is newer than every tracked input. I2's inputs include the S1/S4/S5 code it imports | No |
+| `npm run build` (S4, I2) | `dist/index.html` is newer than every tracked input. I2's inputs include S1/S4, the chart pipeline and CLI, and song sources | No |
 | Smoke test: `typecheck` + `test` per project | `-SkipSmoke` | No |
 
 Switches: `-Project <names>`, `-SkipBuild`, `-SkipSmoke`, `-Force`, `-AllowElevation`, `-DryRun`.
-S5's `build.mjs` regenerates tracked chart files, so setup only runs its tests.
+The handbell build regenerates tracked chart files, so setup only runs the chart workspace's
+tests. The setup selector remains `-Project s5-chart-pipeline`.
 
 Expected time:
 - Already set up: ~10 s (mostly the smoke tests).
@@ -66,7 +67,7 @@ This encodes S3 Phase B's [B0/B1 tooling notes](../../docs/spikes/S3-report.md#b
 | NuGetForUnity.Cli 4.5.0 in `%LOCALAPPDATA%\yarg-handbell-tools` (the fork's `build.ps1` default `-ToolPath`) | that version is installed there | No | 15 s |
 | Clone `dcuccia/YARG@handbell-spike` (`--filter=blob:none`, submodules, LFS) to `-ForkPath` (default `C:\Projects\YARG-handbell`), or fast-forward it | `HEAD` = `origin/handbell-spike`; submodules and LFS objects present. Local changes or other branches are reported, not touched | No | 1 min (405 MB) |
 | Build via the fork's `scripts/handbell/build.ps1` (NuGet restore → batch import → Win64 player) to `-BuildOutput` (default `C:\Projects\YARG-handbell-build\YARG.exe`) | `-SkipBuild`, or the build's `Assembly-CSharp.dll` is newer than every fork code/settings file | No | 13 min first, ~2 min incremental |
-| Songs: `S3Harness prepare` copies the S5 exports into `-SongsPath` (default `C:\Projects\YARG-handbell-songs`) and renders per-ringer bell stems | `-SkipSongs`, or every song's `notes.mid`/`song.ini` match and stems exist | No | 30 s |
+| Songs: `S3Harness prepare` copies `content/charts/yarg/` into `-SongsPath` (default `C:\Projects\YARG-handbell-songs`) and renders per-ringer bell stems | `-SkipSongs`, or every song's `notes.mid`/`song.ini` match and stems exist | No | 30 s |
 
 **Owner step (cannot be scripted): the Unity license.** If no license is found, the script
 prints this and stops with exit code 2:

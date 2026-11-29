@@ -34,8 +34,8 @@ workflow, not part of adding a song and not a way to replace a chart. This runbo
    available; melody-only chord inference is not a score proofread. Write out ABC repeats
    and endings; the importer also lacks broken rhythms (`>`) and inline fields. MusicXML
    repeats are not expanded either.
-2. Add one entry to the [S5 manifest](../spikes/s5-chart-pipeline/songs/manifest.json) with a
-   stable, unique lowercase hyphenated `id`, `file` relative to `songs/`, `format`, source
+2. Add one entry to the [song manifest](../content/songs/manifest.json) with a
+   stable, unique lowercase hyphenated `id`, `file` relative to `content/songs/`, `format`, source
    notes, and license. Use `options.melodyVoice`/`bassVoice` where the voices need explicit
    identification, `pickupTicks` when the source doesn't carry the pickup, and documented
    `timeSig`, `tempoQpm`, or `backingStyle` overrides where warranted. Use guarded
@@ -47,24 +47,27 @@ workflow, not part of adding a song and not a way to replace a chart. This runbo
    I2 generates the song picker from the manifest; don't hand-edit the index or generated
    charts. First Ring is a separate curated preset, not automatically added for a new song.
 
-Use Node.js 22+ for the host commands. From the repository root in PowerShell:
+Use Node.js 22+ for the host commands. From the repository root:
 
-```powershell
-Push-Location spikes\s5-chart-pipeline
-node --test
-node build.mjs
-Pop-Location
-npm --prefix spikes\i2-web-phones run charts -- --force
+```sh
+npm run build -w @gogoharmoniyo/charts
+npm test -w @gogoharmoniyo/charts
+npm run charts -- --force
 npm start -- --lan-only
 ```
 
-The [S5 build](../spikes/s5-chart-pipeline/README.md) regenerates the tracked handbell
-charts, exports, and reports for the corpus (default: Full, four ringers, Balanced, all tiers).
-Review the diff rather than bundling unrelated output churn. The I2 command generates separate,
-ignored `public/charts/<id>.json`, `public/charts/short/<id>.json`, and `index.json` under I2;
+The [handbell build](../packages/charts/README.md) regenerates `content/charts/`, including
+the YARG exports under `content/charts/yarg/` (default: Full, four ringers, Balanced, all tiers).
+Local metrics and previews go to `tools/charts/results/`. Review the diff rather than bundling
+unrelated output churn. `npm run charts` generates separate, ignored `public/charts/<id>.json`,
+`public/charts/short/<id>.json`, and `index.json` under I2;
 the Node launcher installs missing packages and builds the game. Use the printed TV address
 with keyboard or Autoplay first. For LAN phone play, use the same Wi-Fi and follow the
 [I2 HTTPS setup](../spikes/i2-web-phones/README.md#owner-runbook-tv-playthrough-10-minutes).
+
+Current source files live under `content/songs/` and `content/sources/`. The `song.source.file`
+and `generator.name` fields in built charts keep their historical S5 values for byte stability;
+resolve actual inputs via the manifest, not those fields.
 
 Check the tune against the reference, especially pickups, accidentals and cadence. Play Short
 and Full at normal and slowed speed, with a sparse beginner part and a fuller part that has

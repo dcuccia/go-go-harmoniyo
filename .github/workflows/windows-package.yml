@@ -26,7 +26,9 @@ on:
       - 'spikes/i2-web-phones/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
-      - 'spikes/s5-chart-pipeline/charts/**'
+      - 'packages/charts/**'
+      - 'content/**'
+      - 'tools/charts/**'
       - 'docs/design/brand/**'
       - '.github/workflows/windows-package.yml'
 

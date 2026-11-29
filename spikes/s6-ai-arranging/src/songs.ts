@@ -2,21 +2,21 @@
 // (from the full SATB texture where the source has one), and convert between chord timelines
 // and the bar-by-bar chord lists the LLM reads and writes.
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 // @ts-ignore -- S5 JS modules
-import { loadSong } from '../../s5-chart-pipeline/src/pipeline.mjs';
+import { loadSong } from '../../../packages/charts/src/pipeline.mjs';
 // @ts-ignore
-import { inferChords } from '../../s5-chart-pipeline/src/harmony.mjs';
+import { inferChords } from '../../../packages/charts/src/harmony.mjs';
 import { measureStarts, keyName, keyAccidentals, scoreToAbc, tonicPc, type Chord, type Note, type Score } from './abc-io.ts';
 import { beats, parseChordSymbol } from './theory.ts';
 
-export const S5_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 's5-chart-pipeline');
+export const CONTENT_DIR = fileURLToPath(new URL('../../../content', import.meta.url));
 
 export interface SongEntry { id: string; file: string; format: string; title?: string; composer?: string; license: { id: string }; source: Record<string, unknown>; options?: Record<string, unknown> }
 
 export function manifest(): SongEntry[] {
-  return JSON.parse(readFileSync(join(S5_DIR, 'songs', 'manifest.json'), 'utf8')).songs;
+  return JSON.parse(readFileSync(join(CONTENT_DIR, 'songs', 'manifest.json'), 'utf8')).songs;
 }
 
 export interface Song {
@@ -36,7 +36,7 @@ export interface Song {
 export function loadS5Song(id: string): Song {
   const entry = manifest().find((e) => e.id === id);
   if (!entry) throw new Error(`unknown song ${id}`);
-  const { score, roleNotes } = loadSong(entry, join(S5_DIR, 'songs')) as { score: Score; roleNotes: Note[] };
+  const { score, roleNotes } = loadSong(entry, join(CONTENT_DIR, 'songs')) as { score: Score; roleNotes: Note[] };
   const melody = roleNotes.filter((n) => n.role === 'melody').map((n) => ({ ...n, voice: '1' }));
   const leadSheet = score.chords.length > 0;
   const current: Chord[] = leadSheet ? score.chords : inferChords(score, roleNotes);

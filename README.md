@@ -84,8 +84,12 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 | [`packages/hgp/`](packages/hgp/) | Private workspace for HGP types, text frame parsing and clock sync |
 | [`packages/core/`](packages/core/) | Shared chart and MIDI models, judging, session timing, team seating and pitch palette |
 | [`packages/sensing/`](packages/sensing/) | Pure motion detectors, onset analysis and event matching |
+| [`packages/charts/`](packages/charts/) | Chart schema and zero-dependency import, arrangement, validation and export |
+| [`content/songs/`](content/songs/), [`content/sources/`](content/sources/), [`content/charts/`](content/charts/) | Song manifest and source files, generated handbell charts, and YARG exports |
+| [`tools/charts/`](tools/charts/) | Chart CLIs for the phone host and the checked-in handbell catalog |
 | [`contracts/hgp/`](contracts/hgp/) | Language-neutral HGP v0 message and clock vectors |
 | [`contracts/judge/`](contracts/judge/) | Language-neutral judge replay and expected team results |
+| [`contracts/chart/`](contracts/chart/) | Language-neutral chart schema vectors |
 | `spikes/` | Historical experiments and the S9 browser and I2 local hosts, which have not yet moved to `apps/` per [ADR-0010](docs/decisions/0010-product-layout.md) |
 | [tools/setup/](tools/setup/README.md) | Idempotent machine setup: web stack (`setup-web.ps1`), YARG fork (`setup-yarg.ps1`) |
 | [docs/design/](docs/design/visual-identity.md) | Visual identity, the pitch-class colour palette, and the [brand guide](docs/design/brand.md) (name rules, logo direction, mascot brief) |
@@ -98,8 +102,9 @@ judges timing, keeps team streaks, and makes learning ensemble music feel like a
 
 Run `npm ci` from the repository root on Node.js 22+, then `npm run typecheck` and
 `npm test`. The root `package-lock.json` covers `@gogoharmoniyo/hgp`, `@gogoharmoniyo/core`,
-`@gogoharmoniyo/sensing`, S1, S4, S5, I2 and S9; use `npm run <script> -w <workspace-name>` to run a
-script in one of them. Root `npm test` generates the I2 charts first. The
+`@gogoharmoniyo/sensing`, `@gogoharmoniyo/charts`, S1, S4, I2 and S9; use
+`npm run <script> -w <workspace-name>` to run a script in one of them. `npm run charts`
+generates the I2 phone charts; root `npm test` does this first. The
 [`product` workflow](.github/workflows/product.yml) generates them during the
 S9 Worker dry run; it never deploys. To validate the fixed reviewed backing,
 run `npm run deploy:worker -w s9-page-host -- --reviewed-backing` or opt in when

@@ -2,9 +2,9 @@
 // the S5 parser reads back exactly, parse ABC fragments returned by the LLM, and pull the code
 // block out of a chat reply.
 // @ts-ignore -- S5 modules are plain JS (no type declarations); Node runs them as-is.
-import { parseAbc } from '../../s5-chart-pipeline/src/abc.mjs';
+import { parseAbc } from '../../../packages/charts/src/abc.mjs';
 // @ts-ignore
-import { measureStarts, timeSigAt, measureLength, PPQ } from '../../s5-chart-pipeline/src/score.mjs';
+import { measureStarts, timeSigAt, measureLength, PPQ } from '../../../packages/charts/src/score.mjs';
 
 export interface Note { tick: number; dur: number; midi: number; vel?: number; voice: string; role?: string; chord?: string }
 export interface Chord { tick: number; dur: number; symbol: string; root: number; tones: number[]; bass: number }
