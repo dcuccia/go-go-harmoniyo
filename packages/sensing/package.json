@@ -1,0 +1,27 @@
+{
+  "name": "@gogoharmoniyo/sensing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure ring and impact detection, onset analysis, and event matching.",
+  "license": "MIT",
+  "exports": {
+    "./impact-detector": "./src/impact-detector.ts",
+    "./match": "./src/match.ts",
+    "./onsets": "./src/onsets.ts",
+    "./ring-detector": "./src/ring-detector.ts",
+    "./stats": "./src/stats.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@gogoharmoniyo/hgp": "0.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

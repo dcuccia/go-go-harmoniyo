@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { KEYBOARD, Seating, seededRng, TV } from '../src/seating';
-import { levelOf, partCards, partNames } from '../src/parts';
-import { buildTeamChart, findPart, type S5Chart, type S5Part } from '../src/team-chart';
+import { KEYBOARD, Seating, seededRng, TV } from '@gogoharmoniyo/core/seating';
+import { levelOf, partCards, partNames } from '@gogoharmoniyo/core/parts';
+import { buildTeamChart, findPart, type S5Chart, type S5Part } from '@gogoharmoniyo/core/team-chart';
 
 const seat = (names: string[], seats: string[]): Seating => {
   const s = new Seating();

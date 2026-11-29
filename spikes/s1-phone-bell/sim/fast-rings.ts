@@ -5,10 +5,10 @@
  *   npm run sim             (part of results/sim-results.md)
  */
 import { pathToFileURL } from 'node:url';
-import { matchNearest } from '../src/core/match.ts';
+import { matchNearest } from '@gogoharmoniyo/sensing/match';
 import type { Sensitivity } from '@gogoharmoniyo/hgp';
-import { DEFAULT_RING_PARAMS, expectedIoi, RingDetector, type MotionSample, type RingContext, type RingDetectorParams, type StrikeEvent } from '../src/core/ring-detector.ts';
-import { fmt } from '../src/core/stats.ts';
+import { DEFAULT_RING_PARAMS, expectedIoi, RingDetector, type MotionSample, type RingContext, type RingDetectorParams, type StrikeEvent } from '@gogoharmoniyo/sensing/ring-detector';
+import { fmt } from '@gogoharmoniyo/sensing/stats';
 import { distractorSession, noteSession, passageBeats, RINGERS, ringSession, SENSOR_100HZ, SENSOR_200HZ, SENSOR_60HZ, type FastTechnique, type SensorModel } from './synth.ts';
 
 /** Before = S1 defaults (no context); after = adaptive, Normal or Quick, with the chart's note times as cues. */
@@ -176,7 +176,7 @@ export function fastRingsReport(log: (s?: string) => void, quick = false): void 
     log(`| ${name} | ${fp(true)} | ${fp(false)} | ${pct(matched, truth)} | ${pct(extra, truth)} |`);
   }
   log();
-  log(`Thresholds in effect: S1 defaults armOmega ${DEFAULT_RING_PARAMS.armOmega}, minPeak ${DEFAULT_RING_PARAMS.minPeakOmega}, minDecel ${DEFAULT_RING_PARAMS.minDecel}, refractory ${DEFAULT_RING_PARAMS.refractoryMs} ms; see \`adaptParams\` in src/core/ring-detector.ts for Quick and fast-passage values.`);
+  log(`Thresholds in effect: S1 defaults armOmega ${DEFAULT_RING_PARAMS.armOmega}, minPeak ${DEFAULT_RING_PARAMS.minPeakOmega}, minDecel ${DEFAULT_RING_PARAMS.minDecel}, refractory ${DEFAULT_RING_PARAMS.refractoryMs} ms; see \`adaptParams\` in \`@gogoharmoniyo/sensing/ring-detector\` for Quick and fast-passage values.`);
   log();
 }
 

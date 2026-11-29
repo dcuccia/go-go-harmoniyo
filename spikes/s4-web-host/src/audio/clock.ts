@@ -6,7 +6,7 @@
 // already includes output latency. When unavailable (or returning zeros), fall back to
 // currentTime - (baseLatency + outputLatency).
 
-import { Samples } from '../core/stats';
+import { Samples } from '@gogoharmoniyo/core/stats';
 
 export class AudioClock {
   private offset = NaN;

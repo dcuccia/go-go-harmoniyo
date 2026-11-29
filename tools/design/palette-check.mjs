@@ -1,4 +1,4 @@
-// Readability check for the pitch-class palette (docs/design/pitch-class-palette.json).
+// Readability check for the pitch-class palette (packages/core/src/pitch-class-palette.json).
 //   node tools/design/palette-check.mjs [--md] [--sheet=docs/design/media/pitch-class-palette-cvd.png]
 // Checks: hex ↔ OKLCH agreement, WCAG contrast against the stage/highway backgrounds and with the
 // dark label text, and CIEDE2000 distances between pitch classes that sit next to each other on
@@ -12,7 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const palette = JSON.parse(readFileSync(join(root, 'docs/design/pitch-class-palette.json'), 'utf8'));
+const palette = JSON.parse(readFileSync(join(root, 'packages/core/src/pitch-class-palette.json'), 'utf8'));
 const args = process.argv.slice(2);
 const opt = (k) => args.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];
 

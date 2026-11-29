@@ -7,15 +7,16 @@ Real phones (S1 controller + HGP v0 host) play the S4 web-native host with S5 ca
 phones ──WSS via cloud tunnel ──▶ S1 Node host ◀──WS (127.0.0.1)── game page on the TV
        ──WebRTC direct (same Wi-Fi, when it connects)──▶   (or WSS on the LAN, self-signed,
  (S1 controller: rings, zones,        (HGP v0 relay, QR,       when there is no tunnel)
-  local bell sound, cue glow)          serves the game at /game/)  (this folder: S4 renderer/judge/
-                                                                    session/audio + S5 charts)
+  local bell sound, cue glow)          serves the game at /game/)  (this folder: S4 renderer/audio,
+                                                                    shared judge/session + S5 charts)
 ```
 
 How phones connect is [ADR-0012](../../docs/decisions/0012-auto-tunnel-direct-upgrade.md)
 (Accepted 2026-11-09, amends ADR-0006); see [How phones connect](#how-phones-connect) below.
 
-Code reuse (imported, not copied): S4 `HighwayRenderer`, `Session`, `Judge`, `Hud`,
-`AudioEngine`, `KeyboardSource`; S1 `ClockSync` + HGP types; S5 `loadSong`/`buildChart`
+Code reuse (imported, not copied): S4 `HighwayRenderer`, `Hud`, `AudioEngine`, `KeyboardSource`;
+[`packages/core`](../../packages/core/) `Session`, `Judge`, team chart, seating and parts;
+[`packages/hgp`](../../packages/hgp/) `ClockSync` and HGP types; S5 `loadSong`/`buildChart`
 (charts are generated at build time with the `phone-4zone` profile, 1–4 ringers).
 
 ## Owner runbook (TV playthrough, ~10 minutes)
@@ -387,7 +388,7 @@ before, with no backing (the count-in then uses the first tempo and meter).
 | `npm run charts` | Regenerate `public/charts/` (full form) and `public/charts/short/` from S5: every arrangement and tier, 1–4 ringers; skipped when nothing changed (`-- --force`). `-- --key-change` adds the step up in the last verse (off by default; it can move more notes to the TV guide because phone pitch sets stay fixed). Use `-- --profile handbell --ringers 3,4,5` for the S5 defaults. URL: `?form=short`, `?parts=chord-split`, `?diff=super-easy`. |
 
 CI ([`.github/workflows/i2-web-phones.yml`](../../.github/workflows/i2-web-phones.yml)) runs on changes to
-this folder, S1, S4, S5, `spikes/shared`, the palette or workspace config: root `npm ci`, then
+this folder, S1, S4, S5, the shared packages or workspace config: root `npm ci`, then
 `typecheck`, `test`, `build`, the
 S4 and S5 unit tests, `e2e:seating`, `e2e:dropin` and `e2e:takeover`, plus `npm run e2e` in its own job (all gating; the timing
 e2e has gated since [#18](https://github.com/dcuccia/go-go-harmoniyo/issues/18)); the WebKit smoke
@@ -424,9 +425,9 @@ tiers are independent: speed applies to whichever part the lobby picks.
 
 ### Seating chart: how it works
 
-`src/seating.ts` is the model (pure, unit-tested): a seat per part holding a phone's deviceId,
+[`seating.ts`](../../packages/core/src/seating.ts) is the model (pure, unit-tested): a seat per part holding a phone's deviceId,
 `keyboard` or `tv`, plus each player's "home" (last part name + index) for reconnects and
-arrangement changes. `src/parts.ts` names the parts from the S5 note roles (majority role per
+arrangement changes. [`parts.ts`](../../packages/core/src/parts.ts) names the parts from the S5 note roles (majority role per
 ringer; repeated roles are qualified low → high) and rates difficulty as
 (notes + ½ bell changes) per second → 1–5. `src/seating-view.ts` renders the TV chart **in place**:
 part cards are rebuilt only when the arrangement changes, everything else is patched per element,
@@ -465,7 +466,7 @@ candlelight `#f3b01d` and the page is the stage `#0b0d17`; the note highways kee
   `/manifest.webmanifest`; the controller, dashboard and meter carry the lockup, favicon and stage colours.
 - **S4**: `Session` accepts any renderer/HUD with the same methods, an `onJudgement` hook and
   `hostRingSound`; `HighwayRenderer` `fitCanvas`/`fitLanes` options. Lane, gem and phone colours
-  come from the shared pitch-class palette (`spikes/shared/pitch-palette.ts`, #12), so a bell
+  come from the [shared pitch-class palette](../../packages/core/src/pitch-palette.ts) (#12), so a bell
   keeps its colour on every highway and phone. S4's own app behaves as before.
   For the backing: `Session` options `extraEvents` (extra audio events on the chart's
   AudioContext timeline, negative times allowed for a count-in) and `leadIn`;

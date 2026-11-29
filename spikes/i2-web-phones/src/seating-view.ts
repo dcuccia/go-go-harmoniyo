@@ -2,8 +2,8 @@
 // markup changed), never replaces a control the user is interacting with, and keeps the "who plays
 // this part?" picker open across device broadcasts. Mouse: drag a chip onto a part (an occupied
 // part swaps). Keyboard / TV remote: Enter on a part opens the picker, ↑/↓ + Enter choose, Esc closes.
-import type { PartCard } from './parts';
-import { KEYBOARD, TV } from './seating';
+import type { PartCard } from '@gogoharmoniyo/core/parts';
+import { KEYBOARD, TV } from '@gogoharmoniyo/core/seating';
 
 export interface PlayerView {
   id: string;

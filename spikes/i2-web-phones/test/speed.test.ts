@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { Judge } from '../../s4-web-host/src/core/judge';
+import { Judge } from '@gogoharmoniyo/core/judge';
 import { backingTimeline, countIn } from '../src/backing/timeline';
 import { generateBacking } from '../src/backing/patterns';
 import { clampSpeed, DEFAULT_SPEED, parseSpeedPercent, scaleChart, scaledScroll, SPEED_MIN, speedNote, speedPercent } from '../src/speed';
-import { buildTeamChart, findPart, type S5Chart } from '../src/team-chart';
+import { buildTeamChart, findPart, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 /** 4/4 at 120 bpm (0.5 s beats), one ringer, two bars of C | G with a harmony block. */
 function fixture(): S5Chart {

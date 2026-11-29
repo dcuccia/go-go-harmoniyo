@@ -4,10 +4,10 @@
  * Everything here is synthetic: it validates algorithms and bounds, NOT real phones.
  */
 import { writeFileSync } from 'node:fs';
-import { ImpactDetector } from '../src/core/impact-detector.ts';
-import { matchNearest } from '../src/core/match.ts';
-import { DEFAULT_RING_PARAMS, learnAxis, RingDetector, type MotionSample, type RingDetectorParams, type StrikeEvent } from '../src/core/ring-detector.ts';
-import { centeredAbs, fmt, summarize } from '../src/core/stats.ts';
+import { ImpactDetector } from '@gogoharmoniyo/sensing/impact-detector';
+import { matchNearest } from '@gogoharmoniyo/sensing/match';
+import { DEFAULT_RING_PARAMS, learnAxis, RingDetector, type MotionSample, type RingDetectorParams, type StrikeEvent } from '@gogoharmoniyo/sensing/ring-detector';
+import { centeredAbs, fmt, summarize } from '@gogoharmoniyo/sensing/stats';
 import { fastRingsReport } from './fast-rings.ts';
 import { NET_PROFILES, simulateSync, type DeviceClock } from './netsim.ts';
 import { clinkSession, distractorSession, RINGERS, ringSession, SENSOR_100HZ, SENSOR_60HZ, type SensorModel } from './synth.ts';

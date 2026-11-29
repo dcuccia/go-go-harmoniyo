@@ -1,7 +1,7 @@
 name: i2-web-phones
 
-# The alpha path (docs/plan/v0.1-alpha.md, A7): the I2 game in spikes/i2-web-phones and the S1/S4/S5/shared
-# code it imports. Ports used by the e2e scripts are non-default (18080+, 18500, 18600, 18700).
+# The alpha path (docs/plan/v0.1-alpha.md, A7): the I2 game and the S1/S4/S5 and workspace code it uses.
+# Ports used by the e2e scripts are non-default (18080+, 18500, 18600, 18700).
 on:
   pull_request:
     paths:
@@ -9,11 +9,11 @@ on:
       - 'tsconfig.base.json'
       - 'spikes/i2-web-phones/**'
       - 'packages/hgp/**'
+      - 'packages/core/**'
+      - 'packages/sensing/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
       - 'spikes/s5-chart-pipeline/**'
-      - 'spikes/shared/**'
-      - 'docs/design/pitch-class-palette.json'
       - 'docs/design/brand/**'
       - '.github/workflows/i2-web-phones.yml'
   push:
@@ -23,11 +23,11 @@ on:
       - 'tsconfig.base.json'
       - 'spikes/i2-web-phones/**'
       - 'packages/hgp/**'
+      - 'packages/core/**'
+      - 'packages/sensing/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
       - 'spikes/s5-chart-pipeline/**'
-      - 'spikes/shared/**'
-      - 'docs/design/pitch-class-palette.json'
       - 'docs/design/brand/**'
       - '.github/workflows/i2-web-phones.yml'
   workflow_dispatch:

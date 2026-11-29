@@ -10,10 +10,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
-import { matchNearest } from '../src/core/match.ts';
+import { matchNearest } from '@gogoharmoniyo/sensing/match';
 import { isSensitivity } from '@gogoharmoniyo/hgp';
-import { DEFAULT_RING_PARAMS, learnAxis, RingDetector, type RingContext, type MotionSample, type RingDetectorParams, type StrikeEvent } from '../src/core/ring-detector.ts';
-import { centeredAbs, fmt, summarize } from '../src/core/stats.ts';
+import { DEFAULT_RING_PARAMS, learnAxis, RingDetector, type RingContext, type MotionSample, type RingDetectorParams, type StrikeEvent } from '@gogoharmoniyo/sensing/ring-detector';
+import { centeredAbs, fmt, summarize } from '@gogoharmoniyo/sensing/stats';
 
 const { values: a, positionals } = parseArgs({
   allowPositionals: true,

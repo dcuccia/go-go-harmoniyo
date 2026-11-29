@@ -1,4 +1,4 @@
-import type { S5Chart, S5Part } from '../team-chart';
+import type { S5Chart, S5Part } from '@gogoharmoniyo/core/team-chart';
 import { protectBells, scoreEvents, type PreviewForm } from './preview-score';
 import { harpSample } from './preview-samples';
 import type { TrackPreview } from './track';

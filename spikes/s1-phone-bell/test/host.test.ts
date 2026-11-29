@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { analyzeMetronome, analyzeClink } from '../src/host/analysis.ts';
-import { analyzeOnsets, encodeWav } from '../src/core/onsets.ts';
+import { analyzeOnsets, encodeWav } from '@gogoharmoniyo/sensing/onsets';
 import { rng, gauss } from '../sim/synth.ts';
 
 test('onsets: knock -> 2 kHz beep delays are recovered within 3 ms', () => {

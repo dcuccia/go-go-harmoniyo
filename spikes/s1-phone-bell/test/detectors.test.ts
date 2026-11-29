@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ImpactDetector } from '../src/core/impact-detector.ts';
-import { matchNearest } from '../src/core/match.ts';
-import { adaptParams, DEFAULT_RING_PARAMS, expectedIoi, learnAxis, RingDetector, type MotionSample, type StrikeEvent, type Vec3 } from '../src/core/ring-detector.ts';
+import { ImpactDetector } from '@gogoharmoniyo/sensing/impact-detector';
+import { matchNearest } from '@gogoharmoniyo/sensing/match';
+import { adaptParams, DEFAULT_RING_PARAMS, expectedIoi, learnAxis, RingDetector, type MotionSample, type StrikeEvent, type Vec3 } from '@gogoharmoniyo/sensing/ring-detector';
 import { cueContext, detectWithContext } from '../sim/fast-rings.ts';
 import { distractorSession, noteSession, passageBeats, RINGERS, ringSession, SENSOR_60HZ } from '../sim/synth.ts';
 

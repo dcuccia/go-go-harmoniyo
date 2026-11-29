@@ -1,10 +1,10 @@
 import './style.css';
-import { chartFromMidi, calibrationChart, type Chart } from './core/chart';
-import { parseMidi } from './core/midi';
+import { chartFromMidi, calibrationChart, type Chart } from '@gogoharmoniyo/core/chart';
+import { parseMidi } from '@gogoharmoniyo/core/midi';
 import { AudioEngine } from './audio/engine';
 import { HighwayRenderer } from './render/highway';
 import { KeyboardSource } from './input/keyboard';
-import { Session, type Mode, type Offsets, type SessionResult } from './game/session';
+import { Session, type Mode, type Offsets, type SessionResult } from '@gogoharmoniyo/core/session';
 import { Hud } from './ui/hud';
 
 const params = new URLSearchParams(location.search);
@@ -61,7 +61,10 @@ async function start(mode: Mode): Promise<void> {
   lastMode = mode;
   await audio.resume();
   session?.stop();
-  const s = new Session(mode, c, audio, renderer, hud, [new KeyboardSource(c.lanes.length, mode === 'calibrate' ? 0 : null)], offsets);
+  const s = new Session(mode, c, audio, renderer, hud, [new KeyboardSource(c.lanes.length, mode === 'calibrate' ? 0 : null)], offsets, {
+    nowMs: () => performance.now(),
+    devicePixelRatio: () => window.devicePixelRatio,
+  });
   s.onFinish = (r) => finish(r);
   session = s;
   s.start();

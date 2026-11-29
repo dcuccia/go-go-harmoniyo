@@ -1,7 +1,7 @@
 // Pitch-class palette (docs/design/visual-identity.md): a bell's colour follows its pitch class,
 // never its lane index. Single source of truth for the S1, S4 and I2 spikes; the hex values live
-// only in docs/design/pitch-class-palette.json. Dependency-free (no DOM, no three.js).
-import palette from '../../docs/design/pitch-class-palette.json';
+// only in pitch-class-palette.json. Dependency-free (no DOM, no three.js).
+import palette from './pitch-class-palette.json';
 
 export interface PitchClassColor {
   pc: number;

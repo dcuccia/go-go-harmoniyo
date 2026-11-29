@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { backingTimeline, countIn, type HarmonyChart, type S5Beat, type S5Chord } from '../src/backing/timeline';
+import { backingTimeline, countIn, type HarmonyChart } from '../src/backing/timeline';
 import { exclusionsFrom, FERMATA, generateBacking, resolveStyle, scaleEvents, STYLES, voice, type BackingEvent } from '../src/backing/patterns';
 import { RIT_RATIO } from '../src/backing/flourishes';
 import { phraseAt, phrases } from '../src/backing/phrases';
-import { partBellNotes, type S5Chart } from '../src/team-chart';
+import { partBellNotes, type S5Beat, type S5Chart, type S5Chord } from '@gogoharmoniyo/core/team-chart';
 import { scaleChart } from '../src/speed';
 
 const C = (time: number, durSec: number, symbol: string, root: number, tones: number[]): S5Chord => ({ tick: 0, time, dur: 1, durSec, symbol, root, bass: root, tones });

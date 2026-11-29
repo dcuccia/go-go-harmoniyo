@@ -1,4 +1,4 @@
-import type { MotionSample, Vec3 } from '../src/core/ring-detector.ts';
+import type { MotionSample, Vec3 } from '@gogoharmoniyo/sensing/ring-detector';
 
 /** Deterministic PRNG (mulberry32). */
 export function rng(seed: number): () => number {

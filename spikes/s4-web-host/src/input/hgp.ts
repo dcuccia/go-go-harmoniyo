@@ -1,6 +1,6 @@
 // Placeholder HGP adapter showing where networked bells plug in. The wire format is owned by
 // spike S1 (docs/protocol/hgp-v0.md); the JSON shape below is illustrative only.
-import type { GestureSink, InputSource } from './types';
+import type { GestureSink, InputSource } from '@gogoharmoniyo/core/input';
 
 /** Maps a device's clock to the host performance.now() timeline (filled in by clock sync). */
 export interface ClockMapper {

@@ -1,11 +1,11 @@
 // Several S4 HighwayRenderers side by side (one per ringer), presented to the S4 Session as a
 // single renderer over the team chart's global lanes / note ids.
-import type { Chart } from '../../s4-web-host/src/core/chart';
-import type { Grade } from '../../s4-web-host/src/core/judge';
+import type { Chart } from '@gogoharmoniyo/core/chart';
+import type { Grade } from '@gogoharmoniyo/core/judge';
 import { HighwayRenderer, type RenderOptions } from '../../s4-web-host/src/render/highway';
-import type { SessionRenderer } from '../../s4-web-host/src/game/session';
+import type { SessionRenderer } from '@gogoharmoniyo/core/session';
 import { scaledScroll } from './speed';
-import type { TeamChart } from './team-chart';
+import type { TeamChart } from '@gogoharmoniyo/core/team-chart';
 
 export const MAX_HIGHWAYS = 4;
 

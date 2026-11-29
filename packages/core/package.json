@@ -1,0 +1,31 @@
+{
+  "name": "@gogoharmoniyo/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Host-neutral charts, judging, session timing, seating, and pitch palette.",
+  "license": "MIT",
+  "exports": {
+    "./chart": "./src/chart.ts",
+    "./input": "./src/input.ts",
+    "./judge": "./src/judge.ts",
+    "./midi": "./src/midi.ts",
+    "./parts": "./src/parts.ts",
+    "./pitch-palette": "./src/pitch-palette.ts",
+    "./seating": "./src/seating.ts",
+    "./session": "./src/session.ts",
+    "./stats": "./src/stats.ts",
+    "./team-chart": "./src/team-chart.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

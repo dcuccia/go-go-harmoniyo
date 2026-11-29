@@ -1,8 +1,8 @@
-import type { Chart } from '../core/chart';
-import type { Grade, ScoreState } from '../core/judge';
+import type { Chart } from '@gogoharmoniyo/core/chart';
+import type { Grade, ScoreState } from '@gogoharmoniyo/core/judge';
 import { keyLabel, laneKeys } from '../input/keyboard';
-import { isAccidental, pitchColor } from '../../../shared/pitch-palette';
-import type { Mode, Offsets } from '../game/session';
+import { isAccidental, pitchColor } from '@gogoharmoniyo/core/pitch-palette';
+import type { Mode, Offsets } from '@gogoharmoniyo/core/session';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
 

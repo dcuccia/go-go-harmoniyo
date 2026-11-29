@@ -1,8 +1,8 @@
 // Per-ringer overlays on each highway column: player name, bell (note) names under the strike
 // targets, a judgement pop and live per-player accuracy. The team score/streak HUD is S4's Hud.
-import type { Grade } from '../../s4-web-host/src/core/judge';
+import type { Grade } from '@gogoharmoniyo/core/judge';
 import type { MultiHighway } from './multi-highway';
-import type { TeamChart } from './team-chart';
+import type { TeamChart } from '@gogoharmoniyo/core/team-chart';
 
 export interface PlayerStats {
   name: string;

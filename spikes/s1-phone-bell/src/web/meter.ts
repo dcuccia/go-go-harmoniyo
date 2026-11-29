@@ -1,5 +1,5 @@
-import { analyzeOnsets, encodeWav } from '../core/onsets.ts';
-import { fmt } from '../core/stats.ts';
+import { analyzeOnsets, encodeWav } from '@gogoharmoniyo/sensing/onsets';
+import { fmt } from '@gogoharmoniyo/sensing/stats';
 import { audio, TEST_BEEP_HZ } from './audio.ts';
 import { deviceId, HgpClient } from './hgp-client.ts';
 

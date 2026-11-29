@@ -27,6 +27,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@gogoharmoniyo/core": "0.0.0",
     "@gogoharmoniyo/hgp": "0.0.0",
     "three": "^0.170.0"
   },
