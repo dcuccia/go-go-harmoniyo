@@ -92,7 +92,8 @@ Checklist:
 
 **Songs:** public-domain melodies are fine only if the specific *file or arrangement* is free to
 use too. Record the source and license per file. No copyrighted songs, arrangements or ripped
-audio.
+audio. See [Add a song: source, charts, and backing](docs/song-workflow.md) for the workflow
+from edition verification through playtesting and release.
 
 For historical compositions, follow [ADR-0008](docs/decisions/0008-assets-ip-and-attribution.md):
 
