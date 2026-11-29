@@ -1,4 +1,4 @@
-import type { S5Chart, S5Part } from '../team-chart';
+import type { S5Chart, S5Part } from '@gogoharmoniyo/core/team-chart';
 
 export type PreviewForm = 'short' | 'full';
 export type PreviewVoice = 'harp' | 'bass' | 'pad';

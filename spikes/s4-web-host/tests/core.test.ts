@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
-import { parseMidi } from '../src/core/midi';
-import { chartFromMidi } from '../src/core/chart';
-import { Judge, isJudgement } from '../src/core/judge';
+import { parseMidi } from '@gogoharmoniyo/core/midi';
+import { chartFromMidi } from '@gogoharmoniyo/core/chart';
+import { Judge, isJudgement } from '@gogoharmoniyo/core/judge';
 
 const root = join(__dirname, '..');
 execFileSync(process.execPath, [join(root, 'scripts', 'make-song.mjs')]);

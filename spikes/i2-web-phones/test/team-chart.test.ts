@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { buildTeamChart, CHART_FORMAT, findPart, GUIDE_VELOCITY, isChartFormat, shortestIoiMs, type S5Chart, type S5Part } from '../src/team-chart';
+import { buildTeamChart, CHART_FORMAT, findPart, GUIDE_VELOCITY, isChartFormat, shortestIoiMs, type S5Chart, type S5Part } from '@gogoharmoniyo/core/team-chart';
 import { scaleChart } from '../src/speed';
-import { pitchColor } from '../../shared/pitch-palette';
+import { pitchColor } from '@gogoharmoniyo/core/pitch-palette';
 
 function fixture(): S5Chart {
   const bells = ['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5'].map((id, i) => ({ id, midi: [60, 62, 64, 65, 67, 69, 71, 72][i] }));

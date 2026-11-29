@@ -3,9 +3,9 @@ import { test } from 'node:test';
 import { ClockSync, samplePoint } from '@gogoharmoniyo/hgp';
 import { quantile } from '@gogoharmoniyo/hgp/quantile';
 import { DEFAULT_BELLS } from '../src/core/bells.ts';
-import { matchNearest } from '../src/core/match.ts';
-import { summarize } from '../src/core/stats.ts';
-import { isAccidental, pitchColor } from '../../shared/pitch-palette.ts';
+import { matchNearest } from '@gogoharmoniyo/sensing/match';
+import { summarize } from '@gogoharmoniyo/sensing/stats';
+import { isAccidental, pitchColor } from '@gogoharmoniyo/core/pitch-palette';
 
 test('default bells are coloured by pitch class (same letter, same colour, any octave)', () => {
   for (const b of DEFAULT_BELLS) assert.equal(b.color, pitchColor(b.midi));

@@ -17,6 +17,7 @@
     "bench": "node scripts/bench.mjs"
   },
   "dependencies": {
+    "@gogoharmoniyo/core": "0.0.0",
     "three": "^0.170.0"
   },
   "devDependencies": {

@@ -1,4 +1,4 @@
-import type { Difficulty } from './team-chart';
+import type { Difficulty } from '@gogoharmoniyo/core/team-chart';
 
 export const difficultyLabels = {
   'super-easy': 'Super easy',

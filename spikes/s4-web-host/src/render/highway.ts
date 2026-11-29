@@ -4,10 +4,10 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import type { Chart, ChartNote } from '../core/chart';
-import type { Grade } from '../core/judge';
+import type { Chart, ChartNote } from '@gogoharmoniyo/core/chart';
+import type { Grade } from '@gogoharmoniyo/core/judge';
 import { makeGlowTexture, Particles, Snow } from './fx';
-import { isAccidental, pitchColor, STAGE_BACKGROUND } from '../../../shared/pitch-palette';
+import { isAccidental, pitchColor, STAGE_BACKGROUND } from '@gogoharmoniyo/core/pitch-palette';
 
 const MAX_LANES = 8;
 /** Ring outline on sharps/flats (strike target and gems), so colour is never the only cue. */

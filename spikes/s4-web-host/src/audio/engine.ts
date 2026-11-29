@@ -1,4 +1,4 @@
-import { pitchToHz } from '../core/chart';
+import { pitchToHz } from '@gogoharmoniyo/core/chart';
 import { renderBell, renderImpulse } from './bell';
 import { AudioClock } from './clock';
 

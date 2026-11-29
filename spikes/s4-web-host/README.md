@@ -41,12 +41,13 @@ Other scripts:
 
 ## Layout
 
+The MIDI parser, chart, judge, stats, session and input contracts now live in
+[`packages/core`](../../packages/core/). The original prototype is at `spike/s4-web-host`.
+
 ```
-src/core/     engine-agnostic TS (no DOM): midi.ts, chart.ts, judge.ts, stats.ts   ← shared-core candidate
-src/input/    GestureEvent/InputSource (HGP-shaped), keyboard.ts, hgp.ts (stub + min-RTT clock mapper)
+src/input/    keyboard.ts, hgp.ts (stub + min-RTT clock mapper)
 src/audio/    bell.ts (additive handbell synth), clock.ts (AudioContext ↔ performance.now), engine.ts
 src/render/   highway.ts (Three.js scene, shader highway, instanced bells, bloom), fx.ts (particles, snow)
-src/game/     session.ts (scheduling, judging, autoplay, metrics)
 src/ui/       hud.ts (DOM HUD)
 scripts/      make-song.mjs, bench.mjs, capture-gif.mjs
 ```

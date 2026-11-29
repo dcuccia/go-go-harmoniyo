@@ -1,4 +1,5 @@
 // Deterministic accompaniment on the same beat grid the host schedules with the bells.
+import type { BellNote } from '@gogoharmoniyo/core/team-chart';
 import { ending } from './flourishes';
 import { phrases } from './phrases';
 import { resolveStyle, type PadTone, type StylePreset } from './styles';
@@ -18,12 +19,6 @@ export interface BackingEvent {
   tone?: PadTone;
 }
 
-export interface BellNote {
-  time: number;
-  dur: number;
-  midi: number;
-  role?: 'melody' | 'bass' | 'inner';
-}
 export interface Exclusions {
   bass: { start: number; end: number }[];
   inner: { start: number; end: number; pc: number }[];

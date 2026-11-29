@@ -1,0 +1,68 @@
+{
+  "description": "Two active lanes share a streak while an unplayed part is handled by the host. A roughly 60 ms late ring can hit; a stray does not break the streak, but a missed note does.",
+  "chart": {
+    "title": "Two-ringer judge fixture",
+    "lanes": [
+      { "index": 0, "pitch": 72, "name": "C5" },
+      { "index": 1, "pitch": 76, "name": "E5" }
+    ],
+    "notes": [
+      { "id": 0, "lane": 0, "time": 0.5, "pitch": 72, "velocity": 100 },
+      { "id": 1, "lane": 1, "time": 1.0, "pitch": 76, "velocity": 100 },
+      { "id": 2, "lane": 0, "time": 1.5, "pitch": 72, "velocity": 100 },
+      { "id": 3, "lane": 1, "time": 2.0, "pitch": 76, "velocity": 100 },
+      { "id": 4, "lane": 0, "time": 2.5, "pitch": 72, "velocity": 100 },
+      { "id": 5, "lane": 1, "time": 3.0, "pitch": 76, "velocity": 100 },
+      { "id": 6, "lane": 0, "time": 3.5, "pitch": 72, "velocity": 100 },
+      { "id": 7, "lane": 1, "time": 4.0, "pitch": 76, "velocity": 100 },
+      { "id": 8, "lane": 0, "time": 4.5, "pitch": 72, "velocity": 100 },
+      { "id": 9, "lane": 1, "time": 5.0, "pitch": 76, "velocity": 100 }
+    ],
+    "backing": [{ "time": 2.0, "pitch": 79, "velocity": 100 }],
+    "beatTimes": [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5],
+    "beatsPerBar": 4,
+    "bpm": 120,
+    "duration": 5.5,
+    "droppedPitches": []
+  },
+  "steps": [
+    { "ring": { "lane": 0, "time": 0.50 } },
+    { "ring": { "lane": 1, "time": 1.06 } },
+    { "ring": { "lane": 0, "time": 1.49 } },
+    { "ring": { "lane": 1, "time": 2.12 } },
+    { "ring": { "lane": 0, "time": 2.25 } },
+    { "ring": { "lane": 0, "time": 2.56 } },
+    { "ring": { "lane": 1, "time": 3.02 } },
+    { "ring": { "lane": 0, "time": 3.56 } },
+    { "ring": { "lane": 1, "time": 4.06 } },
+    { "sweep": 4.75 },
+    { "ring": { "lane": 1, "time": 5.00 } },
+    { "sweep": 5.50 }
+  ],
+  "expected": {
+    "verdicts": [
+      { "lane": 0, "time": 0.50, "noteId": 0, "grade": "perfect", "offset": 0.00 },
+      { "lane": 1, "time": 1.06, "noteId": 1, "grade": "great", "offset": 0.06 },
+      { "lane": 0, "time": 1.49, "noteId": 2, "grade": "perfect", "offset": -0.01 },
+      { "lane": 1, "time": 2.12, "noteId": 3, "grade": "good", "offset": 0.12 },
+      { "lane": 0, "time": 2.25 },
+      { "lane": 0, "time": 2.56, "noteId": 4, "grade": "great", "offset": 0.06 },
+      { "lane": 1, "time": 3.02, "noteId": 5, "grade": "perfect", "offset": 0.02 },
+      { "lane": 0, "time": 3.56, "noteId": 6, "grade": "great", "offset": 0.06 },
+      { "lane": 1, "time": 4.06, "noteId": 7, "grade": "great", "offset": 0.06 },
+      { "lane": 0, "time": 4.75, "noteId": 8, "grade": "miss", "offset": 0.25 },
+      { "lane": 1, "time": 5.00, "noteId": 9, "grade": "perfect", "offset": 0.00 }
+    ],
+    "team": {
+      "score": 790,
+      "streak": 1,
+      "maxStreak": 8,
+      "multiplier": 1,
+      "counts": { "perfect": 4, "great": 4, "good": 1, "miss": 1 },
+      "strays": 1,
+      "judged": 10,
+      "total": 10
+    },
+    "accuracy": 0.72
+  }
+}

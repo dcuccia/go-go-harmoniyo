@@ -1,4 +1,5 @@
-import type { Chord, HarmonyChart, S5Beat, S5Harmony } from './timeline';
+import type { S5Beat, S5Harmony } from '@gogoharmoniyo/core/team-chart';
+import type { Chord, HarmonyChart } from './timeline';
 
 type Harmony = Pick<Chord, 'symbol' | 'root' | 'bass' | 'tones'>;
 const pc = (n: number): number => ((n % 12) + 12) % 12;

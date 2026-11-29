@@ -166,7 +166,7 @@
       "credit": false,
       "review": {
         "status": "pending",
-        "notes": "Rendered by tools/design/palette-check.mjs --sheet (headless Chrome) from docs/design/pitch-class-palette.json: coloured circles with note names, system UI font, no third-party content. Owner to confirm CC BY 4.0 like the UI captures (#12)."
+        "notes": "Rendered by tools/design/palette-check.mjs --sheet (headless Chrome) from the tokens now at packages/core/src/pitch-class-palette.json: coloured circles with note names, system UI font, no third-party content. Owner to confirm CC BY 4.0 like the UI captures (#12)."
       }
     },
     {

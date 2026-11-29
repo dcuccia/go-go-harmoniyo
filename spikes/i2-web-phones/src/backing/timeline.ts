@@ -1,36 +1,9 @@
 // S5 chart `harmony` block (format 0.2) → a timed chord/beat timeline, plus count-in clicks.
 // Pure logic: no DOM or audio. Times are song seconds (0 = first note of the chart), the same
 // timeline the judge and the highways use.
+import type { S5Harmony } from '@gogoharmoniyo/core/team-chart';
 import { scoreCorrections } from './score-corrections';
 
-/** Chord symbol as written by the S5 pipeline (pitch classes, 0 = C). */
-export interface S5Chord {
-  tick: number;
-  time: number;
-  dur: number;
-  durSec?: number;
-  symbol: string;
-  root: number;
-  bass?: number;
-  tones: number[];
-}
-export interface S5Beat {
-  tick: number;
-  time: number;
-  bar: number;
-  beat: number;
-  div?: number;
-  strong?: boolean;
-  chord: number | null;
-  /** Format 0.3+: index into the chart's form sections. */
-  section?: number;
-}
-export interface S5Harmony {
-  source: 'lead-sheet' | 'inferred';
-  style?: string;
-  chords: S5Chord[];
-  beats: S5Beat[];
-}
 /** The parts of an S5 chart the backing reads (structurally compatible with team-chart's S5Chart). */
 export interface HarmonyChart {
   song?: { id?: string };

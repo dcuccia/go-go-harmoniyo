@@ -1,8 +1,8 @@
 import { isSensitivity, type Bell, type DetectMode, type Parts, type Sensitivity, type SoundMode } from '@gogoharmoniyo/hgp';
 import { DEFAULT_BELLS, midiToHz } from '../core/bells.ts';
-import { isAccidental } from '../../../shared/pitch-palette.ts';
-import { ImpactDetector } from '../core/impact-detector.ts';
-import { expectedIoi, learnAxis, RingDetector, type MotionSample, type StrikeEvent, type Vec3 } from '../core/ring-detector.ts';
+import { isAccidental } from '@gogoharmoniyo/core/pitch-palette';
+import { ImpactDetector } from '@gogoharmoniyo/sensing/impact-detector';
+import { expectedIoi, learnAxis, RingDetector, type MotionSample, type StrikeEvent, type Vec3 } from '@gogoharmoniyo/sensing/ring-detector';
 import { bell as playBell, click, perfToCtx, testBeep, unlockAudio } from './audio.ts';
 import { blockMultiTouch, forgetTyping } from './forget-typing.ts';
 import { deviceId, HgpClient } from './hgp-client.ts';

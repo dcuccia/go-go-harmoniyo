@@ -1,5 +1,5 @@
-import type { MotionSample } from '../core/ring-detector.ts';
-import { summarize } from '../core/stats.ts';
+import type { MotionSample } from '@gogoharmoniyo/sensing/ring-detector';
+import { summarize } from '@gogoharmoniyo/sensing/stats';
 
 export type MotionApi = 'devicemotion' | 'generic-sensor';
 

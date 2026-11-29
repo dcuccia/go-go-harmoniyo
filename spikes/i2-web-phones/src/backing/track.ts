@@ -1,7 +1,8 @@
 // One backing track for one play-through: generated events + count-in, wrapped as Session
 // `extraEvents` so they are scheduled on the AudioContext clock with the chart (one timeline:
 // no drift between backing, bells, highways and judging).
-import { exclusionsFrom, generateBacking, resolveStyle, scaleEvents, type BackingEvent, type BellNote, type StylePreset } from './patterns';
+import type { BellNote } from '@gogoharmoniyo/core/team-chart';
+import { exclusionsFrom, generateBacking, resolveStyle, scaleEvents, type BackingEvent, type StylePreset } from './patterns';
 import { phrases, type Phrase } from './phrases';
 import type { PreviewEvent } from './preview-score';
 import { BackingSynth } from './synth';

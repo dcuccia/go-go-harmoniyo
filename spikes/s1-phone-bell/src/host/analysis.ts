@@ -1,5 +1,5 @@
-import { matchNearest } from '../core/match.ts';
-import { centeredAbs, fmt, summarize, type Summary } from '../core/stats.ts';
+import { matchNearest } from '@gogoharmoniyo/sensing/match';
+import { centeredAbs, fmt, summarize, type Summary } from '@gogoharmoniyo/sensing/stats';
 
 export interface LoggedGesture {
   deviceId: string;

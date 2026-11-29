@@ -1,6 +1,6 @@
 import { loadHarp, prepareRecordedBacking } from '../../i2-web-phones/src/backing/preview-player';
 import type { PreviewForm } from '../../i2-web-phones/src/backing/preview-score';
-import type { S5Chart, S5Part } from '../../i2-web-phones/src/team-chart';
+import type { S5Chart, S5Part } from '@gogoharmoniyo/core/team-chart';
 
 declare const __S9_HARP_BANK__: { version: string; notes: string[] };
 

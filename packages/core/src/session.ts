@@ -1,18 +1,48 @@
-import type { Chart } from '../core/chart';
-import { Judge, isJudgement, type Grade, type Judgement, type StrayRing } from '../core/judge';
-import { Samples, roundSummary, round } from '../core/stats';
-import type { AudioEngine } from '../audio/engine';
-import type { HighwayRenderer } from '../render/highway';
-import type { GestureEvent, InputSource } from '../input/types';
-import type { Hud } from '../ui/hud';
+import type { Chart } from './chart';
+import { Judge, isJudgement, type Grade, type Judgement, type ScoreState, type StrayRing } from './judge';
+import { Samples, roundSummary, round, type Summary } from './stats';
+import type { GestureEvent, InputSource } from './input';
 
 export type Mode = 'play' | 'autoplay' | 'calibrate';
 
+export interface SessionAudio {
+  readonly ctx: { readonly currentTime: number };
+  readonly clock: {
+    update(): void;
+    contextTimeAt(hostTimeMs: number): number;
+    readonly jitterMs: { summary(): Summary };
+    readonly naiveDeltaMs: { summary(): Summary };
+    driftPpm(): number;
+  };
+  prepare(pitches: Iterable<number>): void;
+  bell(pitch: number, when: number, gain: number, pan: number): void;
+  click(when: number, accent: boolean): void;
+  info(): Record<string, number | string | boolean>;
+}
+
 /** What a session needs from a renderer (a single highway, or a composite of several). */
-export type SessionRenderer = Pick<HighwayRenderer, 'setChart' | 'press' | 'hit' | 'miss' | 'setFire' | 'frame' | 'bufferSize' | 'gpu'>;
-export type SessionHud = Pick<Hud, 'reset' | 'judgement' | 'update'>;
+export interface SessionRenderer {
+  setChart(chart: Chart): void;
+  press(lane: number): void;
+  hit(noteId: number, lane: number, grade: Grade): void;
+  miss(noteId: number, lane: number): void;
+  setFire(level: number): void;
+  frame(songTime: number, dt: number, wall: number): void;
+  readonly bufferSize: { width: number; height: number };
+  readonly gpu: string;
+}
+
+export interface SessionHud {
+  reset(chart: Chart, mode: Mode): void;
+  judgement(grade: Grade | 'stray' | 'tap', offsetMs?: number): void;
+  update(state: ScoreState, accuracy: number, songTime: number, duration: number, offsets: Offsets): void;
+}
 
 export interface SessionOptions {
+  /** Current host time on the same monotonic timeline as input timestamps and frame callbacks. */
+  nowMs: () => number;
+  /** Current host device pixel ratio, used only in the metrics report. */
+  devicePixelRatio: () => number;
   /** Play the bell on the host when a player rings (default true). Off when phones sound locally. */
   hostRingSound?: boolean;
   /**
@@ -92,12 +122,12 @@ export class Session {
   constructor(
     readonly mode: Mode,
     readonly chart: Chart,
-    private readonly audio: AudioEngine,
+    private readonly audio: SessionAudio,
     private readonly renderer: SessionRenderer,
     private readonly hud: SessionHud,
     private readonly sources: InputSource[],
     readonly offsets: Offsets,
-    private readonly opts: SessionOptions = {},
+    private readonly opts: SessionOptions,
   ) {
     this.judge = new Judge(chart.notes, chart.lanes.length);
     this.missGraceMs = opts.missGraceMs ?? 0;
@@ -164,7 +194,7 @@ export class Session {
         this.hud.judgement('stray');
       }
     }
-    const now = performance.now();
+    const now = this.opts.nowMs();
     this.m.dispatchMs.push(e.receivedAtMs - e.hostTimeMs);
     this.m.judgeMs.push(now - e.hostTimeMs);
     this.pendingInputTimes.push(e.hostTimeMs);
@@ -172,7 +202,7 @@ export class Session {
 
   /** Called from requestAnimationFrame. */
   frame(rafTs: number): void {
-    const cpu0 = performance.now();
+    const cpu0 = this.opts.nowMs();
     for (const t of this.pendingInputTimes) this.m.toFrameMs.push(cpu0 - t);
     this.pendingInputTimes.length = 0;
 
@@ -231,7 +261,7 @@ export class Session {
     this.renderer.setFire(this.mode !== 'calibrate' && s.multiplier >= this.judge.maxMultiplier ? 1 : 0);
     this.renderer.frame(songDisplay, Math.min(dtMs, 100) / 1000, rafTs / 1000);
     this.hud.update(s, this.judge.accuracySoFar(), songDisplay, this.chart.duration, this.offsets);
-    if (this.frameCount > 30) this.m.cpuMs.push(performance.now() - cpu0);
+    if (this.frameCount > 30) this.m.cpuMs.push(this.opts.nowMs() - cpu0);
 
     if (!this.finished && songNow > this.chart.duration + 1.5) {
       this.finished = true;
@@ -283,7 +313,7 @@ export class Session {
         eventToNextFrameMs: roundSummary(this.m.toFrameMs.summary()),
         hitOffsetMs: roundSummary(this.m.hitOffsetMs.summary()),
       },
-      render: { width: size.width, height: size.height, gpu: this.renderer.gpu, dpr: window.devicePixelRatio },
+      render: { width: size.width, height: size.height, gpu: this.renderer.gpu, dpr: this.opts.devicePixelRatio() },
       audio: this.audio.info(),
       frameEstimateMs: round(this.frameEst, 2),
     };

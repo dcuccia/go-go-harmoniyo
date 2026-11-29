@@ -195,7 +195,7 @@ repository "MIT" in a way that hides them.
 - Copyright: 2026 David Cuccia and Go Go HarmoniYo contributors
 - License: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (`CC-BY-4.0`)
 - Modifications: none
-- Review: pending. Rendered by tools/design/palette-check.mjs --sheet (headless Chrome) from docs/design/pitch-class-palette.json: coloured circles with note names, system UI font, no third-party content. Owner to confirm CC BY 4.0 like the UI captures (#12).
+- Review: pending. Rendered by tools/design/palette-check.mjs --sheet (headless Chrome) from the tokens now at packages/core/src/pitch-class-palette.json: coloured circles with note names, system UI font, no third-party content. Owner to confirm CC BY 4.0 like the UI captures (#12).
 
 ### s5-jingle-bells-abc
 
@@ -991,7 +991,7 @@ repository "MIT" in a way that hides them.
 - s6-candidate-lead-sheets: candidate awaiting the human resemblance review (required before promotion; ADR-0011)
 - s6-amt-accompaniments: candidate awaiting the human resemblance review (required before promotion; ADR-0011)
 - s6-blind-listening-previews: candidate awaiting the human resemblance review (required before promotion; ADR-0011)
-- pitch-class-palette-sheet: review pending (Rendered by tools/design/palette-check.mjs --sheet (headless Chrome) from docs/design/pitch-class-palette.json: coloured circles with note names, system UI font, no third-party content. Owner to confirm CC BY 4.0 like the UI captures (#12).)
+- pitch-class-palette-sheet: review pending (Rendered by tools/design/palette-check.mjs --sheet (headless Chrome) from the tokens now at packages/core/src/pitch-class-palette.json: coloured circles with note names, system UI font, no third-party content. Owner to confirm CC BY 4.0 like the UI captures (#12).)
 - s5-jingle-bells-abc: review pending (Proofread against a public-domain edition (S5 report).)
 - s5-joy-to-the-world-abc: review pending (Proofread against a public-domain edition (S5 report).)
 - s5-silent-night-abc: review pending (Proofread against a public-domain edition (S5 report).)

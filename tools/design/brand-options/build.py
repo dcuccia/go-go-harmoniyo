@@ -27,7 +27,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "docs" / "design" / "brand-options"
 FONTS = OUT / "fonts"
-PALETTE = json.loads((ROOT / "docs" / "design" / "pitch-class-palette.json").read_text("utf-8"))
+PALETTE = json.loads((ROOT / "packages" / "core" / "src" / "pitch-class-palette.json").read_text("utf-8"))
 PC = {p["token"]: p["hex"] for p in PALETTE["pitchClasses"]}
 NOTE = {p["name"].split("/")[0]: p["hex"] for p in PALETTE["pitchClasses"]}
 FIFTHS = ["C", "G", "D", "A", "E", "B", "F#", "C#", "G#", "D#", "A#", "F"]

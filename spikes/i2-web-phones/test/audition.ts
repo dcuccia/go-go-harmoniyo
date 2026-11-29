@@ -3,7 +3,7 @@ import { renderBell } from '../../s4-web-host/src/audio/bell';
 import { generateBacking, type BackingEvent } from '../src/backing/patterns';
 import { BackingSynth } from '../src/backing/synth';
 import { backingTimeline } from '../src/backing/timeline';
-import { findPart, type S5Chart } from '../src/team-chart';
+import { findPart, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 const RATE = 48000;
 const SAMPLE_RATE = 24000;

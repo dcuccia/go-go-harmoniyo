@@ -1,10 +1,44 @@
 // S5 chart part → one S4 `Chart` with every active ringer's lanes side by side (global lanes),
 // plus the per-ringer layout used by the multi-highway renderer, the phones and the HUD.
 // Pure logic: no DOM, audio or network.
-import type { BackingNote, Chart, ChartNote, Lane } from '../../s4-web-host/src/core/chart';
-import { isAccidental, pitchColor } from '../../shared/pitch-palette';
-import type { BellNote } from './backing/patterns';
-import type { S5Harmony } from './backing/timeline';
+import type { BackingNote, Chart, ChartNote, Lane } from './chart';
+import { isAccidental, pitchColor } from './pitch-palette';
+
+export interface BellNote {
+  time: number;
+  dur: number;
+  midi: number;
+  role?: 'melody' | 'bass' | 'inner';
+}
+
+/** Chord symbol as written by the S5 pipeline (pitch classes, 0 = C). */
+export interface S5Chord {
+  tick: number;
+  time: number;
+  dur: number;
+  durSec?: number;
+  symbol: string;
+  root: number;
+  bass?: number;
+  tones: number[];
+}
+export interface S5Beat {
+  tick: number;
+  time: number;
+  bar: number;
+  beat: number;
+  div?: number;
+  strong?: boolean;
+  chord: number | null;
+  /** Format 0.3+: index into the chart's form sections. */
+  section?: number;
+}
+export interface S5Harmony {
+  source: 'lead-sheet' | 'inferred';
+  style?: string;
+  chords: S5Chord[];
+  beats: S5Beat[];
+}
 
 // ── S5 chart format (subset we read; see spikes/s5-chart-pipeline/schema/chart.schema.json) ──
 export type Difficulty = 'super-easy' | 'easy' | 'medium' | 'hard' | 'expert';

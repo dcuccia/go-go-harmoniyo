@@ -4,7 +4,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { isAbsolute, join, relative, resolve } from 'node:path';
 import { protectBells, scoreEvents } from '../../../i2-web-phones/src/backing/preview-score.ts';
 import { harpSample, HARP_SAMPLES } from '../../../i2-web-phones/src/backing/preview-samples.ts';
-import type { S5Chart } from '../../../i2-web-phones/src/team-chart.ts';
+import type { S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 const PREFIX = '/api/backing-preview';
 const FORMS = ['short', 'full'] as const;

@@ -6,7 +6,7 @@ import { BackingTrack, type Mixer } from '../src/backing/track';
 import type { SfxCue } from '../src/sfx/director';
 import { SfxSynth } from '../src/sfx/synth';
 import { scaleChart } from '../src/speed';
-import { findPart, partBellNotes, type S5Chart } from '../src/team-chart';
+import { findPart, partBellNotes, type S5Chart } from '@gogoharmoniyo/core/team-chart';
 
 const SR = 48000;
 

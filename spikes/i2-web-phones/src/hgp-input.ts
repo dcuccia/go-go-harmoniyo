@@ -2,7 +2,7 @@
 // page's performance.now() timeline, using the phone's *source* timestamp mapped through two
 // clock syncs (phone→host on the phone, host→page here). Arrival time is never used for judging
 // (ADR-0002); unsynced rings are counted and dropped.
-import type { GestureSink, InputSource } from '../../s4-web-host/src/input/types';
+import type { GestureSink, InputSource } from '@gogoharmoniyo/core/input';
 import type { HgpLink, RingEvent } from './hgp-link';
 
 export interface HgpInputStats {

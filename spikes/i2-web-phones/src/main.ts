@@ -1,22 +1,22 @@
 import '../../s4-web-host/src/style.css';
 import './style.css';
 import { AudioEngine } from '../../s4-web-host/src/audio/engine';
-import { isJudgement } from '../../s4-web-host/src/core/judge';
-import { round } from '../../s4-web-host/src/core/stats';
-import { Session, type Mode, type Offsets, type SessionHud, type SessionResult } from '../../s4-web-host/src/game/session';
+import { isJudgement } from '@gogoharmoniyo/core/judge';
+import { round } from '@gogoharmoniyo/core/stats';
+import { Session, type Mode, type Offsets, type SessionHud, type SessionResult } from '@gogoharmoniyo/core/session';
 import { KeyboardSource } from '../../s4-web-host/src/input/keyboard';
-import type { InputSource } from '../../s4-web-host/src/input/types';
+import type { InputSource } from '@gogoharmoniyo/core/input';
 import { Hud } from '../../s4-web-host/src/ui/hud';
 import type { PartCard as PartCardMsg, Sensitivity, SoundMode } from '@gogoharmoniyo/hgp';
 import { HgpInputSource } from './hgp-input';
 import { defaultHgpUrl, HgpLink, type LobbyParts, type PhoneInfo } from './hgp-link';
 import { MultiHighway } from './multi-highway';
-import { ARRANGEMENTS, buildTeamChart, findPart, isChartFormat, partBellNotes, shortestIoiMs, type Arrangement, type Difficulty, type S5Chart, type S5Part, type TeamChart } from './team-chart';
-import { partCards, type PartCard } from './parts';
-import { KEYBOARD, Seating, seededRng, TV } from './seating';
+import { ARRANGEMENTS, buildTeamChart, findPart, isChartFormat, partBellNotes, shortestIoiMs, type Arrangement, type Difficulty, type S5Chart, type S5Part, type TeamChart } from '@gogoharmoniyo/core/team-chart';
+import { partCards, type PartCard } from '@gogoharmoniyo/core/parts';
+import { KEYBOARD, Seating, seededRng, TV } from '@gogoharmoniyo/core/seating';
 import { SeatingView, type PlayerView } from './seating-view';
 import { accuracyOf, newStats, TeamHud, type PlayerStats } from './team-hud';
-import { isAccidental } from '../../shared/pitch-palette';
+import { isAccidental } from '@gogoharmoniyo/core/pitch-palette';
 import { BackingTrack, DEFAULT_BACKING, type BackingSettings, type TrackPreview } from './backing/track';
 import { backingTimeline } from './backing/timeline';
 import { describe as describeBacking } from './backing/patterns';
@@ -993,7 +993,11 @@ function beginRound(request: RoundRequest, config: RoundSelection, s5: S5Chart, 
   const hostRingSound = soundMode !== 'device';
   // Groove + pad from the chart's chords; bass/inner bells of this part are left out of it.
   backing = new BackingTrack(audio, s5, partBellNotes(s5, part), settings, { preview });
-  const s = new Session(mode, t.chart, audio, mh, sessionHud, sources, offsets, { hostRingSound, extraEvents: backing.scheduled(), leadIn: backing.leadIn, missGraceMs: missGrace() });
+  const s = new Session(mode, t.chart, audio, mh, sessionHud, sources, offsets, {
+    nowMs: () => performance.now(),
+    devicePixelRatio: () => window.devicePixelRatio,
+    hostRingSound, extraEvents: backing.scheduled(), leadIn: backing.leadIn, missGraceMs: missGrace(),
+  });
   players = t.ringers.map((r) => newStats(slotName(roundSeats[r.index], r.index), r.noteIds.length));
   // Performance SFX: streaks, multiplier, misses, perfect phrases (phrases from the backing's
   // chord timeline), applause at the end. Play mode only.

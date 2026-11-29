@@ -134,7 +134,7 @@ corner mark, the phone controller header, the TV lobby header, the mascot sketch
 - **Rationale:** our pitch-class palette is the logo: twelve notes in circle-of-fifths order around
   a bell, locked up with the name. The Y glows candlelight (D).
 - **Type:** Nunito Black (900), one line, with the mark in front.
-- **Colour:** the full palette ([tokens](../pitch-class-palette.json)) in circle-of-fifths order,
+- **Colour:** the full palette ([tokens](../../../packages/core/src/pitch-class-palette.json)) in circle-of-fifths order,
   C at the top; naturals are slightly larger dots than sharps/flats.
 - **Pros:** it uses a colour system that is ours and already in the product, and it teaches it;
   clean and professional; one-line lockup; stretches to editions; great from 48 to 512 px.
@@ -280,7 +280,7 @@ python tools/design/brand-options/gvamps.py
 node tools/licensing/attribution.mjs
 ```
 
-The script reads the palette from [`pitch-class-palette.json`](../pitch-class-palette.json) and the
+The script reads the palette from [`pitch-class-palette.json`](../../../packages/core/src/pitch-class-palette.json) and the
 fonts from [`fonts/`](fonts/). It rewrites every SVG, PNG and `metrics.json` here. Tested on Windows with Python 3.11, fontTools 4.60.1, uharfbuzz 0.57.0, Playwright 1.59.0 and
 headless Chromium 147. Output is deterministic for a given font set and Chromium version.
 

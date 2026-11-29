@@ -1,4 +1,4 @@
-import type { GestureSink, InputSource } from './types';
+import type { GestureSink, InputSource } from '@gogoharmoniyo/core/input';
 
 /** Home-row keys, left to right. Digits 1–8 are an alternative. */
 export const LANE_KEYS = ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'];
