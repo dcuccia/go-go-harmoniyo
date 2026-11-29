@@ -24,6 +24,8 @@
  *    shake ring (`bidirectional`); a small rebound right after a ring is rejected as a bounce.
  */
 
+import type { Sensitivity } from '@gogoharmoniyo/hgp';
+
 export interface MotionSample {
   /** Device timestamp, ms (performance.now() time origin). */
   t: number;
@@ -106,10 +108,6 @@ export const DEFAULT_RING_PARAMS: RingDetectorParams = {
   reverseWindowMs: 600,
   reverseRefMax: 450,
 };
-
-/** Per-phone ring sensitivity, set from the game lobby (HGP `assign.ring.sens`). */
-export type Sensitivity = 'normal' | 'quick';
-export const isSensitivity = (s: unknown): s is Sensitivity => s === 'normal' || s === 'quick';
 
 /** What the detector knows about the music around now (see adaptParams). */
 export interface RingContext {

@@ -1,4 +1,5 @@
-import { DEFAULT_BELLS, midiToHz, type Bell, type SoundMode } from '../core/hgp.ts';
+import type { Bell, SoundMode } from '@gogoharmoniyo/hgp';
+import { DEFAULT_BELLS, midiToHz } from '../core/bells.ts';
 import { audio, bell, testBeep, unlockAudio } from './audio.ts';
 import { HgpClient } from './hgp-client.ts';
 

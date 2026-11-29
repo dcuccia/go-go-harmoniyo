@@ -11,7 +11,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { matchNearest } from '../src/core/match.ts';
-import { DEFAULT_RING_PARAMS, isSensitivity, learnAxis, RingDetector, type RingContext, type MotionSample, type RingDetectorParams, type StrikeEvent } from '../src/core/ring-detector.ts';
+import { isSensitivity } from '@gogoharmoniyo/hgp';
+import { DEFAULT_RING_PARAMS, learnAxis, RingDetector, type RingContext, type MotionSample, type RingDetectorParams, type StrikeEvent } from '../src/core/ring-detector.ts';
 import { centeredAbs, fmt, summarize } from '../src/core/stats.ts';
 
 const { values: a, positionals } = parseArgs({

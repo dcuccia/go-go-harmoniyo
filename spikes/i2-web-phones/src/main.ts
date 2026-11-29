@@ -7,8 +7,7 @@ import { Session, type Mode, type Offsets, type SessionHud, type SessionResult }
 import { KeyboardSource } from '../../s4-web-host/src/input/keyboard';
 import type { InputSource } from '../../s4-web-host/src/input/types';
 import { Hud } from '../../s4-web-host/src/ui/hud';
-import type { SoundMode } from '../../s1-phone-bell/src/core/hgp.ts';
-import type { Sensitivity } from '../../s1-phone-bell/src/core/ring-detector.ts';
+import type { PartCard as PartCardMsg, Sensitivity, SoundMode } from '@gogoharmoniyo/hgp';
 import { HgpInputSource } from './hgp-input';
 import { defaultHgpUrl, HgpLink, type LobbyParts, type PhoneInfo } from './hgp-link';
 import { MultiHighway } from './multi-highway';
@@ -16,7 +15,6 @@ import { ARRANGEMENTS, buildTeamChart, findPart, isChartFormat, partBellNotes, s
 import { partCards, type PartCard } from './parts';
 import { KEYBOARD, Seating, seededRng, TV } from './seating';
 import { SeatingView, type PlayerView } from './seating-view';
-import type { PartCard as PartCardMsg } from '../../s1-phone-bell/src/core/hgp.ts';
 import { accuracyOf, newStats, TeamHud, type PlayerStats } from './team-hud';
 import { isAccidental } from '../../shared/pitch-palette';
 import { BackingTrack, DEFAULT_BACKING, type BackingSettings, type TrackPreview } from './backing/track';

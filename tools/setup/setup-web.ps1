@@ -47,7 +47,7 @@ $catalog = [ordered]@{
     # S5's build.mjs regenerates tracked charts/exports, so setup doesn't run it.
     's5-chart-pipeline' = @{ Build = $null; Smoke = @('test'); Inputs = @() }
     's4-web-host'       = @{ Build = 'build'; Smoke = @('test'); Inputs = @() }
-    'i2-web-phones'     = @{ Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('spikes/s4-web-host/src', 'spikes/s1-phone-bell/src', 'spikes/s5-chart-pipeline/charts', 'spikes/s5-chart-pipeline/src') }
+    'i2-web-phones'     = @{ Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('packages/hgp', 'spikes/s4-web-host/src', 'spikes/s1-phone-bell/src', 'spikes/s5-chart-pipeline/charts', 'spikes/s5-chart-pipeline/src') }
 }
 # Keep building the S4 reference host when I2 is selected.
 if ($Project -contains 'i2-web-phones' -and $Project -notcontains 's4-web-host') { $Project += 's4-web-host' }

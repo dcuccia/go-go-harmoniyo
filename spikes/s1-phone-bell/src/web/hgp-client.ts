@@ -1,6 +1,5 @@
+import { ClockSync, HGP_CLOSE_REPLACED, HGP_VERSION, parseMessage, type DeviceKind } from '@gogoharmoniyo/hgp';
 import { Backoff } from '../core/backoff.ts';
-import { ClockSync } from '../core/clock-sync.ts';
-import { HGP_CLOSE_REPLACED, HGP_VERSION, parseMessage, type DeviceKind } from '../core/hgp.ts';
 
 type Msg = Record<string, unknown> & { type: string };
 

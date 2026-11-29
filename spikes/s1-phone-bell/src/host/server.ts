@@ -27,7 +27,7 @@ import { parseArgs } from 'node:util';
 import QRCode from 'qrcode';
 import { generate as generateCert } from 'selfsigned';
 import { WebSocket, WebSocketServer } from 'ws';
-import { parseMessage, type TestKind } from '../core/hgp.ts';
+import { parseMessage, type TestKind } from '@gogoharmoniyo/hgp';
 import { HostSession, type HostConn, type HostDevice } from '../core/host-session.ts';
 import {
   analyzeClink,

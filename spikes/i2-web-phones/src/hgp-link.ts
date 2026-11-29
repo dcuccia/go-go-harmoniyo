@@ -1,10 +1,8 @@
 // Game page ↔ S1 host link. The game connects to the S1 Node host as a `dashboard` client over
-// WebSocket (same PC, so RTT ≈ 0.2 ms), runs S1's ClockSync against the host clock, receives
+// WebSocket (same PC, so RTT ≈ 0.2 ms), runs ClockSync against the host clock, receives
 // every phone's HGP gesture (relayed by the host with its source timestamp `th` in host time)
 // and sends bell assignments + note cues back through the host.
-import { ClockSync } from '../../s1-phone-bell/src/core/clock-sync.ts';
-import { HGP_VERSION, type Bell, type PartCard, type SoundMode } from '../../s1-phone-bell/src/core/hgp.ts';
-import type { Sensitivity } from '../../s1-phone-bell/src/core/ring-detector.ts';
+import { ClockSync, HGP_VERSION, type Assign, type Bell, type PartCard, type SoundMode } from '@gogoharmoniyo/hgp';
 
 export interface PhoneInfo {
   id: string;
@@ -225,7 +223,7 @@ export class HgpLink {
    * (`assign.ringer`, the field I1's YARG mode also uses; the phone then lays zones out as lanes),
    * plus ring-detection hints (`assign.ring`: Normal/Quick sensitivity, the part's shortest IOI).
    */
-  assign(deviceId: string, bells: Bell[], ringer?: { slot: number; title: string; song?: string }, ring?: { sens?: Sensitivity; ioi?: number }): void {
+  assign(deviceId: string, bells: Bell[], ringer?: Assign['ringer'], ring?: Assign['ring']): void {
     this.cmd({ cmd: 'assign-bells', deviceId, bells, ringer, ring });
   }
 

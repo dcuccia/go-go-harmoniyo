@@ -2,7 +2,7 @@
 // channels negotiated through the signalling relay. HgpClient (s1 controller) uses it unchanged via
 // setHgpSocketFactory; `fast` (the unreliable channel) is adopted as its direct link on open.
 import type { HgpSocket } from '../../s1-phone-bell/src/web/hgp-client.ts';
-import { parseMessage } from '../../s1-phone-bell/src/core/hgp.ts';
+import { parseMessage } from '@gogoharmoniyo/hgp';
 import { wsUrl } from './config.ts';
 import { iceConfig, routeOf } from './ice.ts';
 import { trialIce, trialProtocols } from './turn-trial.ts';

@@ -7,7 +7,8 @@ copied from GACJ/handbellmanager (GPL-3.0); only its approach was studied.
 
 | Path | What |
 |---|---|
-| `src/core/` | Engine-independent, DOM-free TypeScript: HGP v0 types, clock sync, ring + impact detectors, onset analysis, stats |
+| [`packages/hgp/`](../../packages/hgp/) | Shared HGP v0 types, frame parser and clock sync; the original S1 implementation is preserved at the `spike/s1-phone-bell` tag |
+| `src/core/` | Host session, bell defaults, ring + impact detectors, onset analysis and stats |
 | `src/host/` | Node host: HTTPS/WSS (+ optional WebRTC via `werift`), QR code, test orchestration, logging, analysis; `yarg.ts` = I1 YARG sidecar (`--yarg`) |
 | `src/web/` | Phone controller, PC dashboard, microphone latency meter (bundled by esbuild at start-up) |
 | `sim/` | Synthetic motion traces + Wi-Fi/clock model → `results/sim-results.md` (`npm run sim`) |

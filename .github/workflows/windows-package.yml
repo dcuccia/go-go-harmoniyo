@@ -18,6 +18,7 @@ on:
     paths:
       - 'package*.json'
       - 'tsconfig.base.json'
+      - 'packages/hgp/**'
       - 'tools/package/windows/**'
       - 'tools/licensing/**'
       - 'spikes/i2-web-phones/**'

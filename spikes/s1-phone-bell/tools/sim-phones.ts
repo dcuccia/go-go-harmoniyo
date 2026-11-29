@@ -11,7 +11,7 @@
 import { performance } from 'node:perf_hooks';
 import { parseArgs } from 'node:util';
 import { WebSocket } from 'ws';
-import { ClockSync } from '../src/core/clock-sync.ts';
+import { ClockSync } from '@gogoharmoniyo/hgp';
 import { gauss, rng } from '../sim/synth.ts';
 
 const { values: a } = parseArgs({
