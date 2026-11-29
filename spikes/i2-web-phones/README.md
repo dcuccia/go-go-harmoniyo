@@ -145,8 +145,8 @@ Please send back: the results JSON (*Copy JSON*), the host's `data/<session>/` f
 ### Start-up checks and troubleshooting
 
 `npm start` (repo root or this folder) runs `scripts/start.mjs`: it checks the setup, installs
-missing packages (`npm ci` in `spikes/s1-phone-bell`, `spikes/s4-web-host` and here, when
-`node_modules` is missing or older than `package-lock.json`), builds the game, then runs the S1
+missing packages (`npm ci` at the repo root when the workspace install is missing or older
+than the root lockfile), builds the game, then runs the S1
 host with `--game dist`. `npm run preflight` at the root (or `npm start -- --check`) runs only
 the checks and exits with 1 if something blocks the start. The checks only read the system; each
 problem prints a fix for you to run.
@@ -387,7 +387,8 @@ before, with no backing (the count-in then uses the first tempo and meter).
 | `npm run charts` | Regenerate `public/charts/` (full form) and `public/charts/short/` from S5: every arrangement and tier, 1–4 ringers; skipped when nothing changed (`-- --force`). `-- --key-change` adds the step up in the last verse (off by default; it can move more notes to the TV guide because phone pitch sets stay fixed). Use `-- --profile handbell --ringers 3,4,5` for the S5 defaults. URL: `?form=short`, `?parts=chord-split`, `?diff=super-easy`. |
 
 CI ([`.github/workflows/i2-web-phones.yml`](../../.github/workflows/i2-web-phones.yml)) runs on changes to
-this folder, S1, S4, S5, `spikes/shared` or the palette: `npm ci`, `typecheck`, `test`, `build`, the
+this folder, S1, S4, S5, `spikes/shared`, the palette or workspace config: root `npm ci`, then
+`typecheck`, `test`, `build`, the
 S4 and S5 unit tests, `e2e:seating`, `e2e:dropin` and `e2e:takeover`, plus `npm run e2e` in its own job (all gating; the timing
 e2e has gated since [#18](https://github.com/dcuccia/go-go-harmoniyo/issues/18)); the WebKit smoke
 test runs in an informational job (results in the job summary).

@@ -1,0 +1,51 @@
+name: product
+
+on:
+  pull_request:
+    paths: &product-paths
+      - 'package*.json'
+      - 'tsconfig.base.json'
+      - 'spikes/s1-phone-bell/**'
+      - 'spikes/s4-web-host/**'
+      - 'spikes/s5-chart-pipeline/**'
+      - 'spikes/i2-web-phones/**'
+      - 'spikes/s9-page-host/**'
+      - 'spikes/shared/**'
+      - 'docs/design/**'
+      - 'docs/decisions/0015-reviewed-s9-backing.md'
+      - 'attribution/register.json'
+      - '.github/workflows/product.yml'
+  push:
+    branches: [main]
+    paths: *product-paths
+  workflow_dispatch:
+    inputs:
+      reviewed_backing:
+        description: Validate the fixed ADR-0015 backing pack instead of the default procedural build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  workspace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      # Installs from the root lock and generates I2 charts before tests that consume them.
+      - name: S9 Worker build (dry run, no deployment)
+        env:
+          S9_REVIEWED_BACKING: ${{ inputs.reviewed_backing }}
+        run: |
+          backing=()
+          if [[ "$S9_REVIEWED_BACKING" == "true" ]]; then backing+=(--reviewed-backing); fi
+          npm run deploy:worker -w s9-page-host -- "${backing[@]}"
+      - run: npm run typecheck
+      - run: npm test

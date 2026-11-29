@@ -13,6 +13,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "test": "vitest run",
+    "typecheck": "tsc --noEmit",
     "bench": "node scripts/bench.mjs"
   },
   "dependencies": {

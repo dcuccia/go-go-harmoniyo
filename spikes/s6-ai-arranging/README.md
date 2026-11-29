@@ -22,7 +22,7 @@ CC0 AI provenance and a pending human review ([ADR-0008](../../docs/decisions/00
   process or Windows **User** environment. The token is never printed or logged; TLS
   verification is never disabled. The client wakes a sleeping node (Wake-on-LAN details cached
   from `/node/status` in `~/.cache/cuccia-ai/wake.json`, shared with cuccia-infra's Python helper).
-- Previews: `npm ci` in `spikes/i2-web-phones` (Vite + playwright-core) and Chrome or Edge.
+- Previews: root `npm ci` (I2 provides Vite + playwright-core) and Chrome or Edge.
 - AMT: Docker (container) or Python 3.11 with `torch`, `transformers`, `mido` and
   [`anticipation`](https://github.com/jthickstun/anticipation) at `af37397` (local run).
 

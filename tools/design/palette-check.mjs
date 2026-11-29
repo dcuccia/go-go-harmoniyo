@@ -5,7 +5,7 @@
 // a ringer's highway, under normal vision and simulated protanopia, deuteranopia and tritanopia
 // (Machado, Oliveira & Fernandes 2009, severity 1.0). Exit code 1 if a check fails.
 // --sheet renders a swatch sheet (normal + three simulations) with playwright-core from
-// spikes/s4-web-host (run `npm ci` there first) and a locally installed Chrome.
+// spikes/s4-web-host (run `npm ci` at the repo root first) and a locally installed Chrome.
 import { readFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';

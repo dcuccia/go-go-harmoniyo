@@ -26,9 +26,8 @@ a direct WebRTC link on the same Wi-Fi
 latency measurements below, run `npm start -- --lan-only` so every phone uses the LAN WebSocket.
 
 ```powershell
-cd spikes\s1-phone-bell
-npm install
-npm start
+npm ci
+npm start -w s1-phone-bell
 ```
 
 1. The dashboard opens at `http://127.0.0.1:8080/dashboard` and the terminal prints a QR code.

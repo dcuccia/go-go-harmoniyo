@@ -30,7 +30,7 @@ Requires **PowerShell 7** (`winget install Microsoft.PowerShell`) on **Windows 1
 | Step | Skipped when | Admin? |
 |---|---|---|
 | Node.js 22+ (`winget OpenJS.NodeJS.LTS`) | `node --version` ≥ 22 | Yes (MSI) |
-| `npm ci` per project | `node_modules` matches `package-lock.json` (SHA-256 stamp, or npm's hidden lockfile is newer) | No |
+| `npm ci` at the repo root | Root `node_modules` matches the root `package-lock.json` (SHA-256 stamp, or npm's hidden lockfile is newer) | No |
 | `npm run build` (S4, I2) | `dist/index.html` is newer than every tracked input. I2's inputs include the S1/S4/S5 code it imports | No |
 | Smoke test: `typecheck` + `test` per project | `-SkipSmoke` | No |
 
@@ -39,7 +39,8 @@ S5's `build.mjs` regenerates tracked chart files, so setup only runs its tests.
 
 Expected time:
 - Already set up: ~10 s (mostly the smoke tests).
-- Fresh PC with Node: ~1–2 min (`npm ci` for 3 projects, 2 builds).
+- Fresh PC with Node: one workspace `npm ci` and two builds. `-Project` selects the builds and
+  smoke tests, not the install.
 - Add a few minutes if Node itself must be installed.
 
 Then, at the repo root: `npm start`

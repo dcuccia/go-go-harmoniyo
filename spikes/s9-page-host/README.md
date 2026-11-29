@@ -45,9 +45,11 @@ Shared code extracted for this spike (behaviour unchanged for the Node host and 
 ## Run it
 
 ```powershell
-# once: the I2 game's generated inputs, and this spike's dependencies
-cd spikes/i2-web-phones; npm ci; npm run charts; npm run brand; cd ../s1-phone-bell; npm ci
-cd ../s9-page-host; npm ci
+# From the repo root: install the workspace and generate the I2 game's inputs.
+npm ci
+npm run charts -w i2-web-phones
+npm run brand -w i2-web-phones
+cd spikes\s9-page-host
 
 npm run build        # → dist/web (TV page at /, phone controller at /c/, legal/)
 npm run dev          # local signalling + static server on http://localhost:18960/

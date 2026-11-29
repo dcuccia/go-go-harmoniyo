@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { globToRegExp, repoRoot } from '../lib/common.mjs';
+import { workspaceDependencyScopes } from '../lib/npm-lock.mjs';
 import { validate } from '../lib/schema.mjs';
 import { idsOf, isAllowed, normalizeNpmLicense } from '../lib/spdx.mjs';
 
@@ -25,6 +26,29 @@ test('npm legacy license fields normalize to SPDX', () => {
   assert.equal(normalizeNpmLicense({ type: 'MIT' }), 'MIT');
   assert.equal(normalizeNpmLicense([{ type: 'MIT' }, { type: 'Apache-2.0' }]), 'MIT OR Apache-2.0');
   assert.equal(normalizeNpmLicense(undefined), null);
+});
+
+test('npm workspace scope follows hoisted and nested dependencies per consumer', () => {
+  const packages = {
+    'apps/server': { optionalDependencies: { engine: '*' } },
+    'apps/web': { devDependencies: { engine: '*' }, dependencies: { '@test/shared': '*' } },
+    'node_modules/@test/shared': { link: true, resolved: 'packages/shared' },
+    'packages/shared': { dependencies: { util: '*' }, devDependencies: { build: '*' } },
+    'node_modules/engine': { dependencies: { util: '*' } },
+    'apps/server/node_modules/engine': { dependencies: { util: '*' } },
+    'apps/server/node_modules/util': {},
+    'node_modules/util': {},
+    'node_modules/build': {},
+  };
+  assert.deepEqual(workspaceDependencyScopes(packages, 'apps/server'), new Map([
+    ['apps/server/node_modules/engine', 'optional'],
+    ['apps/server/node_modules/util', 'optional'],
+  ]));
+  assert.deepEqual(workspaceDependencyScopes(packages, 'apps/web'), new Map([
+    ['packages/shared', 'runtime'],
+    ['node_modules/util', 'runtime'],
+    ['node_modules/engine', 'dev'],
+  ]));
 });
 
 test('globs follow REUSE semantics: * stays in a folder, ** crosses folders', () => {

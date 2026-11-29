@@ -25,7 +25,7 @@ const cases = [
   { device: 'iPhone 13 landscape', viewport: { width: 568, height: 320 }, safe: { left: 32, right: 32, bottom: 21 } },
 ];
 
-const host = spawn(process.execPath, ['node_modules/tsx/dist/cli.mjs', 'src/host/server.ts', '--no-open', '--lan-only', '--no-https', '--http-port', String(port)], { cwd: s1, stdio: ['ignore', 'pipe', 'pipe'] });
+const host = spawn(process.execPath, ['--import', 'tsx', 'src/host/server.ts', '--no-open', '--lan-only', '--no-https', '--http-port', String(port)], { cwd: s1, stdio: ['ignore', 'pipe', 'pipe'] });
 let browser;
 try {
   await new Promise((resolve, reject) => {

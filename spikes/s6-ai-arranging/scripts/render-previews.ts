@@ -3,12 +3,12 @@
 // (melody bells + AMT accompaniment through the I2 synth voices). Headless Chrome renders with
 // OfflineAudioContext; clips are loudness-matched mono WAVs with shuffled letters.
 //   node scripts/render-previews.ts [--mock] [--ogg-python <python with soundfile>] [--songs deck-the-halls,the-holly-and-the-ivy] [--channel chrome]
-// Needs `npm ci` in spikes/i2-web-phones (Vite + playwright-core) and a local Chrome or Edge.
+// Needs root `npm ci` (I2 provides Vite + playwright-core) and a local Chrome or Edge.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { S6_DIR } from '../src/llm.ts';
 import { midiNotesSeconds } from '../src/midi-io.ts';
@@ -21,7 +21,7 @@ const channel = opt('channel', 'chrome');
 const SPIKES = join(S6_DIR, '..');
 const I2 = join(SPIKES, 'i2-web-phones');
 const req = createRequire(join(I2, 'package.json'));
-const { createServer } = await import(pathToFileURL(join(I2, 'node_modules', 'vite', 'dist', 'node', 'index.js')).href);
+const { createServer } = await import(pathToFileURL(join(dirname(req.resolve('vite/package.json')), 'dist', 'node', 'index.js')).href);
 const { chromium } = req('playwright-core');
 
 const chartsDir = mock ? join(S6_DIR, 'results', 'mock', 'charts') : join(S6_DIR, 'charts');
@@ -58,7 +58,7 @@ for (const id of songs) {
   });
 }
 
-const server = await createServer({ root: SPIKES, cacheDir: join(I2, 'node_modules', '.vite-s6'), logLevel: 'error', server: { port: 5299, strictPort: false, fs: { allow: [join(SPIKES, '..')] } } });
+const server = await createServer({ root: SPIKES, cacheDir: join(SPIKES, '..', 'node_modules', '.vite-s6'), logLevel: 'error', server: { port: 5299, strictPort: false, fs: { allow: [join(SPIKES, '..')] } } });
 await server.listen();
 const url = server.resolvedUrls.local[0];
 const browser = await chromium.launch({ channel: channel === 'chromium' ? undefined : channel, headless: true });

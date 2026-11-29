@@ -27,7 +27,8 @@ GoGoHarmoniYo\
 Needs Windows x64 and Node 22. Run from the repo root:
 
 ```powershell
-npm ci --prefix spikes/i2-web-phones; npm ci --prefix spikes/s1-phone-bell; npm ci --prefix tools/package/windows
+npm ci
+npm ci --prefix tools/package/windows
 node tools/package/windows/build.mjs            # [--version 0.1.0-alpha] [--skip-zip]
 node tools/package/windows/smoke.mjs            # [path\to\GoGoHarmoniYo] [--tunnel-check]
 ```

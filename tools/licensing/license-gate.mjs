@@ -5,7 +5,7 @@
 //   node tools/licensing/license-gate.mjs --check    check + fail if THIRD_PARTY_NOTICES.md is stale (CI)
 //   add --offline to skip NuGet lookups (warns)
 //
-// Checks: every npm project has a lockfile and declares MIT; every locked npm package and every NuGet
+// Checks: every npm project with dependencies is covered by a lockfile and declares MIT; every locked npm package and every NuGet
 // PackageReference has an allowlisted license or a matching exception (exceptions.json → ADR); every
 // pinned binary in a binaries.json (redistributed by tools/package/*) has an allowlisted license, a
 // pinned hash and a pinned license text; fetched LGPL sources (YARG) stay gitignored and unvendored.
@@ -13,6 +13,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { emit, isGitIgnored, licenseUrl, readJson, repoFiles, repoRoot } from './lib/common.mjs';
 import { idsOf, isAllowed, normalizeNpmLicense } from './lib/spdx.mjs';
+import { workspaceDependencyScopes } from './lib/npm-lock.mjs';
 
 const args = new Set(process.argv.slice(2));
 const CHECK = args.has('--check');
@@ -75,38 +76,68 @@ const files = repoFiles();
 // --- npm ---------------------------------------------------------------------------------------
 const npm = new Map(); // name@version → { name, version, license, scope, dirs:Set, status }
 const npmProjects = [];
-for (const pj of files.filter((f) => posix.basename(f) === 'package.json' && !f.includes('node_modules/'))) {
-  const dir = posix.dirname(pj);
-  const manifest = JSON.parse(readFileSync(join(repoRoot, pj), 'utf8'));
+const manifests = new Map(files.filter((f) => posix.basename(f) === 'package.json' && !f.includes('node_modules/'))
+  .map((f) => [posix.dirname(f), readJson(f)]));
+const workspaceDirs = new Set(manifests.get('.')?.workspaces ?? []);
+for (const dir of workspaceDirs) {
+  if (!manifests.has(dir)) errors.push(`package.json: workspace ${dir} has no package.json`);
+}
+for (const [dir, manifest] of manifests) {
+  const pj = posix.join(dir, 'package.json');
   if (manifest.license !== policy.projectLicenses.code) errors.push(`${pj}: project license must be "${policy.projectLicenses.code}" (found ${JSON.stringify(manifest.license)})`);
+  if (workspaceDirs.has(dir)) {
+    if (files.includes(posix.join(dir, 'package-lock.json'))) errors.push(`${pj}: workspace must use only the root package-lock.json`);
+    continue;
+  }
   const depCount = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']
     .reduce((n, k) => n + Object.keys(manifest[k] ?? {}).length, 0);
   const lockRel = posix.join(dir, 'package-lock.json');
   if (!files.includes(lockRel)) {
-    if (depCount > 0) errors.push(`${pj}: has dependencies but no committed package-lock.json`);
+    if (depCount > 0 || (dir === '.' && workspaceDirs.size)) errors.push(`${pj}: has dependencies or workspaces but no committed package-lock.json`);
     npmProjects.push({ dir, packages: 0 });
     continue;
   }
-  const lock = JSON.parse(readFileSync(join(repoRoot, lockRel), 'utf8'));
+  const lock = readJson(lockRel);
   if (!lock.packages) {
     errors.push(`${lockRel}: lockfileVersion ${lock.lockfileVersion} has no "packages" map; regenerate with npm ≥ 7`);
     continue;
   }
-  let count = 0;
+  const projects = new Map([[dir, { packages: 0 }]]);
+  const consumers = new Map();
+  if (dir === '.' && workspaceDirs.size) {
+    for (const workspace of workspaceDirs) {
+      const manifest = manifests.get(workspace);
+      const link = lock.packages[`node_modules/${manifest?.name}`];
+      if (!lock.packages[workspace] || !link?.link || link.resolved !== workspace) {
+        errors.push(`${lockRel}: missing workspace entry or link for ${workspace}`);
+      }
+      projects.set(workspace, { packages: 0 });
+    }
+    for (const project of projects.keys()) {
+      for (const [key, scope] of workspaceDependencyScopes(lock.packages, project === '.' ? '' : project)) {
+        if (!consumers.has(key)) consumers.set(key, []);
+        consumers.get(key).push([project, scope]);
+      }
+    }
+  }
   for (const [key, meta] of Object.entries(lock.packages)) {
-    if (!key || meta.link) continue;
+    if (!key || meta.link || (dir === '.' && workspaceDirs.has(key))) continue;
     const name = meta.name ?? key.slice(key.lastIndexOf('node_modules/') + 'node_modules/'.length);
     const license = normalizeNpmLicense(meta.license);
     const scope = meta.dev ? 'dev' : meta.devOptional ? 'dev (optional)' : meta.optional ? 'optional' : 'runtime';
     const id = `${name}@${meta.version}`;
-    const status = judge('npm', name, meta.version, license, dir, scope);
-    const entry = npm.get(id) ?? { name, version: meta.version, license, scopes: new Set(), dirs: new Set(), status };
-    entry.scopes.add(scope);
-    entry.dirs.add(dir);
-    npm.set(id, entry);
-    count++;
+    // Still inspect lock entries with no resolved consumer (e.g. unexpected extras).
+    for (const [consumer, usedScope] of consumers.get(key) ?? [[dir, scope]]) {
+      const status = judge('npm', name, meta.version, license, consumer, usedScope);
+      const entry = npm.get(id) ?? { name, version: meta.version, license, scopes: new Set(), dirs: new Set(), status };
+      entry.scopes.add(usedScope);
+      entry.dirs.add(consumer);
+      if (status.startsWith('CG-') || status.startsWith('EX-')) entry.status = status;
+      npm.set(id, entry);
+      projects.get(consumer).packages++;
+    }
   }
-  npmProjects.push({ dir, packages: count });
+  for (const [project, counts] of projects) npmProjects.push({ dir: project, packages: counts.packages });
 }
 
 // --- NuGet (direct PackageReference / PackageVersion) ----------------------------------------

@@ -15,7 +15,6 @@ import { chromium, devices } from 'playwright-core';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const tsx = join(root, 'node_modules', 'tsx', 'dist', 'cli.mjs');
 const outDir = join(root, 'results');
 mkdirSync(outDir, { recursive: true });
 const argv = process.argv.slice(2);
@@ -71,7 +70,7 @@ async function startLocal() {
           '--var', `S9_DEMO_TURN_PORT:${turnPort}`,
           ...(demoUnavailable ? ['--var', 'S9_DEMO_UNAVAILABLE:1'] : []),
         ])]
-    : [tsx, 'server/dev-server.ts', '--port', String(port), '--host', '127.0.0.1', '--no-stun', ...(relay || fallback ? ['--turn-port', String(turnPort)] : [])];
+    : ['--import', 'tsx', 'server/dev-server.ts', '--port', String(port), '--host', '127.0.0.1', '--no-stun', ...(relay || fallback ? ['--turn-port', String(turnPort)] : [])];
   const p = workerProcess = spawn(process.execPath, args, {
     cwd: root,
       detached: demo && process.platform !== 'win32',

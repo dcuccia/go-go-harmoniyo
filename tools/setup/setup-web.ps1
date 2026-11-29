@@ -7,7 +7,7 @@
 .DESCRIPTION
     Steps (each one is skipped if it's already done):
       1. Node.js 22+ (winget OpenJS.NodeJS.LTS; machine-wide MSI, so it needs -AllowElevation)
-      2. npm ci per project, skipped when node_modules matches package-lock.json
+      2. npm ci at the repo root, skipped when node_modules matches package-lock.json
       3. Build (S4, I2), skipped when dist/ is newer than every tracked input
       4. Smoke test: typecheck + unit tests per project (always runs unless -SkipSmoke)
     Prints a status table at the end. Exit code: 0 ok, 1 failed, 2 owner action needed.
@@ -49,7 +49,7 @@ $catalog = [ordered]@{
     's4-web-host'       = @{ Build = 'build'; Smoke = @('test'); Inputs = @() }
     'i2-web-phones'     = @{ Build = 'build'; Smoke = @('typecheck', 'test'); Inputs = @('spikes/s4-web-host/src', 'spikes/s1-phone-bell/src', 'spikes/s5-chart-pipeline/charts', 'spikes/s5-chart-pipeline/src') }
 }
-# I2 builds against S4's node_modules (three.js resolves from the S4 source it imports).
+# Keep building the S4 reference host when I2 is selected.
 if ($Project -contains 'i2-web-phones' -and $Project -notcontains 's4-web-host') { $Project += 's4-web-host' }
 $selected = @($catalog.Keys | Where-Object { $Project -contains $_ })
 
@@ -92,25 +92,17 @@ if ($major -ge $minNode) {
 }
 
 # --- 2. npm ci ----------------------------------------------------------------------------------
-$depsOk = @{}
-foreach ($name in $selected) {
-    $dir = Join-Path $repo "spikes\$name"
-    $step = "deps: $name"
-    if (-not $nodeOk) { Add-SetupResult $step skipped 'needs Node.js'; continue }
-    $lock = Join-Path $dir 'package-lock.json'
-    if (-not (Test-Path $lock)) {
-        $pkg = Get-Content (Join-Path $dir 'package.json') -Raw | ConvertFrom-Json -AsHashtable
-        if (-not $pkg['dependencies'] -and -not $pkg['devDependencies']) {
-            Add-SetupResult $step ok 'zero-dependency package'
-            $depsOk[$name] = $true
-        } else {
-            Add-SetupResult $step failed 'package.json has dependencies but no package-lock.json'
-        }
-        continue
-    }
+$depsOk = $false
+$step = 'deps: workspace'
+$lock = Join-Path $repo 'package-lock.json'
+if (-not $nodeOk) {
+    Add-SetupResult $step skipped 'needs Node.js'
+} elseif (-not (Test-Path $lock)) {
+    Add-SetupResult $step failed 'missing root package-lock.json'
+} else {
     $hash = Get-Sha256 $lock
-    $stamp = Join-Path $dir 'node_modules\.handbell-setup.sha256'
-    $hidden = Join-Path $dir 'node_modules\.package-lock.json'
+    $stamp = Join-Path $repo 'node_modules\.handbell-setup.sha256'
+    $hidden = Join-Path $repo 'node_modules\.package-lock.json'
     $current = (Test-Path $stamp) -and ((Get-Content $stamp -Raw).Trim() -eq $hash)
     # Installs made before this script existed have no stamp. npm's hidden lockfile being newer
     # than package-lock.json is the same freshness test npm itself uses.
@@ -118,17 +110,17 @@ foreach ($name in $selected) {
     if (-not $Force -and ($current -or $hiddenFresh)) {
         if (-not $current -and -not (Test-SetupDryRun)) { Set-Content -LiteralPath $stamp -Value $hash -NoNewline -WhatIf:$false }
         Add-SetupResult $step ok 'node_modules matches package-lock.json'
-        $depsOk[$name] = $true
-        continue
-    }
-    try {
-        $ran = Invoke-SetupChange "npm ci in spikes/$name" {
-            Invoke-Logged -LogName "npm-ci-$name" -WorkingDirectory $dir -Command { npm ci --no-audit --no-fund } | Out-Null
-            Set-Content -LiteralPath $stamp -Value $hash -NoNewline -WhatIf:$false
+        $depsOk = $true
+    } else {
+        try {
+            $ran = Invoke-SetupChange 'npm ci at the repo root' {
+                Invoke-Logged -LogName 'npm-ci-workspace' -WorkingDirectory $repo -Command { npm ci --no-audit --no-fund } | Out-Null
+                Set-Content -LiteralPath $stamp -Value $hash -NoNewline -WhatIf:$false
+            }
+            if ($ran) { Add-SetupResult $step done 'npm ci'; $depsOk = $true } else { Add-SetupResult $step would 'npm ci' }
+        } catch {
+            Add-SetupResult $step failed "npm ci: $_"
         }
-        if ($ran) { Add-SetupResult $step done 'npm ci'; $depsOk[$name] = $true } else { Add-SetupResult $step would 'npm ci' }
-    } catch {
-        Add-SetupResult $step failed "npm ci: $_"
     }
 }
 
@@ -138,15 +130,14 @@ foreach ($name in $selected) {
     if (-not $entry.Build) { continue }
     $step = "build: $name"
     if ($SkipBuild) { Add-SetupResult $step skipped '-SkipBuild'; continue }
-    $deps = @($name) + $(if ($name -eq 'i2-web-phones') { @('s4-web-host') } else { @() })
-    if (@($deps | Where-Object { -not $depsOk[$_] }).Count) {
+    if (-not $depsOk) {
         $st = if (Test-SetupDryRun) { 'would' } else { 'skipped' }
         Add-SetupResult $step $st 'after dependencies are installed'
         continue
     }
     $dir = Join-Path $repo "spikes\$name"
     $out = Join-Path $dir 'dist\index.html'
-    $newest = Get-NewestTrackedWrite (@("spikes/$name") + $entry.Inputs)
+    $newest = Get-NewestTrackedWrite (@("spikes/$name", 'package-lock.json', 'tsconfig.base.json') + $entry.Inputs)
     if (-not $Force -and (Test-Path $out) -and (Get-Item $out).LastWriteTimeUtc -gt $newest) {
         Add-SetupResult $step ok 'dist/ is newer than its sources'
         continue
@@ -167,7 +158,7 @@ foreach ($name in $selected) {
     $scripts = $catalog[$name].Smoke -join ' + '
     if ($SkipSmoke) { Add-SetupResult $step skipped '-SkipSmoke'; continue }
     if (Test-SetupDryRun) { Add-SetupResult $step would "npm run $scripts"; continue }
-    if (-not $depsOk[$name]) { Add-SetupResult $step skipped 'dependencies not installed'; continue }
+    if (-not $depsOk) { Add-SetupResult $step skipped 'dependencies not installed'; continue }
     $dir = Join-Path $repo "spikes\$name"
     try {
         $summary = foreach ($s in $catalog[$name].Smoke) {

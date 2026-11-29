@@ -5,6 +5,8 @@ name: i2-web-phones
 on:
   pull_request:
     paths:
+      - 'package*.json'
+      - 'tsconfig.base.json'
       - 'spikes/i2-web-phones/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
@@ -16,6 +18,8 @@ on:
   push:
     branches: [main]
     paths:
+      - 'package*.json'
+      - 'tsconfig.base.json'
       - 'spikes/i2-web-phones/**'
       - 'spikes/s1-phone-bell/**'
       - 'spikes/s4-web-host/**'
@@ -47,15 +51,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            spikes/i2-web-phones/package-lock.json
-            spikes/s1-phone-bell/package-lock.json
-            spikes/s4-web-host/package-lock.json
-      - name: npm ci (I2, plus S1 for the host and S4 for its tests)
-        run: |
-          npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix ../s1-phone-bell
-          npm ci --no-audit --no-fund --prefix ../s4-web-host
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: .
       - run: npm run typecheck
       # Build first: its prebuild generates public/charts/ (gitignored), which the chart, seating and
       # backing tests need (they skip themselves without it).
@@ -70,6 +68,10 @@ jobs:
       # Headless Chrome (preinstalled on ubuntu-latest). --ignore-scripts skips the pre-script's second build.
       - name: Shared controller pitch targets (emulated touchscreen)
         run: node scripts/controller-pitch-check.mjs
+      - name: Controller check
+        run: node scripts/controller-check.mjs
+      - name: Audio check
+        run: npm run audio-check --ignore-scripts
       - name: Seating e2e (real S1 host, 2 emulated phone pages + 1 simulated phone)
         run: npm run e2e:seating --ignore-scripts
       - name: Drop-in + practice speed e2e (join mid-song → seated next round; corner QR; speed control)
@@ -102,12 +104,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            spikes/i2-web-phones/package-lock.json
-            spikes/s1-phone-bell/package-lock.json
-      - run: |
-          npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix ../s1-phone-bell
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: .
       - run: npm run build
       - name: Timing e2e (5 scenarios, one at 50 % practice speed)
         run: npm run e2e --ignore-scripts
@@ -135,12 +134,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: |
-            spikes/i2-web-phones/package-lock.json
-            spikes/s1-phone-bell/package-lock.json
-      - run: |
-          npm ci --no-audit --no-fund
-          npm ci --no-audit --no-fund --prefix ../s1-phone-bell
+          cache-dependency-path: package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: .
       - name: Install Playwright WebKit (browser + system libraries; version pinned by playwright-core)
         run: npx playwright-core install --with-deps webkit
       - run: npm run build
